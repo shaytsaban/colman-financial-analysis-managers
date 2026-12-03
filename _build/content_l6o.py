@@ -40,15 +40,15 @@ def GBAR(groups, series, n0=1, W=1000, H=330, unit='%', dec=1, lo=None, hi=None)
     vals = [v for _, vs, _ in groups for v in vs]
     lo = min(0, min(vals)) if lo is None else lo
     hi = max(0, max(vals)) if hi is None else hi
-    top, bot = 78, H - 84
+    top, bot = 78, H - (112 if lo < 0 else 84)
     Y = lambda v: top + (hi - v) * (bot - top) / (hi - lo)
     y0 = Y(0)
     n, k = len(groups), len(series)
     gw = (W - 100) / n
     p = []
     for i, (s, c) in enumerate(series):   # the legend, centred above the chart
-        cx = W / 2 + (i - (k - 1) / 2) * 300
-        p.append(f'<rect x="{cx + 70:.0f}" y="14" width="26" height="26" rx="5" fill="{c}"/><text x="{cx - 20:.0f}" y="35" text-anchor="middle" font-size="23" font-weight="800" fill="#1b2d55" direction="rtl">{s}</text>')
+        cx = W / 2 - (i - (k - 1) / 2) * 340   # the first series on the right, as Hebrew reads
+        p.append(f'<rect x="{cx + 118:.0f}" y="14" width="26" height="26" rx="5" fill="{c}"/><text x="{cx:.0f}" y="35" text-anchor="middle" font-size="23" font-weight="800" fill="#1b2d55" direction="rtl">{s}</text>')
     p.append(f'<line x1="60" y1="{y0:.1f}" x2="{W - 20}" y2="{y0:.1f}" stroke="#1b2d55" stroke-width="3"/>')
     for g, (l, vs, sub) in enumerate(groups):
         gx = 80 + gw * g + gw / 2
@@ -56,7 +56,7 @@ def GBAR(groups, series, n0=1, W=1000, H=330, unit='%', dec=1, lo=None, hi=None)
         q = []
         for j, v in enumerate(vs):
             c = series[j][1]
-            x = gx + (j - (k - 1) / 2) * (bw + 10) - bw / 2
+            x = gx - (j - (k - 1) / 2) * (bw + 10) - bw / 2   # the first series on the right
             yt, yb = (Y(v), y0) if v >= 0 else (y0, Y(v))
             vy = (yt - 10) if v >= 0 else (yb + 28)
             q.append(f'<rect x="{x:.1f}" y="{yt:.1f}" width="{bw:.1f}" height="{max(2, yb - yt):.1f}" rx="6" fill="{c}"/>'

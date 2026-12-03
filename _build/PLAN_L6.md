@@ -1,17 +1,26 @@
-# Meeting 6 (DRAFT, date assumed 10.12.2026): leverage, profitability and market ratios
+# Meeting 6 (DRAFT, date assumed 10.12.2026): debt and returns
 
-Split from the meeting 5 draft on 3.12.2026 (see PLAN_L5.md). Noa is still at the bank.
+Reworked on 3.12.2026 to the standard of the rebuilt meeting 5 (Shay: few families in depth, press and real media companies,
+a live what-if sheet per idea, when each ratio matters and when it misleads, plain language for communication students).
+Two questions only: who finances the assets, and how much do they yield. The thread: two podcast studios with the same
+equipment (500), אולפן קול funded by its owners, אולפן הד with a loan of 300 at 6%; operating profit 100 / 60 / 10.
 
-1. **Recap** (content_l6o.py): Noa's liquidity and days from meeting 5.
-2. **The map of ratios** (content_l6o.py): five families, five questions, three rules for every ratio.
-3. **Leverage** (content_l6v.py): debt to assets, debt to equity, interest coverage.
-4. **Profitability** (content_l6y.py): asset turnover, ROA and ROE, average balances, DuPont.
-5. **Market ratios** (content_l6y.py): EPS, P/E, dividend yield and payout, price to book.
-6. **The decision at the bank** (content_l6y.py): every family in one table, warning signals, what we learned, pocket card.
-7. **Self practice** (content_l6t.py): seven exercises (sorter, Omer and Noa, Gil's camera shop leverage, the conclusion, DuPont,
-   market ratios, judgment).
+1. **Two studios** (content_l6o.py): recap of meeting 5, the studios, a guess before computing, today's two questions.
+2. **How much is debt** (content_l6v.py): debt ratio and debt to equity on the studios, the two languages, x-lev (loan size),
+   NYT, Spotify, Netflix, Scholastic, WBD; not every liability is a loan (financial debt); Netflix walked away from Warner Bros
+   (CNBC 26.2.2026) and Reshet 13's owners inject equity; x-nflx (the bridge loan as a scenario); three MCs.
+3. **Interest coverage** (content_l6v.py): the studio in three years, the cushion bars, x-cov (a rate rise), real coverage,
+   WBD and Scholastic (net profit that hides weak operations); three MCs.
+4. **The lever** (content_l6y.py): ROA and ROE on the studios, the grouped bars, the rule (assets yield vs the loan rate),
+   x-pod (scenario sheet), real ROA vs ROE, Noa (profit up, ROE down; average equity), when ROE misleads; three MCs.
+5. **DuPont** (content_l6y.py): three questions, NYT / Spotify / Netflix, x-dup, Noa's DuPont; three MCs.
+6. **Stock market and bank** (content_l6y.py): EPS and P/E on גלי מדיה (invented), x-mkt, Noa at the bank, m-warn,
+   what we learned (when each ratio matters and misleads), pocket card.
+7. **Self practice** (content_l6t.py): ten exercises.
 
-To do before teaching: Shay's review; apply the same standard as the rebuilt meeting 5 (press, real companies, the media industry,
-more live what-if sheets, plain language).
+Helpers of meeting 6 (content_l6o.py): FUNDBAR, GBAR, CUSH; styles in deck_l6.css (loaded for LESSON >= 6 only).
+Real figures: REAL6 in content_l6v.py, from the annual reports; research note lecture5-media-research.md.
+
+To do before teaching: Shay's review.
 
 Booklet after meeting 6: 3-7, 3-3, 3-4, 3-5.
