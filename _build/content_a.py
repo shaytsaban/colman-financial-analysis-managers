@@ -553,5 +553,5 @@ exec(R('content_h.py'))
 for _f in {1: ['content_l1a.py', 'content_l1d.py', 'content_l1e.py'], 2: ['content_l2a.py', 'content_noa.py', 'content_l2b.py', 'content_l2d.py'],
            3: ['content_l3o.py', 'content_noa.py', 'content_l3r.py', 'content_l3n.py', 'content_l3m.py', 'content_l3t.py'],
            4: ['content_l4o.py', 'content_l4x.py', 'content_l4t.py'], 5: ['content_x5.py', 'content_l5h.py', 'content_l5v.py', 'content_l5o.py', 'content_l5a.py', 'content_l5b.py', 'content_l5c.py', 'content_l5t.py'],
-           6: ['content_x5.py', 'content_l5h.py', 'content_l6o.py', 'content_l6v.py', 'content_l6y.py', 'content_l6t.py']}[LESSON]:
+           6: ['content_x5.py', 'content_l5h.py', 'content_l5v.py', 'content_l6o.py', 'content_l6v.py', 'content_l6y.py', 'content_l6t.py']}[LESSON]:
     exec(R(_f))
