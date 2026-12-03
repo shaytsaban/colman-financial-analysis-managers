@@ -6,7 +6,7 @@ COURSE = 'מימון וניתוח פיננסי למנהלים'
 INST = 'המסלול האקדמי של המכללה למנהל · בית הספר לתקשורת וניהול'
 SEM = 'סמסטר א׳ תשפ״ז'
 LESSON = globals().get('LESSON', 1)
-TOTAL_PARTS = {1: 4, 2: 4, 3: 5, 4: 6, 5: 9}[LESSON]
+TOTAL_PARTS = {1: 4, 2: 4, 3: 5, 4: 6, 5: 7, 6: 7}[LESSON]
 # per lesson: deck title, subtitle, chips, cover line and the next meeting. The meeting dates are not in the syllabus.
 LMETA = {
  1: dict(date='5.11.2026', h1=('חשבונאות פיננסית', 'ומידע לקבלת החלטות'), title='מבוא לחשבונאות פיננסית',
@@ -29,10 +29,16 @@ LMETA = {
          sub='מה עושים עם הדוחות שבנינו: נועה מבקשת הלוואה, והבנקאית משווה. רכיב אחר רכיב, ואז הכול יחד: ניתוח אופקי, ניתוח אנכי ומבנה המאזן.', chip='כל שאלה נפתרת ב-Excel',
          cover='רענון: הדרך מעסקה לדוחות; סיפור מקרה: נועה בבנק; ניתוח אופקי; ניתוח אנכי ושיעורי רווח; מבנה המאזן ומבנה המימון; מה למדנו, כרטיס כיס ותרגול עצמי.',
          next_h='יחסים פיננסיים: נזילות, איתנות, יעילות ורווחיות', next_t='ממשיכים מהמקום שבו עצרנו: כל משפחות היחסים, יחס אחר יחס על קפה נועה, ואז ההחלטה בבנק.'),
- # meeting 5 (3.12.2026, DRAFT): financial ratios of every kind, built 26.11.2026 (see PLAN_L5.md)
- 5: dict(date='3.12.2026', draft=True, autofit=True, h1=('יחסים פיננסיים', 'מכל הסוגים'), title='ניתוח דוחות באמצעות יחסים פיננסיים',
-         sub='נועה עדיין בבנק. היום הבנקאית מחשבת יחסים: נזילות, איתנות, יעילות, רווחיות ויחסי שוק. יחס אחר יחס, ואז הכול יחד, וההחלטה.', chip='כל שאלה נפתרת ב-Excel',
-         cover='רענון של שלושת הכלים; מפת היחסים: חמש משפחות, חמש שאלות; יחסי נזילות; יחסי איתנות; יחסי יעילות ומחזור המזומנים; יחסי רווחיות, יתרה ממוצעת ופירוק דופונט; יחסי שוק; ההחלטה בבנק ואיתותי אזהרה; תרגול עצמי.',
+ # meeting 5 (3.12.2026), rebuilt on the morning of the meeting after Shay's review: liquidity and working capital only, in depth, on
+ # media companies; leverage, profitability, market ratios and the decision moved to meeting 6 (see PLAN_L5.md)
+ 5: dict(date='3.12.2026', autofit=True, h1=('נזילות והון חוזר:', 'יש ממה לשלם, ומתי הכסף חוזר?'), title='נזילות והון חוזר',
+         sub='שתי שאלות בלבד, לעומק: האם יש לחברה ממה לשלם בשנה הקרובה, ומתי הכסף שלה חוזר. על פרילנסרית, חברת הפקה, הוצאות לאור, וחברות מדיה אמיתיות.', chip='כל שאלה נפתרת ב-Excel',
+         cover='מאיה: רווחית, ובאוברדרפט; היחס השוטף, וייפוי שלו; יחס מהיר ויחס מזומן: כמה שווה המלאי; ימי לקוחות, ימי ספקים וחוק מוסר תשלומים; מחזור המזומנים, ולמה שופרסל ונטפליקס חיות מתחת ל-1; גל הפקות בבנק; תרגול עצמי.',
+         next_h='איתנות, רווחיות ויחסי שוק', next_t='ממשיכים עם קפה נועה בבנק: כמה חוב, כמה רווח על כל שקל של הבעלים, מה אומרת הבורסה, וההחלטה.'),
+ # meeting 6 (DRAFT, date assumed 10.12.2026): the rest of the old meeting 5 draft
+ 6: dict(date='10.12.2026', draft=True, autofit=True, h1=('איתנות, רווחיות', 'ויחסי שוק'), title='איתנות, רווחיות ויחסי שוק',
+         sub='נועה עדיין בבנק. אחרי הנזילות: כמה מהנכסים ממומן בחוב, כמה מרוויח כל שקל של הבעלים, ומה אומרת הבורסה. ואז ההחלטה.', chip='כל שאלה נפתרת ב-Excel',
+         cover='רענון: נזילות והון חוזר; מפת היחסים; יחסי איתנות; מחזור הנכסים ויחסי רווחיות, יתרה ממוצעת ופירוק דופונט; יחסי שוק; ההחלטה בבנק; תרגול עצמי.',
          next_h='יסודות המימון: ריבית וערך הזמן של הכסף', next_t='שקל היום שווה יותר משקל בעוד שנה. ריבית, ערך עתידי וערך נוכחי, ב-Excel.')}[LESSON]
 XSPECS = []        # every live sheet, in deck order: the practice workbooks are built from these
 SL = []            # every slide, in order
@@ -546,5 +552,6 @@ exec(R('content_v.py'))
 exec(R('content_h.py'))
 for _f in {1: ['content_l1a.py', 'content_l1d.py', 'content_l1e.py'], 2: ['content_l2a.py', 'content_noa.py', 'content_l2b.py', 'content_l2d.py'],
            3: ['content_l3o.py', 'content_noa.py', 'content_l3r.py', 'content_l3n.py', 'content_l3m.py', 'content_l3t.py'],
-           4: ['content_l4o.py', 'content_l4x.py', 'content_l4t.py'], 5: ['content_l5o.py', 'content_l5x.py', 'content_l5y.py', 'content_l5t.py']}[LESSON]:
+           4: ['content_l4o.py', 'content_l4x.py', 'content_l4t.py'], 5: ['content_x5.py', 'content_l5h.py', 'content_l5v.py', 'content_l5o.py', 'content_l5a.py', 'content_l5b.py', 'content_l5c.py', 'content_l5t.py'],
+           6: ['content_x5.py', 'content_l5h.py', 'content_l6o.py', 'content_l6v.py', 'content_l6y.py', 'content_l6t.py']}[LESSON]:
     exec(R(_f))
