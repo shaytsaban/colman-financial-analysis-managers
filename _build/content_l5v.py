@@ -46,7 +46,7 @@ def MAYA(start=2500, rent=4500, fee=18000, clicks=(1, 2, 3, 4, 5)):
         p.append(f'<line x1="{X(d):.1f}" y1="34" x2="{X(d):.1f}" y2="{Y(lo):.1f}" stroke="#c9d0e0" stroke-width="2" stroke-dasharray="4 6"/>'
                  f'<text x="{X(d):.1f}" y="24" text-anchor="middle" font-size="21" font-weight="800" fill="#5d6a86" direction="rtl">{t}</text>')
     p.append(f'<circle cx="{X(0):.1f}" cy="{Y(start):.1f}" r="8" fill="#0f9d90"/><text x="{X(0) + 6:.1f}" y="{Y(start) - 14:.1f}" font-size="19" font-weight="800" fill="#087469">{start:,}</text>')
-    p.append(f'<g class="st" data-n="{clicks[0] * 10}"><circle cx="{X(9):.1f}" cy="{y0:.1f}" r="9" fill="#e8960c"/><text x="{X(9):.1f}" y="{y0 + 32:.1f}" text-anchor="middle" font-size="19" font-weight="800" fill="#a86703" direction="rtl">חשבונית 18,000, 10.1</text></g>')
+    p.append(f'<g class="st" data-n="{clicks[0] * 10}"><circle cx="{X(9):.1f}" cy="{y0:.1f}" r="9" fill="#e8960c"/><text x="{X(9) - 25:.1f}" y="{y0 + 32:.1f}" text-anchor="middle" font-size="19" font-weight="800" fill="#a86703" direction="rtl">חשבונית 18,000, 10.1</text></g>')
     bal, px = start, X(0)
     for k, (d, t, v) in enumerate(ev):
         nb = bal + v
