@@ -3,7 +3,7 @@ import os, re
 H = os.path.dirname(os.path.abspath(__file__))
 n = lambda s: f'<span class="n">{s}</span>'
 # the recordings of each meeting: (YouTube id or '' until it is uploaded, label)
-REC = {1: [('esIJkot7pak', 'חלק א׳: עד ההפסקה'), ('c-G8rGVlHvk', 'חלק ב׳: אחרי ההפסקה')], 2: [('xTjCtHV8bIE', 'השיעור המלא')], 3: [('YC2izhGAWrY', 'השיעור המלא')], 4: [('FtvLZXZig6k', 'השיעור המלא')]}
+REC = {1: [('esIJkot7pak', 'חלק א׳: עד ההפסקה'), ('c-G8rGVlHvk', 'חלק ב׳: אחרי ההפסקה')], 2: [('xTjCtHV8bIE', 'השיעור המלא')], 3: [('YC2izhGAWrY', 'השיעור המלא')], 4: [('FtvLZXZig6k', 'השיעור המלא')], 5: [('UXwhRzXlJwQ', 'השיעור המלא')]}
 
 
 def rec(k, date='5.11.2026'):
@@ -307,7 +307,7 @@ page = f'''<!doctype html>
 <li>מחזור המזומנים: למה נטפליקס ושופרסל חיות עם יחס שוטף נמוך</li>
 <li>גל הפקות בבנק: היחס השוטף עלה, והקופה התרוקנה. סימני אזהרה וכרטיס כיס</li>
 <li>תרגול עצמי: תשעה תרגולים עם פתרון מלא</li>
-</ul>{rec_wait(5, "3.12.2026")}</div>
+</ul>{rec(5, "3.12.2026")}</div>
 <div><h4>חומרי השיעור</h4>
 <div class="grp"><h5>1. בשיעור</h5><div class="links">
 <a class="lk p" href="lectures/lecture-5/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור</b><span class="d">{n(NS5)} שקפים, {n(NX5)} גיליונות Excel חיים ושאלות ליד הנתונים, מהקל אל הכבד.</span></span></a>
