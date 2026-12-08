@@ -50,7 +50,7 @@ def RDEF(n, he, en, num, den, key=None, pct=False, op='÷'):
     """The definition of a ratio in words: numerator over denominator, with its English name. A definition, not a solution: solutions are Excel formulas."""
     nm = f'[[{key}|{he}]]' if key else he
     if MODE == 'pdf':
-        return f'<div class="band prdef"><b>{TX(nm)}</b> <bdi dir="ltr">({en})</bdi> = {TX(num)} <b>{"חלקי" if op == "÷" else op}</b> {TX(den)}</div>'
+        return f'<div class="band prdef"><b>{TX(nm)}</b>' + (f' <bdi dir="ltr">({en})</bdi>' if en else '') + f' = {TX(num)} <b>{"חלקי" if op == "÷" else op}</b> {TX(den)}</div>'
     inner = (f'<div class="rd-n"><b>{TX(nm)}</b><bdi dir="ltr">{en}</bdi></div><div class="rd-eq">=</div>'
              f'<div class="rd-f"><span>{TX(num)}</span><i></i><span>{TX(den)}</span></div>') if op == '÷' else \
             (f'<div class="rd-n"><b>{TX(nm)}</b><bdi dir="ltr">{en}</bdi></div><div class="rd-eq">=</div><div class="rd-l"><span>{TX(num)}</span><u>{op}</u><span>{TX(den)}</span></div>')

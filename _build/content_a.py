@@ -6,7 +6,7 @@ COURSE = 'מימון וניתוח פיננסי למנהלים'
 INST = 'המסלול האקדמי של המכללה למנהל · בית הספר לתקשורת וניהול'
 SEM = 'סמסטר א׳ תשפ״ז'
 LESSON = globals().get('LESSON', 1)
-TOTAL_PARTS = {1: 4, 2: 4, 3: 5, 4: 6, 5: 7, 6: 7}[LESSON]
+TOTAL_PARTS = {1: 4, 2: 4, 3: 5, 4: 6, 5: 4, 6: 6, 7: 7}[LESSON]
 # per lesson: deck title, subtitle, chips, cover line and the next meeting. The meeting dates are not in the syllabus.
 LMETA = {
  1: dict(date='5.11.2026', h1=('חשבונאות פיננסית', 'ומידע לקבלת החלטות'), title='מבוא לחשבונאות פיננסית',
@@ -29,14 +29,21 @@ LMETA = {
          sub='מה עושים עם הדוחות שבנינו: נועה מבקשת הלוואה, והבנקאית משווה. רכיב אחר רכיב, ואז הכול יחד: ניתוח אופקי, ניתוח אנכי ומבנה המאזן.', chip='כל שאלה נפתרת ב-Excel',
          cover='רענון: הדרך מעסקה לדוחות; סיפור מקרה: נועה בבנק; ניתוח אופקי; ניתוח אנכי ושיעורי רווח; מבנה המאזן ומבנה המימון; מה למדנו, כרטיס כיס ותרגול עצמי.',
          next_h='יחסים פיננסיים: נזילות, איתנות, יעילות ורווחיות', next_t='ממשיכים מהמקום שבו עצרנו: כל משפחות היחסים, יחס אחר יחס על קפה נועה, ואז ההחלטה בבנק.'),
- # meeting 5 (3.12.2026), rebuilt on the morning of the meeting after Shay's review: liquidity and working capital only, in depth, on
- # media companies; leverage, profitability, market ratios and the decision moved to meeting 6 (see PLAN_L5.md)
+ # meeting 5 (3.12.2026), rebuilt on the morning of the meeting after Shay's review. Taught to slide 27 (the dilemma about the quick
+ # ratio); cut on 8.12.2026: parts 1-3 as taught, then a summary, a pocket card and six self practice exercises on them only. The
+ # realisation sheet, customer and supplier days, the cash cycle and Gal at the bank moved to meeting 6 (see PLAN_L5.md, PLAN_L6.md)
  5: dict(date='3.12.2026', autofit=True, h1=('נזילות והון חוזר:', 'יש ממה לשלם, ומתי הכסף חוזר?'), title='נזילות והון חוזר',
-         sub='שתי שאלות בלבד, לעומק: האם יש לחברה ממה לשלם בשנה הקרובה, ומתי הכסף שלה חוזר. על פרילנסרית, חברת הפקה, הוצאות לאור, וחברות מדיה אמיתיות.', chip='כל שאלה נפתרת ב-Excel',
-         cover='מאיה: רווחית, ובאוברדרפט; היחס השוטף, וייפוי שלו; יחס מהיר ויחס מזומן: כמה שווה המלאי; ימי לקוחות, ימי ספקים וחוק מוסר תשלומים; מחזור המזומנים, ולמה שופרסל ונטפליקס חיות מתחת ל-1; גל הפקות בבנק; תרגול עצמי.',
-         next_h='איתנות, רווחיות ויחסי שוק', next_t='ממשיכים עם קפה נועה בבנק: כמה חוב, כמה רווח על כל שקל של הבעלים, מה אומרת הבורסה, וההחלטה.'),
- # meeting 6 (DRAFT, date assumed 10.12.2026), reworked 3.12.2026: debt and returns in depth, on two podcast studios and media companies
- 6: dict(date='10.12.2026', draft=True, autofit=True, h1=('חוב ורווחיות:', 'מי מממן, וכמה זה מניב?'), title='חוב ורווחיות',
+         sub='האם יש לחברה ממה לשלם בשנה הקרובה: היחס השוטף, היחס המהיר ויחס המזומן, לעומק. על פרילנסרית, חברת הפקה, שלושה עסקים, וחברות מדיה אמיתיות. כמה באמת ייגבה, ומתי הכסף חוזר: במפגש 6.', chip='כל שאלה נפתרת ב-Excel',
+         cover='מאיה: רווחית, ובאוברדרפט; ״שוטף + 90״; היחס השוטף של גל הפקות וחברות מדיה אמיתיות; ייפוי של היחס לפני יום המאזן; יחס מהיר ויחס מזומן: שלושה עסקים עם אותו יחס שוטף; מה למדנו, כרטיס כיס ותרגול עצמי.',
+         next_h='כמה באמת ייגבה, ומתי הכסף חוזר', next_t='ממשיכים מהמקום שבו עצרנו: כמה מכל נכס שוטף יגיע באמת לקופה, ימי לקוחות וימי ספקים, מחזור המזומנים, וגל הפקות בבנק.'),
+ # meeting 6 (10.12.2026, DRAFT until Shay reviews it), built 8.12.2026 from the part of meeting 5 that was not reached, with a new part on
+ # relative and differential collection built from zero, as Shay asked on the recording of 3.12.2026
+ 6: dict(date='10.12.2026', draft=True, autofit=True, h1=('כמה באמת ייגבה,', 'ומתי הכסף חוזר?'), title='גבייה, ימי לקוחות ומחזור המזומנים',
+         sub='ממשיכים מהמקום שבו עצרנו: כמה מכל נכס שוטף יגיע באמת לקופה, בכמה ימים, ומי מממן את הפער. על הוצאת ספרים, חברת הפקה, וחברות מדיה אמיתיות.', chip='כל שאלה נפתרת ב-Excel',
+         cover='רענון: שלושה עסקים עם יחס שוטף 1.5; גבייה יחסית ודיפרנציאלית: אחוז גבייה ואחוז מימוש לכל נכס ולכל עסק; היחס השוטף המציאותי; שלושת היחסים של מפגש 5 כאחוזים קבועים; מאיפה באים האחוזים; סקולסטיק ויחס מזומן; ימי לקוחות, ימי ספקים וחוק מוסר תשלומים; מחזור המזומנים; גל הפקות בבנק; תרגול עצמי.',
+         next_h='חוב ורווחיות: מי מממן, וכמה זה מניב', next_t='שני אולפני פודקאסט עם אותו ציוד: אחד במימון הבעלים, השני בהלוואה. כמה מהנכסים ממומן בחוב, האם הרווח מכסה את הריבית, וכמה מניב כל שקל של הבעלים.'),
+ # meeting 7 (DRAFT, date assumed 17.12.2026): debt and returns, drafted on 3.12.2026 as meeting 6 and renumbered on 8.12.2026
+ 7: dict(date='17.12.2026', draft=True, autofit=True, h1=('חוב ורווחיות:', 'מי מממן, וכמה זה מניב?'), title='חוב ורווחיות',
          sub='שתי שאלות בלבד, לעומק: כמה מהנכסים של החברה ממומן בחוב, וכמה הם מניבים לבעלים. על שני אולפני פודקאסט, וחברות מדיה אמיתיות.', chip='כל שאלה נפתרת ב-Excel',
          cover='שני אולפנים, אותו ציוד; התחייבויות מסך הנכסים וחוב להון, ולמה לא כל התחייבות היא הלוואה; נטפליקס ורשת 13; כיסוי ריבית ועליית ריבית; רווח נקי שמסתיר: וורנר ברדרס וסקולסטיק; המנוף: תשואה על הנכסים ועל ההון; דופונט לטיימס, ספוטיפיי ונטפליקס; יחסי שוק; קפה נועה בבנק; תרגול עצמי.',
          next_h='יסודות המימון: ריבית וערך הזמן של הכסף', next_t='שקל היום שווה יותר משקל בעוד שנה. ריבית, ערך עתידי וערך נוכחי, ב-Excel.')}[LESSON]
@@ -552,6 +559,7 @@ exec(R('content_v.py'))
 exec(R('content_h.py'))
 for _f in {1: ['content_l1a.py', 'content_l1d.py', 'content_l1e.py'], 2: ['content_l2a.py', 'content_noa.py', 'content_l2b.py', 'content_l2d.py'],
            3: ['content_l3o.py', 'content_noa.py', 'content_l3r.py', 'content_l3n.py', 'content_l3m.py', 'content_l3t.py'],
-           4: ['content_l4o.py', 'content_l4x.py', 'content_l4t.py'], 5: ['content_x5.py', 'content_l5h.py', 'content_l5v.py', 'content_l5o.py', 'content_l5a.py', 'content_l5b.py', 'content_l5c.py', 'content_l5t.py'],
-           6: ['content_x5.py', 'content_l5h.py', 'content_l5v.py', 'content_l6o.py', 'content_l6v.py', 'content_l6y.py', 'content_l6t.py']}[LESSON]:
+           4: ['content_l4o.py', 'content_l4x.py', 'content_l4t.py'], 5: ['content_x5.py', 'content_l5h.py', 'content_l5v.py', 'content_l5o.py', 'content_l5a.py', 'content_l5s.py'],
+           6: ['content_x5.py', 'content_l5h.py', 'content_l5v.py', 'content_l6o.py', 'content_l6c.py', 'content_l6d.py', 'content_l6g.py', 'content_l6t.py'],
+           7: ['content_x5.py', 'content_l5h.py', 'content_l5v.py', 'content_l7o.py', 'content_l7v.py', 'content_l7y.py', 'content_l7t.py']}[LESSON]:
     exec(R(_f))

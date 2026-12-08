@@ -8,7 +8,7 @@ then part 6: what we learned (three tools), a pocket card of four formulas, and 
 
 Shay's review of the draft (3.12.2026): too many families, a quick survey without integration; few embedded sheets; not enough press,
 companies and media industry; the audience is communication students, not finance students. Decision: meeting 5 answers two
-questions only, in depth; leverage, profitability, market ratios and the decision move to meeting 6 (PLAN_L6.md).
+questions only, in depth; leverage, profitability, market ratios and the decision move to meeting 6 (since 8.12.2026: meeting 7, PLAN_L7.md).
 
 1. **Maya** (content_l5o.py): a freelance video editor, profitable and in overdraft for three months; what "שוטף + 90" means (calendar);
    the two questions of the day; why a ratio and not an amount.
@@ -34,3 +34,11 @@ Booklet after meeting 5: 3-1, 3-2. Shared helpers: content_x5.py (ported visuals
 Noa: current assets 101,400 / 217,600, inventory 8,000 / 12,000, customers 12,000 / 20,000, suppliers 9,000 / 14,000, current
 liabilities 11,500 / 17,000, liabilities 49,000 / 42,000, equity 172,400 / 295,600, assets 221,400 / 337,600, sales 504,000 / 600,000,
 cost of sales 228,000 / 270,000, operating profit 126,000 / 164,000, finance 6,000 / 4,000, net profit 92,400 / 123,200.
+
+## Meeting 5 as taught (3.12.2026), and the split of 8.12.2026
+
+The recording (YouTube UXwhRzXlJwQ) ends on slide 28 of 76, x-adj, with Shay's note on screen: from there on the data are about
+relative and differential collection, a hard topic to explain from zero and very slowly before the numbers. So slides 1 to 27
+(through s-q-when) were taught. Meeting 5 now ends there, followed by a new part 4 (content_l5s.py): what we learned (three ratios,
+when each matters and when less), a pocket card of three formulas, and six self practice exercises on the three ratios only
+(t-4 and t-5 were the meeting 5 MCs m-q1 and m-q2). Booklet after meeting 5: 3-1 only. The rest moved to meeting 6 (PLAN_L6.md).
