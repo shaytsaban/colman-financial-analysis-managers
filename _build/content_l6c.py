@@ -97,8 +97,12 @@ QX('x-adj', 'נסו בגיליון', 'כמה באמת יגיע מהמלאי ומ
    done='מה יגיע: 290, 168, 138. יחס שוטף מציאותי: 1.45, 0.84, 0.69.', xtitle='יחס שוטף מציאותי של שלושה עסקים', qmc=_DEER)
 
 # ---------------------------------------------------------------- 8. the reading
+# Yoel Geva Salomon and the kabanos (Shay, 10.12.2026): shown only when img/yoel.jpg exists (made by yoel_photo.py), deck only
+_YP = os.path.join(H, 'img', 'yoel.jpg')
+_YOEL = (f'<div class="yoel"><img src="data:image/jpeg;base64,{_b64.b64encode(open(_YP, "rb").read()).decode()}" alt="יואל גבע סלומון">'
+         f'<div class="bub"><b>{TX("למה אחוז המימוש של המרכול 95%?")}</b> {TX("כי יואל גבע סלומון לא משאיר קבנוס על המדף.")}</div></div>') if MODE == 'deck' and os.path.exists(_YP) else ''
 S('s-col7', 'מה הגיליון מראה', 'מה הגיליון מראה: אותו 1.50 על הנייר, שלושה סיפורים במציאות',
-  '<div class="row g55 top"><div class="col">' + ('<div class="card">' + PAIRBAR([('מרכול השכונה', 1.45, '#0f9d90'), ('הוצאת דפים', 0.84, '#27447f'), ('סטייל אופנה', 0.69, '#c4421f')]) + '</div>')
+  '<div class="row g55 top"><div class="col">' + ('<div class="card">' + PAIRBAR([('מרכול השכונה', 1.45, '#0f9d90'), ('הוצאת דפים', 0.84, '#27447f'), ('סטייל אופנה', 0.69, '#c4421f')], **({'H': 285} if _YOEL else {})) + '</div>') + _YOEL
   + '</div><div class="col">'
   + ST(4, '<b class="ct">🥛 ' + TX('המרכול: 1.45') + '</b><p class="lg">' + TX('כמעט כמו על הנייר. המלאי שלו הוא כמעט כסף, ולכן היחס המהיר, 0.50, החמיר איתו מדי.') + '</p>', cls='card ok')
   + ST(5, '<b class="ct">📚 ' + TX('דפים: 0.84') + '</b><p class="lg">' + TX('מתחת ל-1: בלי מכירות חדשות או אשראי, חסר לה כסף לחודשיים. אם תמכור 60% מהמלאי: 1.14.') + '</p>', cls='card warn')
