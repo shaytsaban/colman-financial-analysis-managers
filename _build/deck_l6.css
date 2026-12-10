@@ -39,3 +39,5 @@
 .nr-ch i.on{background:var(--c);color:#fff}.nr-ch i.off{background:repeating-linear-gradient(135deg,#eef1f7 0 6px,#dde3ee 6px 12px);color:#5d6a86}
 .ones.sch .orow{grid-template-columns:1fr 150px;row-gap:2px;padding:8px 18px}.ones.sch .orow .o-l{font-size:23px}.ones.sch .orow .o-m{grid-column:1/-1;font-size:19px}
 .rres em{font-size:17px}.rres em .n{font-size:inherit}
+.deer{display:flex;align-items:center;gap:10px;margin-top:8px}.deer img{width:128px;height:96px;object-fit:cover;border-radius:14px;flex:none;box-shadow:0 2px 0 var(--line),0 8px 18px rgba(22,33,58,.12)}
+.deer .bub{margin:0;max-width:none;flex:1;font-size:17px;padding:6px 12px;font-weight:600;border-radius:16px 16px 4px 16px}.deer .bub b{display:block;font-size:18.5px;color:#c4421f}
