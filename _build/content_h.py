@@ -56,9 +56,10 @@ def POP(n, html, cls=''):
     return ST(n, html, cls='pop ' + cls)
 
 
-def MC1(sid, title, q, opts, a, why, art=None, story=None, side=None, foot=None, toon=None):
-    """One multiple choice question on its own slide, in large type, with an illustration beside it."""
-    item = mc(sid + '-q', q, opts, a, why)
+def MC1(sid, title, q, opts, a, why, art=None, story=None, side=None, foot=None, toon=None, more=None):
+    """One multiple choice question on its own slide, in large type, with an illustration beside it.
+    more: (title, paragraphs) for a detailed explanation popup under the question (meeting 6 on; None leaves earlier decks unchanged)."""
+    item = mc(sid + '-q', q, opts, a, why) + (MORE(*more) if more else '')
     if MODE == 'pdf':
         S(sid, title, title, (side or '') + (f'<p>{TX(story)}</p>' if story else '') + item + (f'<p class="mcfoot">* {TX(foot)}</p>' if foot else '')); return
     sideh = side

@@ -1,4 +1,18 @@
-# Meeting 6 (DRAFT, 10.12.2026): how much will really be collected, and when the money comes back
+# Meeting 6 (taught 10.12.2026): how much will really be collected
+
+**Cut on 10.12.2026.** The class reached slide 20 (m-r3, the third question on collection), the end of part 2. The last 10 to 15
+minutes of the recording were lost, so slides 15 to 20 (s-col8, s-schol, s-cash, m-r1, m-r2, m-r3) carry detailed explanation popups
+(`MORE`; on the MCs through the new `more=` of `MC1`, which leaves earlier decks unchanged), and the hub carries Shay's apology at the
+top and in the meeting 6 card. Shay's class notes on the recording: slide 5 got the rule for comparing the quick ratio between
+companies (the value and the risk in the inventory); slide 16 is marked לא למבחן and tells the Goosebumps story (Education Week,
+12.3.1997: on 20.2.1997 Scholastic's stock fell over 40% in a day, $13M reserve for returns). Shay wrote "הוצאה רוסית"; Scholastic is
+American, and the slide says so. Meeting 6 now = parts 1-2 as taught + part 3 (content_l6s.py): what we learned, pocket card, six
+self practice exercises on collection (sorter, radio aging, קטנטנים, אולפני תדר, bakery against gadget shop, Gal against the bank).
+Booklet: new 3-9 (Ofek, realistic current ratio). Days, the cash cycle and Gal at the bank moved to meeting 7 (PLAN_L7.md); debt
+and returns to meeting 8 (PLAN_L8.md). Helpers moved to content_x6.py (exec'd by meetings 6 and 7).
+
+The draft plan, as built on 8.12.2026:
+
 
 Built on 8.12.2026 from the part of meeting 5 that was not reached (slides 28 to 76 of the 3.12 deck), with Shay's note from the
 recording: relative and differential collection must be explained from zero and very slowly before the numbers. Debt and returns,
