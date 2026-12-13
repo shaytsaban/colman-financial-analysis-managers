@@ -3,7 +3,7 @@ import os, re
 H = os.path.dirname(os.path.abspath(__file__))
 n = lambda s: f'<span class="n">{s}</span>'
 # the recordings of each meeting: (YouTube id or '' until it is uploaded, label)
-REC = {1: [('esIJkot7pak', 'חלק א׳: עד ההפסקה'), ('c-G8rGVlHvk', 'חלק ב׳: אחרי ההפסקה')], 2: [('xTjCtHV8bIE', 'השיעור המלא')], 3: [('YC2izhGAWrY', 'השיעור המלא')], 4: [('FtvLZXZig6k', 'השיעור המלא')], 5: [('UXwhRzXlJwQ', 'השיעור המלא')]}
+REC = {1: [('esIJkot7pak', 'חלק א׳: עד ההפסקה'), ('c-G8rGVlHvk', 'חלק ב׳: אחרי ההפסקה')], 2: [('xTjCtHV8bIE', 'השיעור המלא')], 3: [('YC2izhGAWrY', 'השיעור המלא')], 4: [('FtvLZXZig6k', 'השיעור המלא')], 5: [('UXwhRzXlJwQ', 'השיעור המלא')], 6: [('5RA5rbdL7vo', 'השיעור, בלי 10 עד 15 הדקות האחרונות')]}
 
 
 def rec(k, date='5.11.2026'):
@@ -364,7 +364,7 @@ page = f'''<!doctype html>
 <li>מאיפה באים האחוזים: גיול לקוחות, ניסיון העבר, IFRS 9 ו-IAS 2</li>
 <li>סקולסטיק ו״צמרמורת״ (להעשרה, לא למבחן), ויחס המזומן של חברות מדיה</li>
 <li>מה למדנו, כרטיס כיס, ותרגול עצמי: שישה תרגולים עם פתרון מלא</li>
-</ul>{apol6(sn(SL6, "s-col8"), sn(SL6, "m-r3"))}{rec_wait(6, "10.12.2026")}</div>
+</ul>{apol6(sn(SL6, "s-col8"), sn(SL6, "m-r3"))}{rec(6, "10.12.2026")}</div>
 <div><h4>חומרי השיעור</h4>
 <div class="grp"><h5>1. בשיעור</h5><div class="links">
 <a class="lk p" href="lectures/lecture-6/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור</b><span class="d">{n(NS6)} שקפים, {n(NX6)} גיליונות Excel חיים ושאלות ליד הנתונים, מהקל אל הכבד.</span></span></a>
