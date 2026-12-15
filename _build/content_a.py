@@ -47,8 +47,8 @@ LMETA = {
  # meeting 7 (DRAFT, date assumed 17.12.2026): the part of meeting 6 that was not reached on 10.12.2026 (days, the cash cycle, Gal at the
  # bank), with a short recap of collection and five self practice exercises
  7: dict(date='17.12.2026', draft=True, autofit=True, h1=('מתי הכסף חוזר?', 'ימים ומחזור המזומנים'), title='ימי לקוחות, ימי ספקים ומחזור המזומנים',
-         sub='ממשיכים מהמקום שבו עצרנו: במפגש 6 שאלנו כמה יגיע לקופה. היום: מתי, בימים, ומי מממן את הפער. על חברת הפקה, הוצאת ספרים, וחברות מדיה אמיתיות.', chip='כל שאלה נפתרת ב-Excel',
-         cover='רענון: היחס השוטף המציאותי של הוצאת דפים ושלושת העסקים; ימי לקוחות, ימי ספקים וחוק מוסר תשלומים; ימי מלאי ומחזור המזומנים; נטפליקס ושופרסל; גל הפקות בבנק; סימני אזהרה; מה למדנו, כרטיס כיס ותרגול עצמי.',
+         sub='ממשיכים מהמקום שבו עצרנו: במפגש 6 שאלנו כמה יגיע לקופה. היום: מתי, בימים, ומי מממן את הפער. על חברת הפקה, הוצאת ספרים, וחברות מדיה אמיתיות.', chip='כל חישוב נפתר ב-Excel',
+         cover='רענון ומפת החלטה: איזה יחס עונה על איזו שאלה; ימי לקוחות, ימי ספקים וחוק מוסר תשלומים; ימי מלאי ומחזור המזומנים; נטפליקס ושופרסל; גל הפקות בבנק; סימני אזהרה; מה למדנו, כרטיס כיס ותרגול עצמי.',
          next_h='חוב ורווחיות: מי מממן, וכמה זה מניב', next_t='שני אולפני פודקאסט עם אותו ציוד: אחד במימון הבעלים, השני בהלוואה. כמה מהנכסים ממומן בחוב, האם הרווח מכסה את הריבית, וכמה מניב כל שקל של הבעלים.'),
  # meeting 8 (DRAFT, date assumed 24.12.2026): debt and returns, drafted on 3.12.2026 as meeting 6, renumbered 7 on 8.12.2026 and 8 on 10.12.2026
  8: dict(date='24.12.2026', draft=True, autofit=True, h1=('חוב ורווחיות:', 'מי מממן, וכמה זה מניב?'), title='חוב ורווחיות',
@@ -569,6 +569,6 @@ for _f in {1: ['content_l1a.py', 'content_l1d.py', 'content_l1e.py'], 2: ['conte
            3: ['content_l3o.py', 'content_noa.py', 'content_l3r.py', 'content_l3n.py', 'content_l3m.py', 'content_l3t.py'],
            4: ['content_l4o.py', 'content_l4x.py', 'content_l4t.py'], 5: ['content_x5.py', 'content_l5h.py', 'content_l5v.py', 'content_l5o.py', 'content_l5a.py', 'content_l5s.py'],
            6: ['content_x5.py', 'content_l5h.py', 'content_l5v.py', 'content_x6.py', 'content_l6o.py', 'content_l6c.py', 'content_l6s.py'],
-           7: ['content_x5.py', 'content_l5h.py', 'content_l5v.py', 'content_x6.py', 'content_l7o.py', 'content_l7d.py', 'content_l7g.py', 'content_l7t.py'],
+           7: ['content_x5.py', 'content_l5h.py', 'content_l5v.py', 'content_x6.py', 'content_x7.py', 'content_l7o.py', 'content_l7d.py', 'content_l7g.py', 'content_l7t.py'],
            8: ['content_x5.py', 'content_l5h.py', 'content_l5v.py', 'content_l8o.py', 'content_l8v.py', 'content_l8y.py', 'content_l8t.py']}[LESSON]:
     exec(R(_f))

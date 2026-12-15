@@ -268,8 +268,11 @@ def CYCLE_TL(dio, dso, dpo, clicks=(1, 2, 3, 4, 5), names=False, W=1000, maxd=No
         return (f'<g{_st(cl)}><line x1="{X(d):.1f}" y1="{y - 10}" x2="{X(d):.1f}" y2="{y + 10}" stroke="#1b2d55" stroke-width="4"/><text x="{X(d):.1f}" y="{y + 32}" text-anchor="middle" font-size="22" font-weight="800" fill="#1b2d55">{d:g}</text>'
                 f'<text x="{X(d):.1f}" y="{y + 56}" text-anchor="middle" font-size="19" font-weight="700" fill="#5d6a86" direction="rtl">{t}</text></g>')
     def bar(a, b, yy, h, col, bg, t, cl):
-        return (f'<g{_st(cl)}><rect x="{X(a):.1f}" y="{yy}" width="{X(b) - X(a):.1f}" height="{h}" rx="10" fill="{bg}" stroke="{col}" stroke-width="3"/>'
-                f'<text x="{(X(a) + X(b)) / 2:.1f}" y="{yy + h / 2 + 8:.1f}" text-anchor="middle" font-size="22" font-weight="800" fill="{col}" direction="rtl">{t}</text></g>')
+        # a label longer than its bar sits just after the bar's end (meeting 7: the 50 days of supplier credit spilled out of the bar)
+        out = len(t) * 11.5 > X(b) - X(a) - 16
+        tx = (f'<text x="{X(b) + 12:.1f}" y="{yy + h / 2 + 8:.1f}" text-anchor="end" font-size="22" font-weight="800" fill="{col}" direction="rtl">{t}</text>' if out else
+              f'<text x="{(X(a) + X(b)) / 2:.1f}" y="{yy + h / 2 + 8:.1f}" text-anchor="middle" font-size="22" font-weight="800" fill="{col}" direction="rtl">{t}</text>')
+        return f'<g{_st(cl)}><rect x="{X(a):.1f}" y="{yy}" width="{X(b) - X(a):.1f}" height="{h}" rx="10" fill="{bg}" stroke="{col}" stroke-width="3"/>' + tx + '</g>'
     p.append(mark(0, 'קנייה', 0))
     p.append(mark(dpo, 'תשלום לספק', clicks[0]))
     p.append(bar(0, dpo, y + 66, 42, K_AP, '#efe9ff', lab(f'אשראי מהספק: {dpo:g} יום', f'ימי ספקים: {dpo:g}'), clicks[0]))
@@ -280,7 +283,7 @@ def CYCLE_TL(dio, dso, dpo, clicks=(1, 2, 3, 4, 5), names=False, W=1000, maxd=No
     p.append(f'<g{_st(clicks[3])}><path d="M{X(0):.1f} {y - 66}v-14H{X(oc):.1f}v14" fill="none" stroke="#1b2d55" stroke-width="3"/>'
              f'<text x="{X(oc / 2):.1f}" y="{y - 90}" text-anchor="middle" font-size="22" font-weight="800" fill="#1b2d55" direction="rtl">{lab(f"מקנייה ועד מזומן: {oc:g} יום", f"מחזור תפעולי: {oc:g} יום")}</text></g>')
     if cc >= 0:
-        p.append(f'<g{_st(clicks[4])}><rect x="{X(dpo):.1f}" y="{y + 118}" width="{X(oc) - X(dpo):.1f}" height="46" rx="12" fill="#fde2da" stroke="{K_CC}" stroke-width="3.5"/>'
+        p.append(f'<g class="st hot" data-n="{clicks[4] * 10}"><rect x="{X(dpo):.1f}" y="{y + 118}" width="{X(oc) - X(dpo):.1f}" height="46" rx="12" fill="#fde2da" stroke="{K_CC}" stroke-width="3.5"/>'
                  f'<text x="{(X(dpo) + X(oc)) / 2:.1f}" y="{y + 149}" text-anchor="middle" font-size="24" font-weight="800" fill="{K_CC}" direction="rtl">{lab(f"{cc:g} יום: {title_cc}", f"מחזור המרת המזומן: {cc:g} יום")}</text></g>')
     else:
         p.append(f'<g{_st(clicks[4])}><rect x="{X(oc):.1f}" y="{y + 118}" width="{X(dpo) - X(oc):.1f}" height="46" rx="12" fill="#dcf5e6" stroke="#107c41" stroke-width="3.5"/>'

@@ -7,7 +7,7 @@ MODE = 'deck'
 LESSON = int(sys.argv[1]) if len(sys.argv) > 1 else 1
 exec(R('content_a.py'))
 # styles of the 2026-11-24 review round, from meeting 4 on only: taught decks rebuild byte-identical
-L4CSS = (('\n' + R('deck_l4.css')) if LESSON >= 4 else '') + (('\n' + R('deck_l5.css') + '\n' + R('deck_l5x.css')) if LESSON >= 5 else '') + (('\n' + R('deck_l6.css')) if LESSON >= 6 else '') + (('\n' + R('deck_l8.css')) if LESSON >= 8 else '')
+L4CSS = (('\n' + R('deck_l4.css')) if LESSON >= 4 else '') + (('\n' + R('deck_l5.css') + '\n' + R('deck_l5x.css')) if LESSON >= 5 else '') + (('\n' + R('deck_l6.css')) if LESSON >= 6 else '') + (('\n' + R('deck_l7.css')) if LESSON >= 7 else '') + (('\n' + R('deck_l8.css')) if LESSON >= 8 else '')
 
 HEAD = f'{COURSE} · מפגש {LESSON}' + (f' · {LMETA["date"]}' if LMETA['date'] else '')
 
@@ -57,7 +57,7 @@ tail = R('shell/tail.html')
 # the glossary of a lesson holds the terms its slides use
 _used = set(re.findall(r'data-t="(\w+)"', slides_html))
 gj = json.dumps({k: {f: (TX(FXW(v)) if f != 'en' else v) for f, v in g.items()} for k, g in G.items() if k in _used}, ensure_ascii=False)
-js = f'const COURSE={json.dumps(COURSE, ensure_ascii=False)};const LESSON={LESSON};\nconst G={gj};\n' + R('deck.js') + '\n' + R('xl.js') + '\n' + R('act.js') + (('\n' + R('autofit.js')) if LMETA.get('autofit') else '')
+js = f'const COURSE={json.dumps(COURSE, ensure_ascii=False)};const LESSON={LESSON};\nconst G={gj};\n' + R('deck.js') + '\n' + R('xl.js') + '\n' + R('act.js') + (('\n' + R('deck_l7.js')) if LESSON >= 7 else '') + (('\n' + R('autofit.js')) if LMETA.get('autofit') else '')
 title = f'{COURSE} | שיעור {LESSON} | {LMETA["title"]}'
 html = (f'<!doctype html>\n<html lang="he" dir="rtl">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>{title}</title>\n<style>\n'
         + fonts + base + R('deck.css') + L4CSS + '</style>\n</head>\n<body>\n<div class="stage" id="stage">\n' + slides_html + '\n' + tail

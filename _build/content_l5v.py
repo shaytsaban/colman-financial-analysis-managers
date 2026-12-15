@@ -108,7 +108,7 @@ def GAPTL(dpo, dso, clicks=(1, 2, 3), who_in='הלקוח משלם לנו', who_o
     p.append(bar(0, dpo, y + 66, K_AP, '#efe9ff', f'{who_out}: יום {dpo:g}', clicks[0]))
     p.append(bar(0, dso, y - 60, K_AR, '#fff0d2', f'{who_in}: יום {dso:g}', clicks[1]))
     if gap > 0:
-        p.append(f'<g class="st" data-n="{clicks[2] * 10}"><rect x="{X(dpo):.1f}" y="{y + 122}" width="{X(dso) - X(dpo):.1f}" height="44" rx="12" fill="#fde2da" stroke="{K_CC}" stroke-width="3.5"/>'
+        p.append(f'<g class="st hot" data-n="{clicks[2] * 10}"><rect x="{X(dpo):.1f}" y="{y + 122}" width="{X(dso) - X(dpo):.1f}" height="44" rx="12" fill="#fde2da" stroke="{K_CC}" stroke-width="3.5"/>'
                  f'<text x="{(X(dpo) + X(dso)) / 2:.1f}" y="{y + 152}" text-anchor="middle" font-size="22" font-weight="800" fill="{K_CC}">{gap:g}</text>'
                  f'<text x="{X(dpo) - 14:.1f}" y="{y + 152}" text-anchor="start" font-size="21" font-weight="800" fill="{K_CC}" direction="rtl">{gap:g} יום: {cap_gap}</text></g>')
     return f'<svg class="cyctl" viewBox="0 0 {W} {y + 176}" dir="ltr" role="img" aria-label="מתי משלמים ומתי מקבלים">' + ''.join(p) + '</svg>'

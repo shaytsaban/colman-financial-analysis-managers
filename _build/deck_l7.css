@@ -1,0 +1,96 @@
+/* ===== meeting 7 on (2026-12-15): animated timelines, decision map, race, memes, practice ladder, direction chips ===== */
+/* timelines grow along the axis, in the order the days pass; the labels follow the bar */
+svg.cyctl .st rect,svg.waitbar .st rect{transform:scaleX(0);transform-box:fill-box;transform-origin:0 50%;transition:transform 1s cubic-bezier(.25,.8,.25,1)}
+svg.cyctl .st.show rect,svg.waitbar .st.show rect{transform:scaleX(1)}
+svg.cyctl .st text{opacity:0;transition:opacity .45s ease .7s}
+svg.cyctl .st.show text{opacity:1}
+svg.cyctl .st line{opacity:0;transition:opacity .3s ease .55s}
+svg.cyctl .st.show line{opacity:1}
+svg.cyctl .st.hot.show rect{animation:l7pulse 1.1s ease-in-out 1.05s 2}
+@keyframes l7pulse{50%{stroke-width:7px;filter:drop-shadow(0 0 7px rgba(196,66,31,.55))}}
+
+/* decision map */
+.dmap{display:grid;grid-template-columns:440px 1fr;gap:16px;align-items:start}
+.dm-side{display:flex;flex-direction:column;gap:7px}
+.dm-hint{font-size:18px;color:#5d6a86;font-weight:700;line-height:1.35}
+.dm-q{all:unset;cursor:pointer;display:flex;gap:10px;align-items:flex-start;background:#fff;border:2px solid #d8deea;border-radius:14px;padding:9px 12px;font-size:19px;line-height:1.35;color:#1b2d55;transition:border-color .2s,background .2s,transform .2s}
+.dm-q:hover{border-color:#ff6a4d;transform:translateX(-3px)}
+.dm-q.on{border-color:#ff6a4d;background:#fff4ef;box-shadow:0 4px 14px rgba(255,106,77,.18)}
+.dm-qn{flex:none;width:28px;height:28px;border-radius:50%;background:#1b2d55;color:#fff;font-weight:800;display:grid;place-items:center;font-size:17px;margin-top:1px}
+.dm-q.on .dm-qn{background:#ff6a4d}
+.dm-ans{position:relative;min-height:150px;background:#fff9e8;border:2px dashed #f0b429;border-radius:14px;padding:10px 14px}
+.dm-a0{color:#8a93aa;font-size:18px;font-weight:700}
+.dm-ans:has(.dm-a.on) .dm-a0{display:none}
+.dm-a{display:none;font-size:18.5px;line-height:1.38}.dm-a b{color:#c4421f;font-size:20px}.dm-a p{margin:3px 0 0}
+.dm-a.on{display:block;animation:l7in .45s ease both}
+@keyframes l7in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.dm-map{padding:8px 10px}
+.dm-svg{width:100%;height:auto;display:block}
+.dm-n rect,.dm-n polygon{fill:#f4f6fb;stroke:#9aa6c2;stroke-width:3;transition:fill .3s,stroke .3s}
+.dm-n text{fill:#1b2d55;transition:fill .3s}
+.dm-s rect{fill:#1b2d55;stroke:#1b2d55}.dm-s text{fill:#fff}
+.dm-d polygon{fill:#fff7e0;stroke:#e8960c}
+.dm-leaf,.dm-w{cursor:pointer}
+.dm-leaf rect{fill:#e9f6f4;stroke:#0f9d90}.dm-v{fill:#0f9d90!important}
+.dm-w rect{fill:#fff;stroke:#7a5af5;stroke-dasharray:8 6}.dm-w text{fill:#5b3fd6}
+.dm-n.lit rect,.dm-n.lit polygon{fill:#ff6a4d;stroke:#c4421f}
+.dm-n.lit text,.dm-n.lit .dm-v{fill:#fff!important}
+.dm-s.lit rect{fill:#1b2d55;stroke:#ff6a4d;stroke-width:5}
+.dm-leaf.lit rect,.dm-w.lit rect{animation:l7pop .5s cubic-bezier(.2,.9,.3,1.4) both;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes l7pop{from{transform:scale(.8)}to{transform:none}}
+.dm-e{stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset .3s ease}
+.dm-e.lit{stroke-dashoffset:0}
+.dm-yn.lit{fill:#c4421f}
+
+/* who pays first */
+.race{display:flex;flex-direction:column;gap:9px}
+.rc-row{display:grid;grid-template-columns:300px 1fr;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:8px 14px;box-shadow:0 2px 10px rgba(27,45,85,.07)}
+.rc-who b{font-size:22px;color:#1b2d55;display:block}
+.rc-who p{margin:3px 0 0;font-size:17px;line-height:1.35;color:#3a4560}
+.rc-pill{display:inline-block;margin-top:4px;padding:2px 10px;border-radius:99px;font-size:17.5px;font-weight:800}
+.rc-pill.g{background:#dcf5e6;color:#107c41}.rc-pill.r{background:#fde2da;color:#c4421f}
+.rc-svg{width:100%;height:auto;display:block}
+.rc-row .rc-c{transform:translateX(var(--f));opacity:0;transition:transform 1.1s cubic-bezier(.25,.8,.25,1),opacity .25s}
+.rc-row.show .rc-c{transform:none;opacity:1}
+.rc-row .rc-out{transition-delay:.25s}
+.rc-row .rc-gap{transform:scaleX(0);transform-box:fill-box;transform-origin:0 50%;transition:transform .7s ease 1.25s}
+.rc-row.show .rc-gap{transform:scaleX(1)}
+.rc-row .rc-l{opacity:0;transition:opacity .4s ease 1.1s}
+.rc-row.show .rc-l{opacity:1}
+
+/* memes: an original cartoon with a top and a bottom caption */
+.meme{background:#1b2d55;border-radius:18px;padding:10px 14px 12px;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 6px 18px rgba(27,45,85,.25)}
+.mm-t,.mm-b{color:#fff;font-weight:900;font-size:22px;line-height:1.25;text-align:center;text-shadow:0 2px 0 #0b1530,0 0 6px rgba(0,0,0,.4)}
+.mm-a{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 50% 45%,#fff 58%,#dfe6f6 59%);display:grid;place-items:center;margin:4px 0}
+.mm-a svg{width:128px;height:128px}
+.meme.st{transform:scale(.9) rotate(-1.5deg);transition:opacity .45s ease,transform .5s cubic-bezier(.2,.9,.3,1.4)}
+.meme.st.show{transform:none}
+
+/* the practice ladder */
+.stairs{display:flex;align-items:flex-end;gap:12px;height:330px;padding:0 4px}
+.stp{all:unset;cursor:pointer;flex:1;height:calc(118px + var(--k) * 40px);background:linear-gradient(180deg,#27447f,#1b2d55);color:#fff;border-radius:16px 16px 6px 6px;padding:12px 12px 10px;display:flex;flex-direction:column;gap:4px;box-shadow:0 6px 16px rgba(27,45,85,.22);transition:transform .2s,box-shadow .2s}
+.stp:hover{transform:translateY(-5px);box-shadow:0 10px 22px rgba(27,45,85,.3)}
+.stp:nth-child(2){background:linear-gradient(180deg,#1aa99b,#0f7f74)}.stp:nth-child(3){background:linear-gradient(180deg,#f0a33a,#c97a07)}
+.stp:nth-child(4){background:linear-gradient(180deg,#ff7a5c,#d9482a)}.stp:nth-child(5){background:linear-gradient(180deg,#7a5af5,#5333c9)}
+.stp-k{font-size:17.5px;font-weight:800;opacity:.9}
+.stp b{font-size:21px;line-height:1.25}
+.stp-kd{font-size:17.5px;opacity:.92;margin-top:auto}
+.stp-dots{display:flex;gap:4px}.stp-dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.3)}.stp-dots i.on{background:#ffd37a}
+
+/* direction chips: drawn triangles, no arrow characters */
+.dch{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:18px;padding:2px 11px 2px 9px;border-radius:99px;white-space:nowrap}
+.dch i{width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent}
+.dch.up i{border-bottom:13px solid currentColor}.dch.down i{border-top:13px solid currentColor}.dch.flat i{width:16px;height:5px;border:0;background:currentColor;border-radius:3px}
+.dch.dc-g{background:#dcf5e6;color:#107c41}.dch.dc-r{background:#fde2da;color:#c4421f}.dch.dc-n{background:#eef0f5;color:#5d6a86}
+
+/* signal cards: a stamp says whether Gal shows the signal */
+.sg{position:relative}.sig5 .sg{padding-bottom:58px}
+.gstamp{position:absolute;left:10px;bottom:10px;font-size:17px;font-weight:900;padding:3px 10px;border:3px solid;border-radius:8px;transform:rotate(-8deg) scale(1.25);opacity:0;transition:opacity .25s,transform .35s cubic-bezier(.2,.9,.3,1.4)}
+.gstamp.show{opacity:1;transform:rotate(-8deg)}
+.gstamp.y{color:#c4421f;border-color:#c4421f;background:#fff4f0}.gstamp.no{color:#8a93aa;border-color:#b7bfd2;background:#f7f8fb}
+.sg.hit{outline:3px solid transparent;transition:outline-color .3s}
+
+@media print{.rc-row .rc-c,.rc-row .rc-gap,.rc-row .rc-l,.gstamp,.meme.st{transform:none!important;opacity:1!important}.dm-e{stroke-dashoffset:1}}
+
+/* s-g7read (15.12.2026): the chips made the rows lower; taller rows fill the slide again */
+#s-g7read .rd7 td,#s-g7read .rd7 th{padding-top:15px;padding-bottom:15px}
