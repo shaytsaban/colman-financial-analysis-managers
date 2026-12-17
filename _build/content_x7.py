@@ -102,3 +102,59 @@ def STAIRS(items):
 def DIRC(way, good, lab):
     """A drawn direction chip: way up, down or flat; good: g (green), r (red) or n (grey)."""
     return f'<span class="dch {way} dc-{good}" dir="rtl"><i></i>{TX(lab)}</span>'
+
+
+# ---------------------------------------------------------------- active layer (Shay, 17.12.2026: "יותר אקטיבי ופחות מצגתי ... ותשפר פדגוגיה")
+# GUESS: the students commit to a guess before the slide reveals the number. TRY: they compute it themselves and check (result only,
+# a cue on the first miss, the answer with its explanation on the second). LAB7: the cash cycle as three sliders, with three challenges.
+# All deck only: the summary PDF keeps the worked content.
+def GUESS(q, opts, a, after='', fl=True):
+    if MODE != 'deck':
+        return ''
+    bs = ''.join(f'<button type="button" class="gq-b" data-i="{i}">{TX(o)}</button>' for i, o in enumerate(opts))
+    h = (f'<div class="gq" data-a="{a}"><span class="gq-q"><i>נחשו קודם</i>{TX(q)}</span><span class="gq-o">{bs}</span>'
+         f'<span class="gq-a">{TX(after)}</span></div>')
+    return f'<div class="flw">{h}</div>' if fl else h   # floats over the part still hidden, and leaves at the first click
+
+
+def TRY(q, val, tol, show, cue, why, unit='', fl=True):
+    if MODE != 'deck':
+        return ''
+    h = (f'<div class="ty" data-v="{val}" data-tol="{tol}"><span class="ty-q"><i>נסו לבד</i>{TX(q)}</span>'
+            f'<span class="ty-in"><input class="ty-i" inputmode="decimal" dir="ltr" autocomplete="off" aria-label="התשובה שלכם">'
+            f'<span class="ty-u">{TX(unit)}</span><button type="button" class="ty-b">בדיקה</button></span>'
+            f'<span class="ty-m"></span><span class="ty-cue" hidden>{TX(cue)}</span><span class="ty-why" hidden>{TX("התשובה: " + show + ". " + why)}</span></div>')
+    return f'<div class="flw">{h}</div>' if fl else h
+
+
+def LAB7(presets, challenges):
+    """presets: [(name, inv, cus, sup, cost_per_day or None)]; challenges: [(text, preset index or -1, test, done text)],
+    test in JS terms on c (cycle), i, u, s (inventory, customer, supplier days)."""
+    if MODE != 'deck':
+        return ''
+    import json as _j
+    pb = ''.join(f'<button type="button" class="lb-p" data-p="{k}">{TX(p[0])}</button>' for k, p in enumerate(presets))
+    sl = ''.join(f'<label class="lb-r lb-{k}"><span class="lb-n">{TX(n)}</span><input type="range" min="0" max="{mx}" step="1" data-k="{k}" dir="ltr">'
+                 f'<b class="lb-v" data-k="{k}">0</b></label>' for k, n, mx in (('i', 'ימי מלאי', 200), ('u', 'ימי לקוחות', 200), ('s', 'ימי ספקים', 200)))
+    ch = ''.join(f'<li data-p="{p}" data-t="{t}"><span class="lb-ck"></span><span class="lb-ct">{TX(x)}</span><span class="lb-cd">{TX(d)}</span></li>'
+                 for x, p, t, d in challenges)
+    data = _j.dumps([dict(n=p[0], i=p[1], u=p[2], s=p[3], c=p[4]) for p in presets], ensure_ascii=False).replace('"', '&quot;')
+    tl = ('<div class="lb-tl" dir="ltr"><div class="lb-ax"></div><div class="lb-seg lb-si">מלאי</div><div class="lb-seg lb-su">לקוחות</div>'
+          '<div class="lb-gap"></div><div class="lb-mk lb-ms"><span>משלמים לספק</span></div><div class="lb-mk lb-mu"><span>הכסף חוזר מהלקוח</span></div>'
+          '<div class="lb-tk">' + ''.join(f'<i style="left:{d / 3}%">{d}</i>' for d in range(0, 301, 50)) + '</div></div>')
+    return (f'<div class="lab7" data-p="{data}"><div class="lb-top"><span class="lb-pl">חברה:</span>{pb}</div>'
+            f'<div class="lb-g"><div class="lb-ctl card">{sl}</div><div class="lb-out card">{tl}'
+            '<div class="lb-res"><span>מחזור המזומנים</span><b class="lb-c">0</b><span>ימים</span><span class="lb-mn"></span></div>'
+            '<div class="lb-msg"></div></div></div><ol class="lb-ch">' + ch + '</ol></div>')
+
+
+def INJECT(sid, marker, html):
+    """Put an active block into the slide just built: after the first `marker` in its body, or at the top when marker is ''."""
+    s = SL[-1]
+    assert s['id'] == sid, (s['id'], sid)
+    if not html:
+        return
+    b = s['body']
+    k = b.find(marker) + len(marker) if marker else 0
+    assert not marker or k >= len(marker), (sid, marker)
+    s['body'] = b[:k] + html + b[k:]

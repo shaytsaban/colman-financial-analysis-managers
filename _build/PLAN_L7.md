@@ -39,3 +39,17 @@ Scope: meeting 7 only (the next lesson). New files, gated: `deck_l7.css` (LESSON
   sorter row 2 = the freelancer's own customer days; t-4 says "90 אלפי ש״ח"; t-3 says revenue includes media; negative days written
   "−62" (U+2212) so the minus sits on the left inside the LTR number run; route minutes match the openers; chip "כל חישוב נפתר ב-Excel".
   Left as is: Dapim's "90% within two months" vs 73 customer days (meeting 6's taught framing), and story dates 31.12.2026.
+
+## 17.12.2026 morning: active round ("יותר אקטיבי ופחות מצגתי ... ותשפר פדגוגיה")
+All new helpers sit in content_x7.py (deck only, PDF mode returns ''), CSS and JS in deck_l7.css / deck_l7.js (LESSON >= 7).
+- **GUESS** (commit before the number): o-dso (how long until the customers pay?), s-law (may a ministry pay on day 60 if both signed?),
+  s-neg (whose cash comes in before it goes out?). **TRY** (compute alone, result-only check, cue on the first miss, answer on the
+  second): o-dpo (73), o-dio (125). Both float over the part still hidden (`.flw`, zero height) and leave at the first click, so the
+  layout and autofit are unchanged.
+- **lab-ccc** (new, after x-ccc): three sliders (inventory, customer, supplier days), a live day axis, the cycle, the money tied
+  (publisher only: 148 days, about 178), and three challenges that tick themselves (Dapim under 100; Gal pays freelancers after 30;
+  make Gal's cycle negative). Gal's preset shows days only (18 vs the 18.25 on s-gap would give 54 vs 55).
+- **s-g7read:** each row asks 👍 / 👎 / 😐 before its chip, and "מה זה אומר" stays hidden until the row is voted.
+- **s-signals:** each card asks "יש אצל גל / אין" where the stamp will land; the stamp comes with the vote (or at the old step).
+- **x-exit** (new, end of part 4): exit ticket, three TRY + one GUESS, invented "קוביה" and a designer, labelled; in the PDF a table
+  with worked answers. Autofit measures with every answer open (`.slide.afm .ty-why`), so an answered ticket still fits.
