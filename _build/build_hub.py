@@ -3,7 +3,7 @@ import os, re
 H = os.path.dirname(os.path.abspath(__file__))
 n = lambda s: f'<span class="n">{s}</span>'
 # the recordings of each meeting: (YouTube id or '' until it is uploaded, label)
-REC = {1: [('esIJkot7pak', 'חלק א׳: עד ההפסקה'), ('c-G8rGVlHvk', 'חלק ב׳: אחרי ההפסקה')], 2: [('xTjCtHV8bIE', 'השיעור המלא')], 3: [('YC2izhGAWrY', 'השיעור המלא')], 4: [('FtvLZXZig6k', 'השיעור המלא')], 5: [('UXwhRzXlJwQ', 'השיעור המלא')], 6: [('5RA5rbdL7vo', 'השיעור, בלי 10 עד 15 הדקות האחרונות')]}
+REC = {1: [('esIJkot7pak', 'חלק א׳: עד ההפסקה'), ('c-G8rGVlHvk', 'חלק ב׳: אחרי ההפסקה')], 2: [('xTjCtHV8bIE', 'השיעור המלא')], 3: [('YC2izhGAWrY', 'השיעור המלא')], 4: [('FtvLZXZig6k', 'השיעור המלא')], 5: [('UXwhRzXlJwQ', 'השיעור המלא')], 6: [('5RA5rbdL7vo', 'השיעור עד שקף 16. שקפים 17 עד 20 לא נקלטו')]}
 
 
 def rec(k, date='5.11.2026'):
@@ -15,15 +15,16 @@ def rec(k, date='5.11.2026'):
     return f'<div class="rec1" id="rec-{k}"><h4>הקלטת המפגש, {n(date)}</h4><div class="recrow">{items}</div></div>'
 
 
-# Shay, 10.12.2026: the last 10 to 15 minutes of the recording of meeting 6 were lost; slides 15 to 20 carry detailed explanations
+# Shay, 10.12.2026: the last 10 to 15 minutes of the recording of meeting 6 were lost; slides 15 to 20 carry detailed explanations.
+# Checked on the recording 17.12.2026: it stops at 1:22:26 on slide 16 (Scholastic, counter 16 / 62), so slides 17 to 20 are not in it.
 APOL6_TOP = ('<section class="apol top"><div class="ic">📢</div><div><h2>מפגש 6: סוף ההקלטה לא נקלט</h2><p>בגלל תקלה טכנית, 10 עד 15 הדקות האחרונות של מפגש 6 '
-             'לא נקלטו בהקלטה. הוספתי למצגת הסברים מפורטים מאוד לשקפים 15 עד 20. <a href="#lesson-6">לפרטים, בכרטיס של מפגש 6</a>.</p></div></section>')
+             'לא נקלטו בהקלטה: היא נעצרת בשקף 16, סקולסטיק. הוספתי למצגת הסברים מפורטים מאוד לשקפים 15 עד 20. <a href="#lesson-6">לפרטים, בכרטיס של מפגש 6</a>.</p></div></section>')
 
 
 def apol6(a, b):
     return ('<div class="apol"><h4>התנצלות: סוף ההקלטה של מפגש 6 לא נקלט</h4>'
-            '<p>בגלל תקלה טכנית, 10 עד 15 הדקות האחרונות של מפגש 6 לא נקלטו בהקלטה. אני מתנצל על כך.</p>'
-            f'<p>כדי שלא יחסר לכם דבר, הוספתי למצגת הסברים מפורטים מאוד ל<a href="lectures/lecture-6/presentation.html#s-col8">שקפים {n(a)} עד {n(b)}</a>, שהוצגו בדקות האלה. '
+            '<p>בגלל תקלה טכנית, 10 עד 15 הדקות האחרונות של מפגש 6 לא נקלטו בהקלטה. ההקלטה נעצרת בשקף 16, סקולסטיק, ולכן יחס המזומן ושלוש השאלות על הגבייה, שקפים 17 עד 20, אינם בה. אני מתנצל על כך.</p>'
+            f'<p>כדי שלא יחסר לכם דבר, הוספתי למצגת הסברים מפורטים מאוד ל<a href="lectures/lecture-6/presentation.html#s-col8">שקפים {n(a)} עד {n(b)}</a>, כולל אלה שלא נקלטו. '
             'בכל אחד מהם יש כפתור ״הסבר נוסף״, ובשאלות ההסבר עובר על כל תשובה. אותם הסברים מופיעים גם בסיכום השיעור.</p>'
             '<p>ואני כאן לכל שאלה, במייל: <a href="mailto:shay.tsaban@gmail.com">shay.tsaban@gmail.com</a>. שוב, מתנצל.</p></div>')
 
