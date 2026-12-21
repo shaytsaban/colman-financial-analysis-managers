@@ -35,7 +35,7 @@ def rec_wait(k, date):
             f'<b>הקלטת השיעור</b><span>תועלה כאן אחרי השיעור</span></div></div></div>')
 
 
-UP = [(4, 'יסודות המימון: ריבית וערך הזמן של הכסף'), (5, 'ריבית נומינלית, אפקטיבית וריאלית, והחלטות השקעה'), (6, 'לוחות שפיצר ומימון בתנאי אינפלציה'), (7, 'סיכום וחזרה לקראת הבחינה')]
+UP = [('9 עד 13', 'יסודות המימון: ריבית וערך הזמן של הכסף, ריבית אפקטיבית וריאלית, החלטות השקעה, לוחות שפיצר, וחזרה לקראת הבחינה')]
 D = open(os.path.join(H, '..', 'lectures', 'lecture-1', 'presentation.html'), encoding='utf8').read()
 D2 = open(os.path.join(H, '..', 'lectures', 'lecture-2', 'presentation.html'), encoding='utf8').read()
 D3 = open(os.path.join(H, '..', 'lectures', 'lecture-3', 'presentation.html'), encoding='utf8').read()
@@ -88,7 +88,7 @@ SOLVE4 = solve(4, [
     ('עשרת תרגולי העצמי, לפי הסדר', f'מצגת מפגש 4, חלק 6 (שקפים {sn(SL4, "t-11")} עד {sn(SL4, "t-19")}), ואת הגיליונות גם בקובץ התרגול של מפגש 4', 'שלושה גיליונות, מיון של שאלות לכלים, תרגיל מסכם של גלידריית תמר, שתי טעויות לחפש ושאלת שיפוט', '״הצעד הבא״ בשקף, או קובץ הפתרונות של מפגש 4'),
     ('שני הגיליונות של השיעור, שוב', f'מצגת מפגש 4 (שקפים {sn(SL4, "x-an-hor")} ו-{sn(SL4, "x-an-ver")})', 'ניתוח אופקי וניתוח אנכי על קפה נועה', 'קובץ הפתרונות של מפגש 4'),
     ('חוברת: תרגילים 3-6 ו-3-8', 'קובץ התרגילים של מפגש 4 (למטה בכרטיס)', 'ניתוח אופקי ואנכי ושיעורי רווח, ומבנה המאזן של קונדיטוריית הדס', 'הפתרונות של מפגש 4 בחוברת')],
-    '<b>עוד לא:</b> היחסים הפיננסיים. נזילות במפגשים 5 עד 7, איתנות, רווחיות ויחסי שוק במפגש 8, ואז נפתח גם את התרגול שלהם.')
+    '<b>עוד לא:</b> היחסים הפיננסיים. נזילות במפגשים 5 עד 7, ימים ומחזור המזומנים במפגש 7.')
 SOLVE5 = solve(5, [
     ('ששת תרגולי העצמי, לפי הסדר', f'מצגת מפגש 5, חלק 4 (שקפים {sn(SL5, "t-1")} עד {sn(SL5, "t-6")}), ואת הגיליונות גם בקובץ התרגול של מפגש 5', 'מיון, חנות הצילום של גיל, מגזין העיר, למה היחס המהיר נמוך כל כך, על איזה יחס יסתכל הספק, ומאיה מול הנחה', '״הצעד הבא״ בשקף, או קובץ הפתרונות של מפגש 5'),
     ('הגיליונות של השיעור, שוב', f'מצגת מפגש 5 (שקפים {sn(SL5, "x-cr")}, {sn(SL5, "x-dress")} ו-{sn(SL5, "x-q3")})', 'גל הפקות ושלושת העסקים', 'קובץ הפתרונות של מפגש 5'),
@@ -104,14 +104,11 @@ SOLVE7 = solve(7, [
     ('חמשת תרגולי העצמי, לפי הסדר', f'מצגת מפגש 7, חלק 5 (שקפים {sn(SL7, "t-1")} עד {sn(SL7, "t-5")}), ואת הגיליונות גם בקובץ התרגול של מפגש 7', 'סולם של חמש מדרגות, מהקל אל הקשה: מיון לכלים, טעות לחפש, משרד פרסום, חנות ספרים, ושאלת שיפוט על אותו יחס שוטף', '״הצעד הבא״ בשקף, או קובץ הפתרונות של מפגש 7'),
     ('הגיליונות של השיעור, שוב', f'מצגת מפגש 7 (שקפים {sn(SL7, "x-days")}, {sn(SL7, "x-ccc")} ו-{sn(SL7, "x-g7")})', 'גל הפקות והוצאת דפים', 'קובץ הפתרונות של מפגש 7'),
     ('חוברת: תרגיל 3-2', 'קובץ התרגילים של מפגש 7 (למטה בכרטיס)', 'אופק אלקטרוניקה: ימי לקוחות, מלאי וספקים, ומחזור המזומנים', 'הפתרונות של מפגש 7 בחוברת')],
-    '<b>עוד לא:</b> איתנות, רווחיות ויחסי שוק. נלמד אותם במפגש 8, ואז נפתח גם את התרגול שלהם.')
+    'במפגש 8: חזרה על כל החומר, בשאלות פתוחות.')
 SOLVE8 = solve(8, [
-    ('עשרת תרגולי העצמי, לפי הסדר', f'מצגת מפגש 8, חלק 7 (שקפים {sn(SL8, "t-1")} עד {sn(SL8, "t-10")}), ואת הגיליונות גם בקובץ התרגול של מפגש 8', 'מיון למשפחות, עומר מול נועה, צילומי גלים מול עליית ריבית, האיתנות של חנות הצילום של גיל, מציאת טעות, דופונט, וורנר ברדרס, יחסי שוק ושאלת שיפוט', '״הצעד הבא״ בשקף, או קובץ הפתרונות של מפגש 8'),
-    ('הגיליונות של השיעור, שוב', f'מצגת מפגש 8 (שקפים {sn(SL8, "x-lev")}, {sn(SL8, "x-nflx")}, {sn(SL8, "x-cov")}, {sn(SL8, "x-pod")}, {sn(SL8, "x-dup")} ו-{sn(SL8, "x-mkt")})', 'אולפן הד, נטפליקס, הטיימס, ספוטיפיי וגלי מדיה', 'קובץ הפתרונות של מפגש 8'),
-    ('חוברת: תרגילים 3-7, 3-3, 3-4 ו-3-5', 'קובץ התרגילים של מפגש 8 (למטה בכרטיס)', 'ארבעה יחסים לשתי שנים, ואז אופק אלקטרוניקה: איתנות, רווחיות ומדד אלטמן', 'הפתרונות של מפגש 8 בחוברת')],
-    '<b>אחר כך:</b> נושא 4, יסודות המימון: ריבית וערך הזמן של הכסף.')
-
-
+    ('חמש עשרה שאלות החזרה, לפי הדרגות', 'מצגת מפגש 8. את הגיליונות אפשר לפתור גם בקובץ התרגול של מפגש 8', 'כל החומר של מפגשים 1 עד 7, בשאלות פתוחות', 'התשובות בשקף, או קובץ הפתרונות של מפגש 8'),
+    ('מה שנתקעתם בו', 'התרגול העצמי והחוברת של אותו מפגש, בכרטיס שלו למעלה', 'השלמה לפי הנושא', 'קובצי הפתרונות של אותו מפגש')],
+    'ממפגש 9 עוברים ליסודות המימון.')
 def bk(m):
     """The part of the exercise booklet that belongs to meeting m: only exercises on what that meeting taught."""
     ids = MEET[m]
@@ -122,7 +119,7 @@ def bk(m):
             f'<a class="lk r" href="materials/booklet-m{m}-solutions.pdf" target="_blank" rel="noopener"><span class="e">✅</span><span><b>הפתרונות שלהם (PDF)</b><span class="d">הנוסחה בכל תא, התוצאה והמסקנה.</span></span></a>'
             f'<a class="lk r" href="materials/booklet-m{m}-solutions.xlsx" download><span class="e">✅</span><span><b>קובץ הפתרונות שלהם (Excel)</b><span class="d">אותם גיליונות, עם נוסחאות חיות.</span></span></a>'
             '</div></div>')
-ups = ''.join(f'<li><span class="un">{n(i if isinstance(i, int) else i.replace(" ו-", "-").replace(" עד ", "-"))}</span><span>{t}</span><em>בקרוב</em></li>' for i, t in UP)
+ups = ''.join(f'<li><span class="un" style="width:auto;height:auto;padding:5px 12px;white-space:nowrap;flex:none">{" עד ".join(n(x) for x in i.split(" עד "))}</span><span>{t}</span><em>בקרוב</em></li>' for i, t in UP)
 src = open(os.path.join(H, '..', '..', 'finance-for-managers', 'index.html'), encoding='utf8').read()
 css = re.search(r'<style>(.*?)</style>', src, re.S).group(1)
 css += '''
@@ -195,7 +192,7 @@ page = f'''<!doctype html>
 <header class="hero"><div class="wrap">
 <div class="kick"><span>המסלול האקדמי של המכללה למנהל · בית הספר לתקשורת וניהול · סמסטר א׳ תשפ״ז</span></div>
 <h1>מימון וניתוח פיננסי למנהלים</h1>
-<p class="lead">הקורס עוסק בקריאה ובניתוח של דוחות כספיים, וביסודות המימון: ריבית, ערך הזמן של הכסף, הלוואות והחלטות השקעה. לכל מפגש באתר: מצגת אינטראקטיבית עם גיליונות Excel חיים שבודקים את הנוסחה שלכם, סיכום כתוב וקובץ תרגול. חוברת תרגילים לכל שבעת נושאי הקורס, עם פתרונות, נמצאת בקובצי הקורס.</p>
+<p class="lead">הקורס עוסק בקריאה ובניתוח של דוחות כספיים, וביסודות המימון: ריבית, ערך הזמן של הכסף, הלוואות והחלטות השקעה. לכל מפגש באתר: מצגת אינטראקטיבית עם גיליונות Excel חיים שבודקים את הנוסחה שלכם, סיכום כתוב וקובץ תרגול. חוברת תרגילים עם פתרונות, נמצאת בקובצי הקורס.</p>
 <p class="meta">ד״ר שי צבאן · קוד הקורס {n('432348')}</p>
 </div></header>
 <main class="wrap">
@@ -208,8 +205,8 @@ page = f'''<!doctype html>
 <section class="block" id="course-files">
 <h2 class="sec">קובצי הקורס</h2>
 <div class="cgrid">
-<a class="lk s" href="materials/syllabus.pdf" target="_blank" rel="noopener"><span class="e">📋</span><span><b>סילבוס הקורס (PDF)</b><span class="d">שבעת נושאי הקורס, שנלמדים ב-13 מפגשים, קריאה, מדיניות הקורס, והציון: מבחן מסכם, {n('100%')}.</span></span></a>
-<a class="lk s" href="materials/booklet.pdf" target="_blank" rel="noopener"><span class="e">📘</span><span><b>חוברת תרגילים (PDF)</b><span class="d">{n(NB)} תרגילים לכל הקורס, מסודרים לפי שבעת הנושאים. ליד כל מפגש למטה: רק התרגילים שלו, בקובץ נפרד.</span></span></a>
+<a class="lk s" href="materials/syllabus.pdf" target="_blank" rel="noopener"><span class="e">📋</span><span><b>סילבוס הקורס (PDF)</b><span class="d">ההספק בפועל ותוכנית 13 המפגשים, קריאה, מדיניות הקורס, והציון: מבחן מסכם, {n('100%')}.</span></span></a>
+<a class="lk s" href="materials/booklet.pdf" target="_blank" rel="noopener"><span class="e">📘</span><span><b>חוברת תרגילים (PDF)</b><span class="d">{n(NB)} תרגילים, מסודרים לפי נושאים. ליד כל מפגש למטה: רק התרגילים שלו, בקובץ נפרד.</span></span></a>
 <a class="lk x" href="materials/booklet-practice.xlsx" download><span class="e">📊</span><span><b>קובץ התרגול של החוברת (Excel)</b><span class="d">גיליון לכל תרגיל: הנתונים בתאים כחולים, ותאים צהובים ריקים לנוסחאות שלכם.</span></span></a>
 <a class="lk r" href="materials/booklet-solutions.pdf" target="_blank" rel="noopener"><span class="e">✅</span><span><b>פתרונות החוברת (PDF)</b><span class="d">לכל תרגיל: הנוסחה בכל תא, התוצאה והמסקנה. פותחים רק אחרי שפותרים.</span></span></a>
 <a class="lk r" href="materials/booklet-solutions.xlsx" download><span class="e">✅</span><span><b>קובץ הפתרונות של החוברת (Excel)</b><span class="d">אותם גיליונות, עם נוסחאות חיות.</span></span></a>
@@ -385,20 +382,19 @@ page = f'''<!doctype html>
 <article class="lec" id="lesson-7">
 <div class="lec-head"><div class="lec-n">7</div><div><h3>ימי לקוחות, ימי ספקים ומחזור המזומנים</h3><div class="sub">מפגש {n(7)} · {n("17.12.2026")}</div></div></div>
 <div class="lec-body">
-<div><h4>מה לומדים בשיעור <span class="draft">טיוטה</span></h4><ul class="learn">
+<div><h4>מה לומדים בשיעור</h4><ul class="learn">
 <li>רענון: סיכום, ומפת החלטה שלוחצים עליה: איזה יחס עונה על איזו שאלה, ומה עוד חסר: מתי</li>
 <li>ימי לקוחות וימי ספקים, חוק מוסר תשלומים, והפער שהחברה מממנת</li>
-<li>ימי מלאי ומחזור המזומנים על ציר הזמן, ומי משלם קודם: נטפליקס, גל וסקולסטיק</li>
-<li>גל הפקות בבנק: היחס השוטף עלה, והקופה התרוקנה. סימני אזהרה</li>
-<li>מה למדנו וכרטיס כיס</li>
+<li>ימי מלאי ומחזור המזומנים על ציר הזמן</li>
+<li>גל הפקות בבנק: כל היחסים לשתי שנים, ומתי אין פער לממן</li>
 <li>תרגול עצמי: סולם של חמש מדרגות, עם פתרון מלא</li>
 </ul>{rec(7, "17.12.2026")}</div>
 <div><h4>חומרי השיעור</h4>
 <div class="grp"><h5>1. בשיעור</h5><div class="links">
-<a class="lk p" href="lectures/lecture-7/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור (טיוטה)</b><span class="d">{n(NS7)} שקפים, {n(NX7)} גיליונות Excel חיים ושאלות ליד הנתונים, מהקל אל הכבד.</span></span></a>
+<a class="lk p" href="lectures/lecture-7/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור</b><span class="d">{n(NS7)} שקפים, {n(NX7)} גיליונות Excel חיים ושאלות ליד הנתונים, מהקל אל הכבד.</span></span></a>
 </div></div>
 <div class="grp"><h5>2. אחרי השיעור, לחזרה</h5><div class="links">
-<a class="lk s" href="lectures/lecture-7/summary.pdf"><span class="e">📄</span><span><b>סיכום השיעור (PDF, טיוטה)</b><span class="d">כל תוכן המצגת במסמך אחד.</span></span></a>
+<a class="lk s" href="lectures/lecture-7/summary.pdf"><span class="e">📄</span><span><b>סיכום השיעור (PDF)</b><span class="d">כל תוכן המצגת במסמך אחד.</span></span></a>
 </div></div>
 <div class="grp"><h5>3. תרגול</h5><div class="links">
 <a class="lk x" href="materials/practice-7.xlsx" download><span class="e">📊</span><span><b>קובץ התרגול של מפגש 7 (Excel)</b><span class="d">כל {n(NX7)} הגיליונות של המצגת, באותן כתובות תאים. התאים הצהובים ריקים.</span></span></a>
@@ -410,29 +406,26 @@ page = f'''<!doctype html>
 {SOLVE7}
 </article>
 <article class="lec" id="lesson-8">
-<div class="lec-head"><div class="lec-n">8</div><div><h3>חוב ורווחיות: מי מממן, וכמה זה מניב</h3><div class="sub">מפגש {n(8)} · {n("24.12.2026")}</div></div></div>
+<div class="lec-head"><div class="lec-n">8</div><div><h3>חזרה ותרגול למבחן</h3><div class="sub">מפגש {n(8)} · {n("24.12.2026")}</div></div></div>
 <div class="lec-body">
-<div><h4>מה לומדים בשיעור <span class="draft">טיוטה</span></h4><ul class="learn">
-<li>שני אולפני פודקאסט עם אותו ציוד: אחד במימון הבעלים, השני בהלוואה</li>
-<li>כמה מהמימון הוא חוב: התחייבויות מסך הנכסים וחוב להון, ולמה לא כל התחייבות היא הלוואה (הטיימס, נטפליקס, רשת 13)</li>
-<li>כיסוי ריבית ועליית ריבית, ורווח נקי שמסתיר: וורנר ברדרס וסקולסטיק</li>
-<li>המנוף: תשואה על הנכסים ועל ההון, ומתי חוב עוזר לבעלים ומתי פוגע</li>
-<li>פירוק דופונט לטיימס, לספוטיפיי ולנטפליקס, ולקפה נועה</li>
-<li>יחסי שוק בקצרה, וקפה נועה בבנק</li>
-<li>תרגול עצמי: עשרה תרגולים עם פתרון מלא</li>
+<div><h4>מה לומדים בשיעור</h4><ul class="learn">
+<li>חמש עשרה שאלות פתוחות בלבד, בחמש דרגות קושי, מהבסיס ועד הפסגה</li>
+<li>סיווג, בסיס מצטבר, ומשתמשים בדוחות</li>
+<li>עסקאות בזהות החשבונאית, דוח רווח והפסד ומאזן</li>
+<li>ניתוח אופקי ואנכי, נזילות, גבייה, ימים ומחזור המזומנים</li>
+<li>חילוץ נתונים מיחסים, ולאן נעלם המזומן</li>
 </ul></div>
 <div><h4>חומרי השיעור</h4>
 <div class="grp"><h5>1. בשיעור</h5><div class="links">
-<a class="lk p" href="lectures/lecture-8/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור (טיוטה)</b><span class="d">{n(NS8)} שקפים, {n(NX8)} גיליונות Excel חיים ושאלות ליד הנתונים, מהקל אל הכבד.</span></span></a>
+<a class="lk p" href="lectures/lecture-8/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור</b><span class="d">{n(NS8)} שקפים, {n(NX8)} גיליונות Excel חיים ושאלות ליד הנתונים, מהקל אל הכבד.</span></span></a>
 </div></div>
 <div class="grp"><h5>2. אחרי השיעור, לחזרה</h5><div class="links">
-<a class="lk s" href="lectures/lecture-8/summary.pdf"><span class="e">📄</span><span><b>סיכום השיעור (PDF, טיוטה)</b><span class="d">כל תוכן המצגת במסמך אחד.</span></span></a>
+<a class="lk s" href="lectures/lecture-8/summary.pdf"><span class="e">📄</span><span><b>סיכום השיעור (PDF)</b><span class="d">כל תוכן המצגת במסמך אחד.</span></span></a>
 </div></div>
 <div class="grp"><h5>3. תרגול</h5><div class="links">
 <a class="lk x" href="materials/practice-8.xlsx" download><span class="e">📊</span><span><b>קובץ התרגול של מפגש 8 (Excel)</b><span class="d">כל {n(NX8)} הגיליונות של המצגת, באותן כתובות תאים. התאים הצהובים ריקים.</span></span></a>
 <a class="lk r" href="materials/practice-8-solutions.xlsx" download><span class="e">✅</span><span><b>קובץ הפתרונות של מפגש 8 (Excel)</b><span class="d">אותם גיליונות עם נוסחאות חיות. פותחים רק אחרי שפותרים.</span></span></a>
 </div></div>
-{bk(8)}
 </div>
 </div>
 {SOLVE8}

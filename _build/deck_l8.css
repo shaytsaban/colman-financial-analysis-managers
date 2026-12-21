@@ -28,3 +28,14 @@
 .dp-eq{font-size:22px;font-weight:700;line-height:1.4}
 .pk6{width:100%}.pk6 td,.pk6 th{font-size:19px;padding:6px 10px}.pk6 td:nth-child(2){font-size:17px}
 .lrn6 td{font-size:18px;padding:5px 9px}.lrn6 th{font-size:19px}
+/* open questions (meeting 8 review, 21.12.2026) */
+.oq{display:grid;grid-template-columns:5fr 6fr;gap:16px;align-items:start}
+.oq-q{font-size:20px}.oq-q ol{margin:8px 0;padding-inline-start:22px}.oq-q li{margin:6px 0;font-weight:700}
+.oq-hint{font-size:17px;color:#9a5b00}
+.oq-as{display:flex;flex-direction:column;gap:10px}
+.oq-a p{font-size:19px;margin:4px 0}
+.route.r6{grid-template-columns:repeat(3,1fr)}
+table.mapt td,table.mapt th{font-size:19px;text-align:right}
+table.mapt th{background:#1d2b53;color:#fff}
+#q-4-x .xlrow.solo,#q-11-x .xlrow.solo{grid-template-columns:minmax(0,1fr) 220px}
+#q-13 .oq-a,#q-12 .oq-a{padding:6px 14px}#q-13 .oq-a p{font-size:17px;margin:2px 0}#q-13 .oq-as{gap:7px}#q-13 .oq-a .ct{margin:0}
