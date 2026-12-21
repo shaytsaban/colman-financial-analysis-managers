@@ -19,6 +19,7 @@ NOTE = 'הנתונים בגיליון לקוחים מהשאלות של המצג�
 
 
 def xfmt(f):
+    if LESSON >= 8 and re.fullmatch(r'acc\d', f or ''): return '#,##0;(#,##0);-'
     m = re.fullmatch(r'(pct|num)(\d)', f or '')
     if not m: return None
     d = int(m.group(2)); z = ('.' + '0' * d) if d else ''
@@ -76,6 +77,9 @@ def build(path, solved):
                 if f.startswith('='): c.value = f
                 elif f.endswith('%'): c.value = float(f[:-1]) / 100
                 else: c.value = float(f) if re.fullmatch(r'-?\d+(\.\d+)?', f) else f
+        for a, t in (s.get('text') or {}).items():   # meeting 8: the names of the sorted items, only in the solutions
+            c = ws[a]; c.fill = PatternFill('solid', fgColor=GRN if solved else YEL); c.border = BOX
+            if solved: c.value = t
         for a in s.get('zone', []):
             if a not in s['sol']:
                 c = ws[a]; c.fill = PatternFill('solid', fgColor=YEL); c.border = BOX; c.number_format = '#,##0'

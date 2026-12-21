@@ -117,6 +117,8 @@ table.xlp{width:auto;min-width:60%;font-size:10pt;break-inside:avoid}.xlp td,.xl
 .gl small{font-weight:400;color:var(--mut);direction:ltr;unicode-bidi:isolate;margin-right:1.5mm;font-size:9.6pt}
 .gl p{margin:0 0 .3mm}
 '''
+if LESSON >= 8:
+    CSS += '''.xwide{width:100%!important}.xwide td,.xwide th{font-size:8pt!important;padding:.4mm .7mm!important}.xwide td:nth-child(2){white-space:nowrap}.two8,.tri8{display:grid;grid-template-columns:1fr 1fr;gap:4mm;align-items:start}.tri8{grid-template-columns:1fr 1fr 1fr}.dt8{width:100%;font-size:10pt}.how8{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm}'''
 parts = {}
 for s in SL:
     parts.setdefault(s['part'], []).append(s)

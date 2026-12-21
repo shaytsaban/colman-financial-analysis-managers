@@ -57,7 +57,7 @@ tail = R('shell/tail.html')
 # the glossary of a lesson holds the terms its slides use
 _used = set(re.findall(r'data-t="(\w+)"', slides_html))
 gj = json.dumps({k: {f: (TX(FXW(v)) if f != 'en' else v) for f, v in g.items()} for k, g in G.items() if k in _used}, ensure_ascii=False)
-js = f'const COURSE={json.dumps(COURSE, ensure_ascii=False)};const LESSON={LESSON};\nconst G={gj};\n' + R('deck.js') + '\n' + R('xl.js') + '\n' + R('act.js') + (('\n' + R('deck_l7.js')) if LESSON >= 7 else '') + (('\n' + R('autofit.js')) if LMETA.get('autofit') else '')
+js = f'const COURSE={json.dumps(COURSE, ensure_ascii=False)};const LESSON={LESSON};\nconst G={gj};\n' + R('deck.js') + '\n' + R('xl.js') + '\n' + R('act.js') + (('\n' + R('deck_l7.js')) if LESSON >= 7 else '') + (('\n' + R('deck_l8.js')) if LESSON >= 8 else '') + (('\n' + R('autofit.js')) if LMETA.get('autofit') else '')
 title = f'{COURSE} | שיעור {LESSON} | {LMETA["title"]}'
 html = (f'<!doctype html>\n<html lang="he" dir="rtl">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>{title}</title>\n<style>\n'
         + fonts + base + R('deck.css') + L4CSS + '</style>\n</head>\n<body>\n<div class="stage" id="stage">\n' + slides_html + '\n' + tail
