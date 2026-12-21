@@ -88,4 +88,20 @@ MC1('t-5', 'תרגול עצמי 5: אותו יחס שוטף, מי מדאיג?', 
     toon=('tv', 'מי מקבל קודם, ומי משלם קודם?'))
 _rung(5)
 
+# the class photo (Shay, 21.12.2026): the students as the bank's credit committee, one bubble per click; deck only
+if MODE == 'deck':
+    import base64 as _b64
+    _PIC = _b64.b64encode(open(os.path.join(H, 'img', 'l7_class.webp'), 'rb').read()).decode()
+    # (left edge from the centre in px, top px, width, tail, text)
+    _BUB = [(-255, 0, 240, 'd', 'רגע, 153 ימי לקוחות?! 😗'),
+            (15, 22, 250, 'd', 'אשראי לגל? בשוטף + 90 נחזור אליכם 😁'),
+            (-568, 265, 215, 'r', '✌️ זה מספר הלקוחות שבאמת שילמו בזמן'),
+            (-568, 90, 215, 'r', 'בדקתי את יחס המזומן. הוא ברח לצד ההוא'),
+            (358, 75, 210, 'l', 'והבנקאי? נחתך מהתמונה. כמו מסגרת האשראי ✂️')]
+    S('x-committee', 'ועדת האשראי', 'ועדת האשראי התכנסה: מאשרים לגל?',
+      '<div class="comm"><img alt="סטודנטיות בכיתה" src="data:image/webp;base64,' + _PIC + '">'
+      + ''.join(f'<div class="st bub bub-{d}" data-n="{(i + 1) * 10}" style="left:calc(50% + {x}px);top:{y}px;width:{w}px">{TX(t)}</div>'
+                for i, (x, y, w, d, t) in enumerate(_BUB))
+      + '</div>', kick='לפני שמתפזרים')
+
 SL.append(dict(id='s-end', title='סיום', kind='end', part=None, h='', body='', cls='', kick=None))

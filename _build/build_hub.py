@@ -3,7 +3,7 @@ import os, re
 H = os.path.dirname(os.path.abspath(__file__))
 n = lambda s: f'<span class="n">{s}</span>'
 # the recordings of each meeting: (YouTube id or '' until it is uploaded, label)
-REC = {1: [('esIJkot7pak', 'חלק א׳: עד ההפסקה'), ('c-G8rGVlHvk', 'חלק ב׳: אחרי ההפסקה')], 2: [('xTjCtHV8bIE', 'השיעור המלא')], 3: [('YC2izhGAWrY', 'השיעור המלא')], 4: [('FtvLZXZig6k', 'השיעור המלא')], 5: [('UXwhRzXlJwQ', 'השיעור המלא')], 6: [('5RA5rbdL7vo', 'השיעור עד שקף 16. שקפים 17 עד 20 לא נקלטו')]}
+REC = {1: [('esIJkot7pak', 'חלק א׳: עד ההפסקה'), ('c-G8rGVlHvk', 'חלק ב׳: אחרי ההפסקה')], 2: [('xTjCtHV8bIE', 'השיעור המלא')], 3: [('YC2izhGAWrY', 'השיעור המלא')], 4: [('FtvLZXZig6k', 'השיעור המלא')], 5: [('UXwhRzXlJwQ', 'השיעור המלא')], 6: [('5RA5rbdL7vo', 'השיעור עד שקף 16. שקפים 17 עד 20 לא נקלטו')], 7: [('l0Vrj_Fqf88', 'השיעור המלא')]}
 
 
 def rec(k, date='5.11.2026'):
@@ -392,7 +392,7 @@ page = f'''<!doctype html>
 <li>גל הפקות בבנק: היחס השוטף עלה, והקופה התרוקנה. סימני אזהרה</li>
 <li>מה למדנו וכרטיס כיס</li>
 <li>תרגול עצמי: סולם של חמש מדרגות, עם פתרון מלא</li>
-</ul></div>
+</ul>{rec(7, "17.12.2026")}</div>
 <div><h4>חומרי השיעור</h4>
 <div class="grp"><h5>1. בשיעור</h5><div class="links">
 <a class="lk p" href="lectures/lecture-7/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור (טיוטה)</b><span class="d">{n(NS7)} שקפים, {n(NX7)} גיליונות Excel חיים ושאלות ליד הנתונים, מהקל אל הכבד.</span></span></a>
