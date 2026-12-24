@@ -130,3 +130,13 @@ def _how(i):
          3: _g(118, 74, .74, _peace(False)) + _g(52, 70, .82, _vsign(0, 0), -14) + _g(186, 70, .82, _vsign(0, 0), 14),
          4: _g(78, 74, .74, _yoel(True, False)) + _p('M128 96L214 90L220 134H124Z', '#fffdf6') + _p('M142 110H196M142 122H180', s='#d3dcf0', w=4) + _kab(182, 92, .72, -38) + _hand(166, 104, .8)}[i]
     return f'<svg viewBox="0 0 240 130" dir="ltr" aria-hidden="true">{I}</svg>'
+
+def _side(cx, cy, w, lines, tx, ty, fs=18):                # the same bubble, with its tail on the left side
+    h = 20 + len(lines) * (fs + 6); x, y = cx - w / 2, cy - h / 2
+    return (f'<rect x="{x:.0f}" y="{y:.0f}" width="{w}" height="{h}" rx="15" fill="#fff" stroke="{_K}" stroke-width="3"/>' + _p(f'M{x:.0f} {cy - 8}L{tx} {ty}L{x:.0f} {cy + 12}', '#fff', w=3) + f'<path d="M{x + 1:.0f} {cy - 6}V{cy + 10}" stroke="#fff" stroke-width="5"/>'
+            + ''.join(f'<text x="{cx}" y="{y + 10 + fs * .92 + i * (fs + 6):.0f}" direction="rtl" text-anchor="middle" font-size="{fs}" font-weight="800" fill="{_K}">{t}</text>' for i, t in enumerate(lines)))
+# a figure peeks into the empty answer box of each written slide; it leaves once the student starts to write
+def _peek8(q):
+    F, L = {1: (_g(58, 62, .66, _peace(False), -4), ['הקופה מלאה!', 'רגע, זה הכסף של הבנק']), 2: (_g(58, 62, .66, _kiss(True), -4), ['חיפשתי את ההון העצמי', 'בקופה. הוא הפך לציוד']),
+            3: (_g(58, 62, .66, _smile(), -4), ['25% יותר מכירות,', '0% יותר רווח. מוכר?']), 4: (_g(62, 40, .62, _tall(300, True, -100)), ['1.30 על הנייר? על הנייר', 'גם לי יש ראש']), 5: (_g(58, 62, .66, _yoel(False, True, True), -4), ['ואם אצרף לבקשה', 'קבנוס כביטחון?'])}[q]
+    return '<svg class="jk8" viewBox="0 0 330 112" dir="ltr" aria-hidden="true">' + F + _side(224, 46, 204, L, 100, 62, 18) + '</svg>'

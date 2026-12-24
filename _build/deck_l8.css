@@ -266,3 +266,6 @@ table.dt8 tr:has(.tot8) td{background:#e8edfa;font-weight:700;border-top:1.5px s
 .wv8{position:absolute;left:0;bottom:0;width:var(--kow,340px);border-radius:0 0 14px 14px;overflow:hidden;line-height:0;pointer-events:none}.wv8 svg{width:100%;height:auto;display:block}
 .chk8:has(.ko8 .peek:nth-of-type(4)) .wv8{display:none}
 @media print{.wv8{display:none}}
+.ol8>.tw8{position:relative;flex:1 1 0!important;min-height:96px;margin-top:10px;display:flex}.ow8 .tw8 textarea{margin:0;flex:1;height:auto}.nb8+.tw8{margin-top:9px}
+.jk8{position:absolute;left:4px;bottom:2px;width:min(330px,82%);height:auto;pointer-events:none;border-radius:0 0 0 10px;overflow:hidden}.tw8 textarea:not(:placeholder-shown)+.jk8{display:none}
+@media print{.jk8{display:none}.ol8>.tw8{height:220px;flex:none!important}}
