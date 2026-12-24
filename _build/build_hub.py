@@ -424,7 +424,7 @@ page = f'''<!doctype html>
 <a class="lk s" href="lectures/lecture-8/summary.pdf"><span class="e">📄</span><span><b>סיכום השיעור (PDF)</b><span class="d">כל תוכן המצגת במסמך אחד.</span></span></a>
 </div></div>
 <div class="grp"><h5>3. תרגול</h5><div class="links">
-<a class="lk x" href="materials/practice-8.xlsx" download><span class="e">📊</span><span><b>קובץ התרגול של מפגש 8 (Excel)</b><span class="d">חמש השאלות ב-{n(16)} גיליונות, כמו במבחן: הנתונים מלאים, והתאים הצהובים ריקים.</span></span></a>
+<a class="lk x" href="materials/practice-8.xlsx" download><span class="e">📊</span><span><b>קובץ התרגול של מפגש 8 (Excel)</b><span class="d">חמש השאלות ב-{n(17)} גיליונות, כמו במבחן: הנתונים מלאים, והתאים הצהובים ריקים.</span></span></a>
 <a class="lk r" href="materials/practice-8-solutions.xlsx" download><span class="e">✅</span><span><b>קובץ הפתרונות של מפגש 8 (Excel)</b><span class="d">אותם גיליונות עם נוסחאות חיות. פותחים רק אחרי שפותרים.</span></span></a>
 </div></div>
 <div class="grp"><h5>4. שאלות לדוגמא בסגנון בחינה למחצית הראשונה של הקורס</h5>

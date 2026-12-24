@@ -57,7 +57,12 @@ tail = R('shell/tail.html')
 # the glossary of a lesson holds the terms its slides use
 _used = set(re.findall(r'data-t="(\w+)"', slides_html))
 gj = json.dumps({k: {f: (TX(FXW(v)) if f != 'en' else v) for f, v in g.items()} for k, g in G.items() if k in _used}, ensure_ascii=False)
-js = f'const COURSE={json.dumps(COURSE, ensure_ascii=False)};const LESSON={LESSON};\nconst G={gj};\n' + R('deck.js') + '\n' + R('xl.js') + '\n' + R('act.js') + (('\n' + R('deck_l7.js')) if LESSON >= 7 else '') + (('\n' + R('deck_l8.js')) if LESSON >= 8 else '') + (('\n' + R('autofit.js')) if LMETA.get('autofit') else '')
+XLJS = R('xl.js')
+if LESSON >= 8:   # from meeting 8: a check in the middle of the work judges what was filled, and only counts the cells that are still empty
+    for a, z in (("cfg.targets.forEach(a=>{const raw=S.raw[a]||'',want=sol.val[a],got=S.val[a];const sf=", "let blank=0;cfg.targets.forEach(a=>{const raw=S.raw[a]||'',want=sol.val[a],got=S.val[a];if(!raw&&!(cfg.vin&&cfg.vin.includes(a))&&!(cfg.soft&&cfg.soft.includes(a))){marks[a]='';blank++;return;}const sf="),
+                 ("נכונים ${ok} מתוך ${cfg.targets.length}.</div>", "נכונים ${ok} מתוך ${cfg.targets.length}.${blank===1?' תא אחד עוד ריק.':blank?` עוד ${blank} תאים ריקים.`:''}</div>")):
+        assert XLJS.count(a) == 1, a[:60]; XLJS = XLJS.replace(a, z)
+js = f'const COURSE={json.dumps(COURSE, ensure_ascii=False)};const LESSON={LESSON};\nconst G={gj};\n' + R('deck.js') + '\n' + XLJS + '\n' + R('act.js') + (('\n' + R('deck_l7.js')) if LESSON >= 7 else '') + (('\n' + R('deck_l8.js')) if LESSON >= 8 else '') + (('\n' + R('autofit.js')) if LMETA.get('autofit') else '')
 title = f'{COURSE} | שיעור {LESSON} | {LMETA["title"]}'
 html = (f'<!doctype html>\n<html lang="he" dir="rtl">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>{title}</title>\n<style>\n'
         + fonts + base + R('deck.css') + L4CSS + '</style>\n</head>\n<body>\n<div class="stage" id="stage">\n' + slides_html + '\n' + tail

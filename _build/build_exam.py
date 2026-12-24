@@ -1,5 +1,5 @@
 # The five questions of meeting 8 as an exam-style form, with two solution files (full and short).
-# Run: python3 build_exam.py [git ref of content_e8.py, default HEAD]  ->  ../materials/exam-style-*.pdf
+# Run: python3 build_exam.py [git ref of content_e8.py, default HEAD; WORK = the file as it is now]  ->  ../materials/exam-style-*.pdf
 # Texts, data, points, formulas and results are read from content_e8.py. Only the short guidance lines (FULL, KEY) are written here.
 import os, re, shutil, subprocess, sys, tempfile
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
@@ -19,7 +19,7 @@ QSH = _wr(QSH, 'q', 0); BOARD = _wr(BOARD, 'board', 0); BIG = _wr(BIG, 'big', 0)
 
 def R(f):
     if f == 'content_e8.py':
-        t = subprocess.run(['git', '-C', H, 'show', f'{REF}:_build/content_e8.py'], capture_output=True, text=True, check=True).stdout
+        t = open(os.path.join(H, f), encoding='utf8').read() if REF == 'WORK' else subprocess.run(['git', '-C', H, 'show', f'{REF}:_build/content_e8.py'], capture_output=True, text=True, check=True).stdout
         assert t.count('\n_HF = NAVY\n') == 1
         return t.replace('\n_HF = NAVY\n', '\n' + HOOK + '\n_HF = NAVY\n')
     return open(os.path.join(H, f), encoding='utf8').read()
@@ -71,7 +71,7 @@ def BLK(sid, block, mark=None):
         hd, bold = set(), set(); lab = ''
         for i, c in enumerate(cols):
             v = val.get(f'{c}{r}')
-            if isinstance(v, str) and v and (r in sp['head'] or r == 1 or (sid == 'f1' and r == 2) or (c in num and f'{c}{r}' not in look)):
+            if isinstance(v, str) and v and v != '?' and (r in sp['head'] or r == 1 or (sid == 'f1' and r == 2) or (c in num and f'{c}{r}' not in look)):
                 hd.add(c)
                 if i and isinstance(val.get(f'{cols[i-1]}{r}'), str): hd.add(cols[i - 1])
             if isinstance(v, str): lab = v
@@ -85,7 +85,7 @@ def BLK(sid, block, mark=None):
             elif a in look: k.append('gh')
             elif c in bold and v not in (None, ''): k.append('b')
             if a in sp['sol'] and v is not None and c not in hd and not isinstance(v, str): k.append('sv' if mark is None or a in mark else 'sv0')
-            if isinstance(v, (int, float)): k.append('num')
+            if isinstance(v, (int, float)) or v == '?': k.append('num')
             t = '' if v is None else TX(v) if isinstance(v, str) else f'<span class="n">{FV(sid, a)}</span>'
             h += f'<td class="{" ".join(k)}"' + (f' colspan="{span[a]}"' if a in span else '') + (f' style="{"text-align:center;" if a in span else ""}{"background:#" + look[a].lstrip("#") if a in look else ""}"' if a in span or a in look else '') + f'>{t}</td>'
         h += '</tr>'
@@ -172,12 +172,12 @@ def SORT(sid, heads, where=None):
 def RATIO(sid, rows):
     a, kw = REC['board'][sid]; sp = SP[sid]; sol = sp['sol']; why = {}
     for s in a[3]['steps']: why.setdefault(int(s['cell'][1:]), []).append(s['why'])
-    n1, n2 = sp['vals']['F1'], sp['vals']['G1']
+    c1 = a[3]['steps'][0]['cell'][0]; c0, c2, c3 = (chr(ord(c1) + k) for k in (-1, 1, 2)); n1, n2 = sp['vals'][c1 + '1'], sp['vals'][c2 + '1']
     h = f'<table class="st"><thead><tr><th>שורה</th><th>מה מחשבים</th><th>{TX(n1)}</th><th>{TX(n2)}</th><th>תוצאה</th><th>למה</th></tr></thead>'
     for r in rows:
         f = lambda c: f'{XL(sol[c + str(r)])}<em><span class="n">{FV(sid, c + str(r))}</span></em>'
-        w = [x for x in dict.fromkeys(why[r]) if not (x.startswith('המכנה לא משתנה') and r > rows[0])]
-        h += f'<tbody><tr><td class="k">{r}</td><td><b>{TX(sp["vals"]["E" + str(r)])}</b></td><td class="f">{f("F")}</td><td class="f">{f("G")}</td><td class="f">{f("H")}</td><td class="w">{" ".join(T(x) for x in w)}</td></tr></tbody>'
+        w = [x for x in dict.fromkeys(why[r]) if not (x.startswith('המכנה זהה') and r > rows[0])]
+        h += f'<tbody><tr><td class="k">{r}</td><td><b>{TX(sp["vals"][c0 + str(r)])}</b></td><td class="f">{f(c1)}</td><td class="f">{f(c2)}</td><td class="f">{f(c3)}</td><td class="w">{" ".join(T(x) for x in w)}</td></tr></tbody>'
     return h + '</table>'
 
 
@@ -243,23 +243,23 @@ FULL = {
  (2, 1): dict(
     ask='להשלים את דוח רווח והפסד עד הרווח הנקי, ואז למצוא את היתרה ששכחו: העודפים.',
     how='הרווח הנקי: הכנסות פחות כל ההוצאות, ופחות מס של 23%. העודפים: סך הנכסים ידוע, וכל המקורות האחרים ידועים. מה שחסר הוא העודפים.',
-    sh=[('f2', 'PL'), ('x2', 'D1:E11'), [('x2', 'G1:H2'), ('x2', 'A11:B11')]],
-    body=lambda: '<h4>הרווח הנקי: ההוצאות במינוס, ולכן מחברים</h4>' + FT('f2', [('E4', 'הכנסות פחות עלות המכירות.'), ('E9', 'אחרי מכירה ושיווק, הנהלה וכלליות.'), ('E11', 'אחרי הריבית על ההלוואות.'),
-                   ('E12', 'המס הוא 23% מהרווח לפני מסים.'), ('E13', 'מה שנשאר לבעלים.')]) + '<h4>העודפים: כאן היתרות מסוכמות לפי קבוצות</h4>' + STEPS('x2', [1, 2]),
-    chk='תא E11, סך ההתחייבויות וההון, שווה לתא E6, סך הנכסים: {x2!E11}.',
-    trap=lambda: TRAPS('x2', ['E10']), pk=lambda: BIGPK('x2')[:1]),
+    sh=[('f2', 'PL'), ('x2', 'D1:H17'), ('x2', 'J1:K6')],
+    body=lambda: '<h4>הרווח הנקי: ההוצאות במינוס, ולכן מחברים</h4>' + FT('f2', [('E4', 'הכנסות פחות עלות המכירות.'), ('E7', 'פרסום ועמלות.'), ('E10', 'שכר דירה, ביטוח והנהלת חשבונות.'), ('E11', 'אחרי מכירה ושיווק, הנהלה וכלליות.'), ('E13', 'אחרי הריבית על ההלוואות.'),
+                   ('E14', 'המס הוא 23% מהרווח לפני מסים.'), ('E15', 'מה שנשאר לבעלים.')]) + '<h4>העודפים: היתרה שחסרה כדי שהמאזן יתאזן</h4>' + STEPS('x2', [1, 2]),
+    chk='תא H17, סך ההתחייבויות וההון העצמי, שווה לתא E17, סך הנכסים: {x2!H17}.',
+    trap=lambda: TRAPS('x2', ['H15']), pk=lambda: BIGPK('x2')[:1]),
  (2, 2): dict(
     ask='לחשב לאן הלך כל שקל של מכירות: ניתוח אנכי של דוח רווח והפסד.',
     how='מחלקים כל שורה במכירות. הבסיס קבוע, ולכן שמים $ לפני מספר השורה, B$2, וגוררים למטה.',
-    sh=[('x2', 'A1:C11')], body=lambda: STEPS('x2', [3, 4, 5]),
+    sh=[('x2', 'A1:C15')], body=lambda: STEPS('x2', [3, 4, 5]),
     chk='עלות המכירות, {x2!C3}, ועוד הרווח הגולמי, {x2!C4}, הם 100% מהמכירות.',
     trap=['גוררים בלי $. הבסיס זז לשורה הבאה, וכל האחוזים שמתחת לשורה הראשונה שגויים.'], pk=lambda: BIGPK('x2')[1:]),
  (2, 3): dict(
     ask='מבנה המאזן: כל שורה כאחוז מסך הנכסים. אחריו שלושת יחסי הנזילות.',
     how='במאזן הבסיס הוא סך הנכסים, ולא המכירות. בשלושת היחסים המכנה זהה, התחייבויות שוטפות, ורק המונה מצטמצם: כל השוטפים, בלי המלאי, רק המזומן.',
-    sh=[('x2', 'D1:F11'), ('x2', 'G1:H7')], body=lambda: STEPS('x2', [6, 7, 8, 9]),
-    chk='מימון מנושים {x2!H3} ומימון מבעלים {x2!H4} הם יחד 100%. היחסים יורדים לפי הסדר: {x2!H5}, {x2!H6}, {x2!H7}.',
-    trap=lambda: TRAPS('x2', ['F2', 'H6']), pk=lambda: [PK(4, 'k-bs'), PK(5, 's-cr-def'), PK(5, 's-q-def')]),
+    sh=[('x2', 'D1:I17'), ('x2', 'J8:K11')], body=lambda: STEPS('x2', [6, 7, 8]),
+    chk='סך ההתחייבויות, {x2!I11}, וסך ההון העצמי, {x2!I16}, הם יחד 100%. היחסים יורדים לפי הסדר: {x2!K9}, {x2!K10}, {x2!K11}.',
+    trap=lambda: TRAPS('x2', ['F3', 'K10']), pk=lambda: [PK(4, 'k-bs'), PK(5, 's-cr-def'), PK(5, 's-q-def')]),
  (3, 0): dict(
     ask='שני ניתוחים לאותו דוח. אופקי: כמה כל שורה השתנתה מול 2026. אנכי: איזה חלק מהמכירות היא תופסת בכל שנה.',
     how='אופקי: השינוי חלקי השנה הקודמת. אנכי: כל שורה חלקי המכירות של אותה שנה, עם $ לפני מספר השורה.',
@@ -267,15 +267,15 @@ FULL = {
     chk='השינויים מתחברים כמו הדוח עצמו: {x3a!D2} במכירות פחות {x3a!D3} בעלות הם {x3a!D4} ברווח הגולמי.',
     trap=lambda: TRAPS('x3a', ['E2']), pk=lambda: BIGPK('x3a')),
  (3, 1): dict(
-    ask='אותם שני ניתוחים, על המאזן.',
-    how='השינוי מחושב כמו בדוח רווח והפסד. באחוזים מהמבנה הבסיס הוא סך הנכסים, שורה 7, של אותה שנה.',
-    sh=[('x3b', 'A1:G13')], body=lambda: STEPS('x3b', [1, 2, 3, 4, 5]),
-    chk='סך הנכסים גדל ב-{x3b!D7}, וגם סך ההתחייבויות וההון גדל ב-{x3b!D13}.',
-    trap=lambda: TRAPS('x3b', ['E2']), pk=lambda: BIGPK('x3b')),
+    ask='אותם שני ניתוחים, על שני צדי המאזן: הנכסים, ואחריהם ההתחייבויות וההון העצמי.',
+    how='השינוי מחושב כמו בדוח רווח והפסד. באחוזים מהמבנה הבסיס הוא סך הנכסים של אותה שנה. בצד השני הבסיס הוא סך ההתחייבויות וההון, אותו סכום.',
+    sh=[('x3b', 'A1:G10'), ('x3e', 'A1:G14')], body=lambda: '<h4>הנכסים: לאן הלך הכסף</h4>' + STEPS('x3b', [1, 2, 3, 4]) + '<h4>התחייבויות והון: מי מימן</h4>' + STEPS('x3e', [1, 2, 3, 4, 5]),
+    chk='סך הנכסים גדל ב-{x3b!D10}, וגם סך ההתחייבויות וההון גדל ב-{x3e!D14}.',
+    trap=lambda: TRAPS('x3b', ['E3']), pk=lambda: BIGPK('x3b')),
  (3, 2): dict(
     ask='שלושה יחסי נזילות, לשתי השנים: שישה חישובים.',
     how='לכל יחס רושמים מונה, מכנה ותוצאה. המכנה תמיד זהה: סך ההתחייבויות השוטפות. רק המונה מצטמצם.',
-    sh=[('f3', 'A1:C13'), ('f3', 'E1:H7')], body=lambda: RATIO('f3', range(2, 8)),
+    sh=[('f3', 'A1:F14'), ('f3', 'H1:K7')], body=lambda: RATIO('f3', range(2, 8)),
     chk='בכל שנה השוטף גדול מהמהיר, והמהיר גדול מהמזומן. שלושתם ירדו.',
     trap=['משאירים את המלאי במונה של היחס המהיר. המלאי צריך קודם להימכר, ולכן הוא לא נכלל.'],
     pk=lambda: [PK(5, 's-cr-def'), PK(5, 's-q-def')]),
@@ -348,26 +348,26 @@ KEY = {
  (1, 2): ([('x1b', 'E1:H17')], [('x1b', 'F7'), ('x1b', 'F16'), ('x1b', 'H6'), ('x1b', 'H10'), ('x1b', 'H14'), ('x1b', 'H16'), ('x1b', 'F17')], 'העודפים: 0 בתחילת השנה, ועוד הרווח הנקי של השנה, {x1!F14}.'),
  (1, 3): ([('x1r', 'E1:H4')], [('x1r', 'H2'), ('x1r', 'H3'), ('x1r', 'H4')], ''),
  (2, 0): ([('f2', PLB), 'BS'], [], ''),  # filled below
- (2, 1): ([('f2', 'D1:E1,D9:E13'), ('x2', 'D6:E11'), [('x2', 'G1:H2'), ('x2', 'A11:B11')]], [('f2', 'E12'), ('f2', 'E13'), ('x2', 'E10'), ('x2', 'H2')], 'רווח נקי {x2!B11}. עודפים בסוף השנה {x2!E10}, ובתחילתה {x2!H2}.'),
- (2, 2): ([('x2', 'A1:C11')], [('x2', 'C2'), ('x2', 'C11')], ''),
- (2, 3): ([('x2', 'D1:F11'), ('x2', 'G1:H7')], [('x2', 'F2'), ('x2', 'H3'), ('x2', 'H5'), ('x2', 'H6'), ('x2', 'H7')], ''),
+ (2, 1): ([('f2', 'D1:E1,D11:E15'), ('x2', 'G1:H1,G11:H17'), ('x2', 'J1:K6')], [('f2', 'E14'), ('f2', 'E15'), ('x2', 'H15'), ('x2', 'K6')], 'רווח נקי {x2!B15}. עודפים בסוף השנה {x2!H15}, ובתחילתה {x2!K6}.'),
+ (2, 2): ([('x2', 'A1:C15')], [('x2', 'C2'), ('x2', 'C15')], ''),
+ (2, 3): ([('x2', 'D1:I17'), ('x2', 'J8:K11')], [('x2', 'F3'), ('x2', 'I11'), ('x2', 'K9'), ('x2', 'K10'), ('x2', 'K11')], ''),
  (3, 0): ([('x3a', 'A1:G10')], [('x3a', 'D2'), ('x3a', 'E2'), ('x3a', 'F2'), ('x3a', 'G2')], 'המכירות עלו ב-{x3a!E2}, והרווח הנקי לא השתנה.'),
- (3, 1): ([('x3b', 'A1:G13')], [('x3b', 'D2'), ('x3b', 'E2'), ('x3b', 'F2'), ('x3b', 'G2')], 'המזומן ירד מ-{x3b!F2} ל-{x3b!G2} מסך הנכסים.'),
- (3, 2): ([('f3', 'E1:H7')], [('f3', 'F2'), ('f3', 'G2'), ('f3', 'F4'), ('f3', 'F6'), ('f3', 'H2')], 'שלושת היחסים ירדו, והמזומן הכי הרבה.'),
+ (3, 1): ([('x3b', 'A1:G10'), ('x3e', 'A1:G14')], [('x3b', 'D3'), ('x3b', 'E3'), ('x3b', 'F3'), ('x3b', 'G3'), ('x3e', 'G9')], 'המזומן ירד מ-{x3b!F3} ל-{x3b!G3} מסך הנכסים, וסך ההתחייבויות עלה מ-{x3e!F9} ל-{x3e!G9}.'),
+ (3, 2): ([('f3', 'H1:K7')], [('f3', 'I2'), ('f3', 'J2'), ('f3', 'I4'), ('f3', 'I6'), ('f3', 'K2')], 'שלושת היחסים ירדו, והמזומן הכי הרבה.'),
  (3, 3): ([('x3c', 'A1:E13')], [('x3c', 'C2'), ('x3c', 'C5'), ('x3c', 'D3'), ('x3c', 'E6'), ('x3c', 'C9'), ('x3c', 'C10')], 'א: היחס השוטף עולה ל-{x3c!C9}, והקופה מתרוקנת. ב: היחס השוטף נשאר {x3c!D9}, ויחס המזומן עולה ל-{x3c!D10}. ג: שני היחסים עולים, ל-{x3c!E9} ול-{x3c!E10}.'),
  (4, 0): ([('f4', 'F1:I12')], [('f4', 'G5'), ('f4', 'G12')], ''),
  (4, 1): ([('x4', 'A1:D6')], [('x4', 'D2'), ('x4', 'D6'), ('x4', 'C6')], 'צפויים להיגבות {x4!D6} אלפי ש״ח, {x4!C6} מהחוב.'),
  (4, 2): ([('x4', 'A8:D12'), ('x4', 'E8:F13')], [('x4', 'D10'), ('x4', 'F9'), ('x4', 'F10'), ('x4', 'F11'), ('x4', 'F12'), ('x4', 'F13')], 'חסרים {x4!F13} אלפי ש״ח.'),
- (4, 3): ([('x4', 'G1:J12'), ('x4', 'E14:F14')], [('x4', 'F14'), ('x4', 'J11'), ('x4', 'J12')], 'חמש חשבוניות עברו את המועד: עיריית נוף, חברת ביטוח, סטארט-אפ ״זום אין״, משרד ממשלתי בדרום ומועצה אזורית.'),
+ (4, 3): ([('x4', 'G1:J12,G14:J14'), ('x4', 'E14:F14')], [('x4', 'F14'), ('x4', 'J11'), ('x4', 'J12')], 'חמש חשבוניות עברו את המועד: עיריית נוף, חברת ביטוח, סטארט-אפ ״זום אין״, משרד ממשלתי בדרום ומועצה אזורית.'),
  (5, 0): ([('f5', 'E1:I4')], [('f5', 'H2'), ('f5', 'H3'), ('f5', 'H4')], 'לקוחות {f5!H2}, מזומן {f5!H4}.'),
  (5, 1): ([('x5a', 'A1:D11'), ('x5a', 'E1:G10')], [('f5', 'H5'), ('f5', 'H6'), ('f5', 'H8'), ('x5a', 'D2'), ('x5a', 'F2'), ('x5a', 'F4'), ('x5a', 'F7'), ('x5a', 'F9'), ('x5a', 'G10')], 'המחזור התארך מ-{x5a!F7} ימים ל-{x5a!G7}, והכסף התקוע גדל ב-{x5a!G10}.'),
  (5, 2): ([('f5b', 'F1:I8')], [('f5b', 'G6'), ('f5b', 'I6'), ('f5b', 'G8')], 'כן, הסכומים שווים: {f5b!G6} מקורות ו-{f5b!I6} שימושים.'),
- (5, 3): ([('x5c', 'A1:F14')], [('x5c', 'C5'), ('x5c', 'C6'), ('x5c', 'C7'), ('x5c', 'C8'), ('x5c', 'C9'), ('x5c', 'C10')], 'גבייה מהירה משחררת {x5c!C9}, פחות מלאי {x5c!D9}, ספקים מאוחר יותר {x5c!E9}. שתי הראשונות יחד: {x5c!F9}, יותר מההלוואה המבוקשת.'),
+ (5, 3): ([('x5c', 'A1:F14')], [('x5c', 'C5'), ('x5c', 'C6'), ('x5c', 'C7'), ('x5c', 'C8'), ('x5c', 'C9'), ('x5c', 'C10')], 'גבייה מהירה משחררת {x5c!C9}, פחות מלאי {x5c!D9}, ספקים מאוחר יותר {x5c!E9}. גבייה ומלאי יחד: {x5c!F9}, יותר מההלוואה המבוקשת.'),
 }
 # the balance sheet part of the sorted sheet: assets on the right, liabilities and equity on the left
 _c = sorted({re.match('[A-Z]+', k)[0] for k in SP['f2']['fmt']})
 def _last(col): return max(int(re.sub('[A-Z]', '', k)) for k, x in _v.items() if re.match('[A-Z]+', k)[0] == col and x not in (None, ''))
-BSB = [('f2', f'G1:H{_last("G")}'), ('f2', f'J1:K{_last("J")}')]
+BSB = [('f2', f'F1:G{_last("F")}'), ('f2', f'H1:I{_last("H")}')]
 KEY[(2, 0)][0][1:] = BSB
 FULL[(2, 0)]['sh'] = [('f2', PLB)] + BSB
 WMAP = {1: [1, 2, 3, 4], 2: [1, 2, 3, 4], 3: [1, 2, 3, 2], 4: [1, 2, 3, 3], 5: [1, 2, 3, 3]}  # which task each criterion answers
@@ -399,6 +399,9 @@ p{margin:0 0 1mm}
 .qh .no{background:var(--qc);color:#fff;border-radius:1.2mm;padding:.4mm 3mm;font-weight:700;font-size:13pt;white-space:nowrap}
 .qh b{font-size:14pt;color:var(--qc)}.qh em{font-style:normal;color:var(--mut);margin-right:auto;font-size:11pt;white-space:nowrap}
 ol.ev8{margin:.6mm 0 1.6mm;padding-right:7mm;line-height:1.26}
+table.bs2{border-collapse:collapse;width:100%;font-size:9.6pt;line-height:1.16}table.bs2 th{background:var(--navy);color:#fff;font-weight:700;padding:.5mm 1.4mm;text-align:right;white-space:nowrap}table.bs2 th:not(:nth-child(3n+1)){text-align:left}
+table.bs2 td{border:.2mm solid #cfd6e6;padding:.42mm 1.4mm;white-space:nowrap}table.bs2 .h9{font-weight:700}table.bs2 .m9{text-align:left;direction:ltr}table.bs2 .t9{font-weight:700;background:#f1f4fb}table.bs2 .b9,table.bs2 th:nth-child(4){border-right:.6mm solid #46536f}
+.two8:has(.bs2){grid-template-columns:52mm 1fr!important}.two8:has(.bs2)>table:first-child{font-size:9.6pt;line-height:1.16}.two8:has(.bs2)>table:first-child td,.two8:has(.bs2)>table:first-child th{padding:.42mm 1.4mm}
 .two8,.tri8{display:grid;grid-template-columns:1fr 1fr;gap:4mm;align-items:start;margin:1mm 0}.tri8{grid-template-columns:1fr 1fr 1fr}
 table.tbl2{width:100%;border-collapse:collapse;font-size:10.6pt}
 .tbl2 th{background:var(--navy);color:#fff;text-align:right;padding:.5mm 2mm}.tbl2 td{padding:.4mm 2mm;border:.2mm solid var(--line)}

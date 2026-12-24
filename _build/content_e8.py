@@ -37,7 +37,7 @@ def _fill_xsty():
                **_lt('#effaf8', *_cr8('BCDE', 3, 16)), **_lt('#fef3ef', *_cr8('FGH', 3, 16)), **_lt('#f1f4fe', *_cr8('IJ', 3, 16)), **_lt('#fff8e4', *_cr8('KL', 3, 16)),
                **{a: {'b': True, 'fill': f} for cols, f in (('A', _TF), ('BCDE', '#c9efe8'), ('FGH', '#fbd5c9'), ('IJ', '#d3dcfa'), ('KL', '#ffe7a6'), ('M', _TF)) for a in _cr8(cols, 17, 17)},
                **{a: {'b': True, 'fill': f, 'al': 'center'} for cols, f in (('BCDE', '#a9e3d8'), ('FGH', '#f7bba8'), ('IJKL', '#bccaf6'), ('M', _TF)) for a in _cr8(cols, 18, 18)}, 'A18': {'b': True, 'fill': _TF}},
-        'f2': {**_hd(C_PL, 'C1', 'D1', 'E1'), **_hd(C_AS, 'F1', 'G1', 'H1'), **_hd(C_LI, 'I1', 'J1', 'K1')},
+        'f2': {**_hd(C_PL, 'C1', 'D1', 'E1'), **_hd(C_AS, 'F1', 'G1'), **_hd(C_LI, 'H1', 'I1')},
         # question 1: real statements. A title, a heading for every group, and a subtotal for every group
         'x1': {**_hd(C_PL, 'E1', 'F1'), **_lt('#fff4d6', 'E2', 'F2'), **{c: {'b': True, 'fill': '#ffe7a6'} for c in ('E6', 'F6')}, **{c: {'b': True, 'fill': '#fff4d6'} for c in ('E5', 'F5', 'E9', 'F9', 'E10', 'F10', 'E12', 'F12')}, **{c: {'b': True, 'fill': '#ffdf8a'} for c in ('E14', 'F14')},
                **{c: {'b': True, 'fill': _TF} for c in ('A10', 'B10', 'C10')}, **_bo('A13', 'B13')},
@@ -46,10 +46,11 @@ def _fill_xsty():
                 **{c: {'b': True, 'fill': _TF} for c in ('A11', 'B11', 'C11')}, **_bo('A15', 'B15', 'E17', 'F17')},
         'x1r': {**_hd(q[1], 'E1', 'F1', 'G1', 'H1'), **_bo('E2', 'E3', 'E4', 'H2', 'H3', 'H4')},
         # from here on: given columns are navy, the columns to build carry the colour of the question
-        'x2': {**_hd(q[2], 'C1', 'F1', 'G1', 'H1'), **_bo('C4', 'C7', 'C9', 'C11', 'F6', 'E11', 'F11')},
+        'x2': {**_hd(q[2], 'C1', 'F1', 'I1', 'J1', 'K1'), **_bo(*[f'C{r}' for r in (4, 7, 10, 11, 13, 15)], 'F6', 'F10', 'F17', 'H16', 'H17', *[f'I{r}' for r in (7, 10, 11, 16, 17)], 'K6'), **{c: {'b': True, 'fill': '#fbd5c9'} for c in ('G2', 'G8')}, **{c: {'b': True, 'fill': '#d3dcfa'} for c in ('G12', 'J2')}, 'D2': {'b': True, 'fill': '#c9efe8'}, 'D7': {'b': True, 'fill': '#c9efe8'}, 'J8': {'b': True, 'fill': '#e6defd'}},
         'x3a': {**_hd(q[3], 'D1', 'E1', 'F1', 'G1'), **_bo(*[f'{c}{r}' for c in 'DEFG' for r in (4, 6, 8, 10)])},
-        'x3b': {**_hd(q[3], 'D1', 'E1', 'F1', 'G1'), **_bo(*[f'{c}{r}' for c in 'DEFG' for r in (5, 7, 10, 13)])},
-        'f3': _hd(q[3], 'E1', 'F1', 'G1', 'H1'),
+        'x3b': {**_hd(q[3], 'D1', 'E1', 'F1', 'G1'), **_hd(C_AS, 'A1', 'B1', 'C1'), **{c: {'b': True, 'fill': '#c9efe8'} for c in ('A2', 'A7')}, **_bo(*[f'{c}{r}' for c in 'DEFG' for r in (6, 9, 10)])},
+        'x3e': {**_hd(q[3], 'D1', 'E1', 'F1', 'G1'), **_hd(C_LI, 'A1', 'B1', 'C1'), **{c: {'b': True, 'fill': '#fbd5c9'} for c in ('A2', 'A6')}, 'A10': {'b': True, 'fill': '#d3dcfa'}, **_bo(*[f'{c}{r}' for c in 'DEFG' for r in (5, 8, 9, 13, 14)])},
+        'f3': {**_hd(C_AS, 'A1', 'B1', 'C1'), **_hd(C_LI, 'D1', 'E1', 'F1'), **_hd(q[3], 'H1', 'I1', 'J1', 'K1')},
         'x3c': {**_hd(q[3], 'C1', 'D1', 'E1'), **_bo(*_cr8('BCDE', 7, 10))},
         'x4': {**_hd(q[4], 'D1', 'D8', 'E8', 'F8'), **_bo('B6', 'C6', 'D6', 'B12', 'D12', 'F5', 'J11', 'J12')},
         'f5': _hd(q[5], 'E1', 'F1', 'G1', 'H1', 'I1'),
@@ -69,7 +70,7 @@ def QSH(q, title, level, story, data, reqs, mins):
     """The question sheet, as in the exam: a story, the data, and lettered requirements with points."""
     rq = ''.join(f'<li><span>{TX(t)}</span><i>{TX(str(p))} נק׳</i></li>' for t, p in reqs)
     assert sum(p for _, p in reqs) == 20, (q, sum(p for _, p in reqs))
-    body = (f'<div class="qsheet" style="--qc:{QCOL[q]}"><div class="qs-h"><b>{TX(title)}</b><span>{TX(level)}</span><span>{TX("20 נקודות · בעבודה עצמית כ-" + str(mins) + " דקות")}</span></div>'
+    body = (f'<div class="qsheet" style="--qc:{QCOL[q]}"><div class="qs-h"><b>{TX(title)}</b><span>{TX(level)}</span><span>{TX("20 נקודות · בעבודה עצמית כ-" + str(mins) + " דקות")}</span><a class="xf8" href="../../materials/practice-8.xlsx" download>קובץ התרגול</a></div>'
             f'<div class="qs-s">' + ''.join(f'<p>{TX(x)}</p>' for x in story) + f'</div><div class="qs-b{" wide" if q > 2 else ""}"><div class="qs-d">{data}</div><div class="qs-r"><b class="ct">נדרש, בגיליון Excel</b><ol>{rq}</ol></div></div></div>')
     if MODE == 'pdf':
         body = ('<p>' + TX(f'{level}. 20 נקודות, כ-{mins} דקות.') + '</p>' + ''.join(f'<p>{TX(x)}</p>' for x in story) + data + '<p><b>' + TX('נדרש, בגיליון Excel:') + '</b></p><ol>'
@@ -89,9 +90,11 @@ def BOARD(sid, q, h, cfg, spec):
     r = _xsheet(sid, spec['task'], {}, spec['sol'], spec['widths'], spec['head'], fmt=spec['fmt'], given=given, title=h, xtitle=spec['x'], qtext=spec.get('qtext'), steps=None)
     XSPECS[-1]['text'] = txt
     if spec.get('merge'): XSPECS[-1]['merge'] = spec['merge']
+    if spec.get('look'): XSPECS[-1].update(look=spec['look'], tot=spec.get('tot', []))
     if sid == 'f1': XSPECS[-1]['look'] = {'A1': NAVY, 'A2': NAVY, **{c: C_AS for c in ('B1', 'B2', 'C2', 'D2', 'E2')}, **{c: C_LI for c in ('F1', 'F2', 'G2', 'H2')}, **{c: C_EQ for c in ('I1', 'I2', 'J2')}, 'K2': C_PL, 'L2': C_PL, 'M1': SLATE, 'M2': SLATE}
     if MODE == 'pdf':
-        if sid in ('f1', 'f2', 'f4'): r = r.replace('class="tbl2 xlp"', 'class="tbl2 xlp xwide"')
+        if sid in ('f1', 'f2', 'f3', 'f4'): r = r.replace('class="tbl2 xlp"', 'class="tbl2 xlp xwide"')
+        if spec.get('merge'): r = _plook(r, spec['merge'], XSPECS[-1].get('look') or {}, spec.get('tot', []))
         S(sid, h, h, r, kick=f'חלק {CUR[0]} · לוח', cls='qslide'); return
     NACT[0] = keep + 1
     tx = lambda x: TX(FXW(x)) if isinstance(x, str) else x
@@ -117,18 +120,42 @@ def BOARD(sid, q, h, cfg, spec):
             f'<div class="bar8"><button data-k="next" class="nx8">▶ הנתון הבא</button>{row}<button data-k="all">השלמת הלוח</button><button data-k="reset">↺ מההתחלה</button><span class="pg8"><i></i></span><span class="cnt8"></span></div><div class="fb8"></div></div>')
     S(sid, h, h, body, kick=f'חלק {CUR[0]} · לוח: לוחצים, והמספר עובר למקומו', cls='qslide qtslide b8')
 
-def BIG(sid, q, h, task, data, sol, widths, head, steps, pk=(), board='', **kw):
+def BIG(sid, q, h, task, data, sol, widths, head, steps, pk=(), board='', asks=None, **kw):
     """A large live sheet: the data are given, as in an exam file; every step's values fly into the cell of its formula."""
     if sid in XSTY: kw['sty'] = {**kw.get('sty', {}), **XSTY[sid]}
     XLS(sid, h, h, task, {}, sol, widths, head, given=data, steps=steps, values=True, **kw)
     SL[-1]['cls'] = (SL[-1]['cls'] + ' x8').strip()
     if MODE != 'pdf': SL[-1]['body'] = STRIP(q, sid) + ('<div class="xpk8">' + board + ''.join(PB(PK(*x)) for x in pk) + '</div>' if pk or board else '') + SL[-1]['body']
+    if asks and MODE != 'pdf':
+        assert all(1 <= k <= len(steps) for k in asks), (sid, 'a question must belong to a step')
+        A = {str(k - 1): dict(q=TX(FXW(v if isinstance(v, str) else v[0])), **({} if isinstance(v, str) else dict(o=[TX(x) for x in v[1]], c=v[2]))) for k, v in asks.items()}
+        SL[-1]['body'] = SL[-1]['body'].replace('class="act xlq"', f'class="act xlq" data-ask="{_cfg(A)}"', 1); assert 'data-ask' in SL[-1]['body'], sid
     SL[-1]['kick'] = f'חלק {CUR[0]} · גיליון Excel גדול'
+
+def _plook(h, merge, look, tot):
+    """The printed summary: the same merged titles, coloured headings and ruled subtotals as in the deck."""
+    sp, bold = {}, {q for a in tot for q in (a, chr(ord(a[0]) + 1) + a[1:])}
+    for a, z in merge:
+        sp[a] = ord(z[0]) - ord(a[0]) + 1; sp.update({chr(ord(a[0]) + i) + a[1:]: 0 for i in range(1, sp[a])})
+    def row(m):
+        o = ''
+        for i, c in enumerate(re.findall(r'<(t[dh])>(.*?)</\1>', m[2], flags=re.S)):
+            a = f'{chr(65 + i)}{m[1]}'
+            if sp.get(a) == 0: continue
+            col = look.get(a); st = ''
+            if col: st += f'background:{col};font-weight:700;color:' + ('#fff' if sum(int(col[k:k + 2], 16) for k in (1, 3, 5)) < 380 else '#16213a') + ';'
+            if a in bold: st += 'font-weight:700;border-top:.35mm solid #46536f;'
+            o += f'<{c[0]}' + (f' colspan="{sp[a]}"' if a in sp else '') + (f' style="{st}"' if st else '') + f'>{c[1]}</{c[0]}>'
+        return f'<tr><td class="rn">{m[1]}</td>{o}</tr>'
+    return re.sub(r'<tr><td class="rn">(\d+)</td>(.*?)</tr>', row, h, flags=re.S)
 
 def LOOK8(merge=(), look=None, tot=()):
     """The last big sheet is a formal statement: merged titles in the deck and in the workbooks, coloured headings and ruled subtotals in the workbooks."""
     XSPECS[-1].update(merge=list(merge), look=look or {}, tot=list(tot))
-    if MODE != 'pdf': SL[-1]['body'] = SL[-1]['body'].replace('class="act xlq"', 'class="act xlq" data-mg="' + ' '.join(f'{a}:{b}' for a, b in merge) + '"', 1)
+    if MODE == 'pdf': SL[-1]['body'] = _plook(SL[-1]['body'], merge, look or {}, tot)
+    else: SL[-1]['body'] = SL[-1]['body'].replace('class="act xlq"', 'class="act xlq" data-mg="' + ' '.join(f'{a}:{b}' for a, b in merge) + '"', 1)
+
+GRP = {'as': '#c9efe8', 'li': '#fbd5c9', 'eq': '#d3dcfa'}   # the band of a group heading in every statement of this meeting
 
 def OW(sid, q, h, lead, asks, crit, foot=None, nums=None, begin=''):
     """An open written answer: a text box, then the marking scheme point by point. crit: (points, title, model text, peek)."""
@@ -150,7 +177,7 @@ _fill_xsty()
 STAGES.update({
     1: [('q1', 'השאלה'), ('f1', 'לוח העסקאות (א)'), ('f1b', 'מהלוח לדוחות'), ('x1', 'רווח והפסד (ב)'), ('x1b', 'מאזן (ג)'), ('x1r', 'יחסים (ד)'), ('w1', 'ההסבר')],
     2: [('q2', 'השאלה'), ('f2', 'לוח המיון (א)'), ('x2', 'הניתוח (ב, ג, ד)'), ('w2', 'ההסבר')],
-    3: [('q3', 'השאלה'), ('x3a', 'רווח והפסד (א)'), ('x3b', 'המאזן (ב)'), ('f3', 'לוח היחסים (ג)'), ('x3c', 'שלוש פעולות (ד)'), ('w3', 'ההסבר')],
+    3: [('q3', 'השאלה'), ('x3a', 'רווח והפסד (א)'), ('x3b', 'הנכסים (ב)'), ('x3e', 'המקורות (ב)'), ('f3', 'לוח היחסים (ג)'), ('x3c', 'שלוש פעולות (ד)'), ('w3', 'ההסבר')],
     4: [('q4', 'השאלה'), ('f4', 'לוח הגיול (א)'), ('x4', 'כמה ייגבה (ב, ג, ד)'), ('w4', 'ההסבר')],
     5: [('q5', 'השאלה'), ('f5', 'לוח החילוץ (א, ב)'), ('x5a', 'שנה מול שנה (ב)'), ('f5b', 'מקורות ושימושים (ג)'), ('x5c', 'מעבדת ההחלטה (ד)'), ('w5', 'ההמלצה')]})
 
@@ -192,7 +219,7 @@ HOWP = [_hp(x) for x in (   # read, sort, compute, check, write
     '<path d="M80 12v58M56 76h48" stroke="#1b2d55" stroke-width="5" stroke-linecap="round"/><path d="M32 22h96" stroke="#1b2d55" stroke-width="5" stroke-linecap="round"/><path d="M32 22L16 52h32zM128 22l-16 30h32z" fill="none" stroke="#1b2d55" stroke-width="2.500" stroke-linejoin="round"/><path d="M14 52h36q-3 13-18 13T14 52zM110 52h36q-3 13-18 13t-18-13z" fill="#ffd37a" stroke="#965b00" stroke-width="2.500"/><circle cx="80" cy="14" r="9" fill="#17713c"/><path d="M76 14l3 3.500 5.500-6.500" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>',
     '<rect x="26" y="8" width="96" height="70" rx="5" fill="#fffdf6" stroke="#1b2d55" stroke-width="3"/><path d="M108 24H40M108 40H52" stroke="#27447f" stroke-width="4.500" stroke-linecap="round"/><path d="M108 56H78" stroke="#ff6a4d" stroke-width="4.500" stroke-linecap="round"/><g transform="rotate(40 72 58)"><rect x="66" y="8" width="12" height="38" rx="2" fill="#ff6a4d" stroke="#1b2d55" stroke-width="2.600"/><path d="M66 46h12l-6 13z" fill="#ffd37a" stroke="#1b2d55" stroke-width="2.600" stroke-linejoin="round"/></g>')]
 S('s-how', 'איך עובדים על שאלה גדולה ב-Excel', 'שאלה גדולה ב-Excel: חמישה צעדים, תמיד באותו סדר',
-  '<div class="how8">' + ''.join(ST(i + 1, f'{HOWP[i] if MODE == "deck" else ""}<i>{TX(str(i + 1))}</i>{". " if MODE == "pdf" else ""}<b>{TX(t)}</b><p>{TX(d)}</p>', cls='card') for i, (t, d) in enumerate([
+  ('<p class="hq8">' + TX('חמש תמונות, חמישה צעדים. מה עושים בכל אחד?') + '</p>' if MODE != 'pdf' else '') + '<div class="how8">' + ''.join(ST(i + 1, f'{HOWP[i] if MODE == "deck" else ""}<i>{TX(str(i + 1))}</i>{". " if MODE == "pdf" else ""}<b>{TX(t)}</b><p>{TX(d)}</p>', cls='card') for i, (t, d) in enumerate([
       ('קוראים את הנדרש', 'לפני הנתונים. כל סעיף אומר איזה כלי צריך, וכמה נקודות הוא שווה.'),
       ('מסווגים', 'לכל מספר יש מקום אחד: דוח, קבוצה וסימן. טעות כאן ממשיכה לכל החישובים.'),
       ('מחשבים מהתאים', 'כל תוצאה בנויה מתאי הנתונים. נתון שישתנה יעדכן את הכול.'),
@@ -228,11 +255,11 @@ _HD1 = [
     ('C2', 'C', 'מי שקנה מאיתנו ועוד לא שילם. באיזו עמודה נרשום את החוב שלו?', 'החוב שלהם אלינו הוא נכס שלנו.'),
     ('D2', 'D', 'ערכות שנקנו כדי להימכר, ועדיין במחסן.', 'כל עוד הסחורה לא נמכרה, היא נכס ולא הוצאה.'),
     ('E2', 'E', 'מצלמות ותאורה שישרתו את החברה כמה שנים, ואינן למכירה.', 'נכס לא שוטף: משרת את העסק יותר משנה.'),
-    ('F1', 'FGH', 'הקבוצה השנייה. חובות של החברה לאחרים. מה שמה?', 'הצד השני של המאזן: מאיפה בא הכסף. כאן, מהנושים.'),
+    ('F1', 'FGH', 'הקבוצה השנייה. חובות של החברה לאחרים. מה שמה, ואילו שלושה חשבונות יהיו בה?', 'הצד השני של המאזן: מאיפה בא הכסף. כאן, מהנושים.'),
     ('F2', 'F', 'מי מכר לנו סחורה או ציוד, ועוד לא קיבל את כל הכסף?', 'החוב להם גדל בקנייה באשראי, וקטן בתשלום.'),
     ('G2', 'G', 'שירות שכבר נצרך ועוד לא שולם, כמו חשמל. מה שם החשבון?', 'השירות כבר התקבל, ולכן יש חוב גם בלי תשלום.'),
     ('H2', 'H', 'הכסף שהתקבל מהבנק וצריך להחזיר.', 'כאן רק הקרן. הריבית היא הוצאה.'),
-    ('I1', 'IJKL', 'הקבוצה השלישית. מה שנשאר לבעלים, אחרי שמחסירים את החובות מהנכסים?', 'ארבע עמודות: מה שהבעלים השקיעו, ומה שהחברה הרוויחה.'),
+    ('I1', 'IJKL', 'הקבוצה השלישית. מה שנשאר לבעלים, אחרי שמחסירים את החובות מהנכסים? ואילו ארבע עמודות יהיו כאן?', 'ארבע עמודות: מה שהבעלים השקיעו, ומה שהחברה הרוויחה.'),
     ('I2', 'I', 'השקעת הבעלים לפי הערך הנקוב של המניות.', 'מספר המניות כפול הערך הנקוב.'),
     ('J2', 'J', 'ומה ששילמו הבעלים מעל הערך הנקוב?', 'התמורה מהמניות פחות הערך הנקוב.'),
     ('K2', 'K', 'מה שמגדיל את חלקם של הבעלים: מכירות. מה הכותרת?', 'הכנסה מגדילה את ההון העצמי, ולכן היא בקבוצה הזו.'),
@@ -267,6 +294,7 @@ for k, (lab, story, fx, hint, pk, why) in enumerate(_T1):
 _c14 = [dict(v=40000, h='40,000')]
 _tx.append(dict(row=16, lab='14. חוזה: אין רישום', text=_mk8('ב-28.12.2026 נחתם חוזה עם מכללה: 40 ערכות ב-40,000 ש״ח. האספקה והתשלום בינואר 2027.', _c14), chips=_c14, none=1, hint='מה כבר התקבל, ומה כבר נמסר?',
                 why='נחתם חוזה, אבל עוד לא נמסר דבר ולא שולם דבר. אין מה לרשום ב-2026.', pk=PK(2, 'm-t2'), ic=TXI[13]))
+_tx[7]['note'] = TX('בזוגות, 3 דקות: עסקאות 8 עד 11 ו-13 בקובץ התרגול, גיליון 1א. אחר כך ״השלמת העסקה״ לבדיקה.')
 _d['A16'] = '14. חוזה עם מכללה'
 for r in range(3, 18): _d[f'M{r}'] = f'=SUM(B{r}:E{r})-SUM(F{r}:L{r})'
 for i in range(11): _d[f'{chr(66 + i)}17'] = f'=SUM({chr(66 + i)}3:{chr(66 + i)}16)'
@@ -301,8 +329,8 @@ def _src8():
     t = lambda c: f'<button class="ti9" data-c="{c}"><small>{TX(_C1["BCDEFGHIJKL".index(c)].replace(" (מינוס)", ""))}</small><b class="n">{_fmtx(_tot1[c], "acc0")}</b></button>'
     o = f'<div class="act src9" id="f1b-s" data-cfg="{_cfg(cfg)}"><div class="sheet" hidden></div><div class="tp9"><i class="tl9">{TX("שורה 17 בלוח: סך כל עמודה")}</i>' + ''.join(f'<div class="gr9" style="--gc:{c};flex:{len(cs)}"><b>{n}</b><div>{"".join(t(x) for x in cs)}</div></div>' for n, cs, c in _BND) + '</div>'
     ln = lambda k, n, cls='': f'<p class="ln9 {cls}" data-k="{k}"><span>{n}</span><b class="n"></b></p>'
-    o += ('<div class="bd9"><section class="ds9 bs9" data-to="bs"><h4>מאזן ליום 31.12.2026</h4><div><div><h5 style="--gc:' + C_AS + '">נכסים</h5>' + ''.join(ln(c, _C1['BCDEFGHIJKL'.index(c)]) for c in 'BCDE') + ln('ta', 'סך הנכסים', 'tt9') + '</div><div><h5 style="--gc:' + C_LI + '">התחייבויות</h5>' + ''.join(ln(c, _C1['BCDEFGHIJKL'.index(c)]) for c in 'FGH')
-          + '<h5 style="--gc:' + C_EQ + '">הון עצמי</h5>' + ''.join(ln(c, _C1['BCDEFGHIJKL'.index(c)]) for c in 'IJ') + ln('re', 'עודפים', 're9') + ln('tl', 'סך התחייבויות והון', 'tt9') + '</div></div></section>'
+    o += ('<div class="bd9"><section class="ds9 bs9" data-to="bs"><h4>מאזן ליום 31.12.2026</h4><div><div><h5 style="--gc:' + C_AS + '">נכסים</h5>' + ''.join(ln(c, _C1['BCDEFGHIJKL'.index(c)]) for c in 'BCDE') + ln('ta', 'סך הנכסים', 'tt9') + '</div><div><h5 style="--gc:' + C_LI + '">התחייבויות</h5>' + ''.join(ln(c, _C1['BCDEFGHIJKL'.index(c)]) for c in 'FGH') + ln('sl', 'סך ההתחייבויות', 'sb9')
+          + '<h5 style="--gc:' + C_EQ + '">הון עצמי</h5>' + ''.join(ln(c, _C1['BCDEFGHIJKL'.index(c)]) for c in 'IJ') + ln('re', 'עודפים', 're9') + ln('se', 'סך הון עצמי', 'sb9') + ln('tl', 'סך התחייבויות והון', 'tt9') + '</div></div></section>'
           + '<section class="lg9"><div class="lt9"></div><div class="lr9"></div></section>'
           + '<section class="ds9 is9" data-to="is"><h4>דוח רווח והפסד 2026</h4>' + ''.join(ln(k, n) for k, n in _LN1) + ln('ni', 'רווח נקי', 'tt9') + f'<div class="qk9"><b>{TX("הדרך הקצרה, ישר מהלוח")}</b>' + ln('q1', 'סך ההכנסות') + ln('q2', 'סך ההוצאות') + ln('q3', 'רווח נקי', 'tt9') + '</div></section></div>')
     return o + f'<div class="bar8"><button data-k="next" class="nx8">▶ הסכום הבא</button><button data-k="row">{IC("ff")}השלמת השלב</button><button data-k="reset">↺ מההתחלה</button><button data-k="brd">הלוח המלא</button><span class="pg8"><i></i></span><span class="cnt8"></span></div><div class="fb8"></div>' + _full1() + '</div>'
@@ -325,7 +353,7 @@ _d = {'A1': 'מהלוח: הכנסות והוצאות', 'B1': 'ש״ח', 'C1': 'ה
 _s = {'F3': '=B2', 'F4': '=-B3', 'F5': '=F3+F4', 'F7': '=-B4', 'F8': '=-(B5+B6)', 'F9': '=F7+F8', 'F10': '=F5+F9', 'F11': '=-B7', 'F12': '=F10+F11', 'F13': '=-B8', 'F14': '=F12+F13',
       'B11': '=B2', 'B12': '=SUM(B3:B8)', 'B13': '=B11-B12', 'B14': '=B13-F14'}
 _IN8 = lambda *cs: {c: {'al': 'right'} for c in cs}
-BIG('x1', 1, 'דוח רווח והפסד: שורה לכל סוג של הוצאה', 'בנו את הדוח מהסכומים שבעמודה B. הוצאה נכתבת בו במינוס. אחר כך בדקו את הרווח הנקי בדרך הקצרה.', _d, _s, [212, 92, 190, 16, 300, 128], [1], [
+BIG('x1', 1, 'דוח רווח והפסד: שורה לכל סוג של הוצאה', 'בעמודה B ההוצאות כתובות בלי המינוס שבלוח, ובדוח מחזירים אותו. בנו את הדוח, ואז בדקו את הרווח הנקי בדרך הקצרה.', _d, _s, [212, 92, 190, 16, 300, 128], [1], [
         dict(cells={k: _s[k] for k in ('F3', 'F4', 'F5')}, note='המכירות פחות עלות הערכות שנמכרו (עסקה 7), ולא הערכות שנקנו (עסקה 4): רווח גולמי 176,000.'),
         dict(cells={k: _s[k] for k in ('F7', 'F8', 'F9')}, note='כאן רואים למה לא די בסך העמודה: פרסום לשורה אחת, ושכירות, הנהלת חשבונות וחשמל לשורה אחרת. סיכום הביניים (97,000).'),
         dict(cells={k: _s[k] for k in ('F10',)}, note='רווח גולמי פחות ההוצאות התפעוליות: 79,000 מהפעילות עצמה, לפני מימון ומס.'),
@@ -335,7 +363,7 @@ BIG('x1', 1, 'דוח רווח והפסד: שורה לכל סוג של הוצאה
         dict(cells={'B14': _s['B14']}, note='שתי הדרכים חייבות להגיע לאותו מספר. הפרש אחר אומר ששורה נשכחה, או נרשמה פעמיים.')],
     pk=[(1, 's-is-build', 'דוח רווח והפסד')], board=_BRD, signMsg='הסימן הפוך. בדוח רווח והפסד הוצאה נכתבת במינוס.',
     traps={'F4': [('=B3', 'הסימן הפוך. עלות המכירות מקטינה את הרווח, ולכן היא במינוס.')], 'F8': [('=-B5', 'חסר החשמל של דצמבר. הוא נצרך ב-2026, גם אם ישולם בינואר.')], 'F13': [('=-23%*F10', 'המס מחושב על הרווח לפני מסים, אחרי הריבית.')]},
-    fmt={**{f'B{r}': 'num0' for r in range(2, 14)}, 'B14': 'acc0', **{f'F{r}': 'acc0' for r in range(3, 15)}}, sty={**_H('A1', 'B1', 'C1')}, xtitle='שאלה 1ב: דוח רווח והפסד',
+    fmt={**{f'B{r}': 'num0' for r in range(2, 14)}, 'B14': 'acc0', **{f'F{r}': 'acc0' for r in range(3, 15)}}, sty={**_H('A1', 'B1', 'C1')}, asks={1: ('נקנו ערכות ב-80,000, ונמכרו ערכות שעלותן 64,000. איזה סכום נכנס לעלות המכירות?', ['80,000', '64,000', '16,000'], 1), 6: 'יש דרך קצרה יותר לרווח הנקי, ישר משני סיכומים בלוח. אילו שניים?'}, xtitle='שאלה 1ב: דוח רווח והפסד',
     hints=['עלות המכירות היא מה שנמכר (עסקה 7), לא מה שנקנה (עסקה 4).', 'שורת הנהלה וכלליות מחברת שתי עסקאות: 10 ו-11.', 'סיכומי הביניים: גולמי, תפעולי, לפני מס, נקי. כל אחד הוא הקודם ועוד השורות שביניהם.'])
 LOOK8(merge=[('E1', 'F1'), ('A10', 'C10')], look={**{c: C_PL for c in ('E1',)}, **{c: '#fff4d6' for c in ('E2', 'F2', 'E6', 'F6')}, 'A10': '#dbe3f6'}, tot=['E5', 'E9', 'E10', 'E12', 'E14', 'A13'])
 
@@ -349,19 +377,19 @@ _d = {'A1': 'מהלוח: סך כל עמודה', 'B1': 'ש״ח', 'C1': 'המקו�
       'G11': 'הון עצמי', 'G12': 'הון מניות', 'G13': 'פרמיה על מניות', 'G14': 'עודפים', 'G15': 'סך הון עצמי', 'G16': 'סך התחייבויות והון עצמי', 'E17': 'בקרה: ההפרש בין הצדדים'}
 _s = {'F4': '=B2', 'F5': '=B3', 'F6': '=B4', 'F7': '=SUM(F4:F6)', 'F9': '=B5', 'F10': '=F9', 'F16': '=F7+F10', 'H4': '=B6', 'H5': '=B7', 'H6': '=H4+H5', 'H8': '=B8', 'H9': '=H8', 'H10': '=H6+H9',
       'H12': '=B9', 'H13': '=B10', 'B15': '=B12+B13-B14', 'H14': '=B15', 'H15': '=SUM(H12:H14)', 'H16': '=H10+H15', 'F17': '=F16-H16'}
-BIG('x1b', 1, 'המאזן: סך של עמודה שלמה בכל שורה', 'בנו את המאזן. לכל קבוצה כותרת וסיכום ביניים, ובסוף שני הצדדים חייבים להיות שווים.', _d, _s, [206, 82, 208, 14, 176, 90, 196, 90], [1], [
+BIG('x1b', 1, 'המאזן: סך עמודה בכל שורה, והעודפים מדוח רווח והפסד', 'בנו את המאזן. לכל קבוצה כותרת וסיכום ביניים, ובסוף שני הצדדים חייבים להיות שווים.', _d, _s, [206, 82, 208, 14, 176, 90, 196, 90], [1], [
         dict(cells={k: _s[k] for k in ('F4', 'F5', 'F6', 'F7')}, note='שלושה נכסים שיהפכו למזומן, או ייצרכו, בתוך שנה: 160,750.'),
         dict(cells={k: _s[k] for k in ('F9', 'F10')}, note='הציוד משרת שנים, ולכן הוא בקבוצה נפרדת. גם לקבוצה עם שורה אחת יש סיכום.'),
         dict(cells={'F16': _s['F16']}, note='סך הנכסים: שוטפים ועוד לא שוטפים, 250,750.'),
         dict(cells={k: _s[k] for k in ('H4', 'H5', 'H6')}, note='חובות שישולמו בתוך שנה: ספקים וחשמל, 43,000.'),
         dict(cells={k: _s[k] for k in ('H8', 'H9', 'H10')}, note='ההלוואה תיפרע אחרי 2027, ולכן אינה שוטפת. סך ההתחייבויות: 93,000.'),
         dict(cells={k: _s[k] for k in ('H12', 'H13')}, note='מה שהבעלים השקיעו: ערך נקוב ופרמיה.'),
-        dict(cells={k: _s[k] for k in ('B15', 'H14')}, note='רק כי החברה הוקמה השנה, העודפים שווים לרווח של השנה. בחברה ותיקה מתחילים מהעודפים של תחילת השנה, מוסיפים רווח או מחסירים הפסד, ומחסירים דיבידנד.', sel='H14'),
+        dict(cells={k: _s[k] for k in ('B15', 'H14')}, note='בלוח אין עמודה של עודפים: הם נוצרים מההכנסות ומההוצאות. כאן הם שווים לרווח של השנה, כי החברה הוקמה השנה. בחברה הוותיקה: 40,000 ועוד 57,750 פחות 10,000, יחד 87,750.', sel='H14'),
         dict(cells={k: _s[k] for k in ('H15', 'H16')}, note='הון עצמי 157,750. יחד עם ההתחייבויות: 250,750.'),
         dict(cells={'F17': _s['F17']}, note='דרישת האיזון: 250,750 מול 250,750, הפרש 0. מאזן שאינו מאוזן מחזיר אותנו ללוח, לשורה שבה הבקרה אינה 0.')],
     pk=[(3, 'r2-re', 'הרווח נצבר בעודפים')], board=_BRD, signMsg='במאזן כל היתרות כאן חיוביות.',
-    traps={'H14': [('=B13', 'המספר יוצא נכון רק בשנה הראשונה. הפנו לעודפים לסוף השנה, B15, וכך הנוסחה תתאים גם לחברה ותיקה.')], 'H16': [('=H6+H15', 'חסרות ההתחייבויות הלא שוטפות. סכמו את סך ההתחייבויות, H10.')]},
-    fmt={**{f'B{r}': 'num0' for r in range(2, 16)}, **{f'{c}{r}': 'num0' for c in 'FH' for r in range(4, 17)}, 'F17': 'acc0'}, sty={**_H('A1', 'B1', 'C1')}, xtitle='שאלה 1ג: המאזן',
+    traps={'H16': [('=H6+H15', 'חסרות ההתחייבויות הלא שוטפות. סכמו את סך ההתחייבויות, H10.')]},
+    fmt={**{f'B{r}': 'num0' for r in range(2, 16)}, **{f'{c}{r}': 'num0' for c in 'FH' for r in range(4, 17)}, 'F17': 'acc0'}, sty={**_H('A1', 'B1', 'C1')}, asks={4: ('החשמל של דצמבר ישולם בינואר. איפה הוא במאזן של 31.12?', ['נכס', 'התחייבות שוטפת', 'לא מופיע'], 1), 7: 'חברה ותיקה: עודפים בתחילת השנה 40,000, רווח נקי 57,750, דיבידנד 10,000. כמה עודפים יהיו לה בסוף השנה?'}, xtitle='שאלה 1ג: המאזן',
     hints=['שורות 2 עד 10 בעמודה B הן סך העמודות מהלוח. אין מה לפרק.', 'העודפים: תחילת השנה, ועוד הרווח הנקי, פחות דיבידנד.', 'חשמל שלא שולם מופיע פעמיים: הוצאה בדוח רווח והפסד, וחוב במאזן.'])
 LOOK8(merge=[('E1', 'H1'), ('E2', 'F2'), ('G2', 'H2'), ('A11', 'C11'), ('G17', 'H17')], look={'E1': NAVY, 'E2': C_AS, 'G2': C_LI, **{c: T_AS for c in ('E3', 'F3', 'E8', 'F8')}, **{c: T_LI for c in ('G3', 'H3', 'G7', 'H7')}, **{c: T_EQ for c in ('G11', 'H11')}, 'A11': '#dbe3f6'}, tot=['E7', 'E10', 'E16', 'G6', 'G9', 'G10', 'G15', 'G16', 'A15'])
 
@@ -371,7 +399,7 @@ _d = {'A1': 'מהדוחות', 'B1': 'ש״ח', 'C1': 'המקור', 'A2': 'הכנ�
       'E1': 'היחס', 'F1': 'מונה', 'G1': 'מכנה', 'H1': 'תוצאה', 'E2': 'שיעור רווח נקי', 'E3': 'יחס שוטף', 'E4': 'יחס מזומן'}
 _s = {'F2': '=B3', 'G2': '=B2', 'H2': '=F2/G2', 'F3': '=B5', 'G3': '=B6', 'H3': '=F3/G3', 'F4': '=B4', 'G4': '=B6', 'H4': '=F4/G4'}
 _RC8 = [('H2', 'שיעור רווח נקי', 'כמה נשאר לבעלים מכל 100 ש״ח של מכירות, אחרי כל ההוצאות והמס?', 'רווח נקי', 'הכנסות ממכירות', 'מתוך דוח רווח והפסד', [
-            'מכל 100 ש״ח של מכירות נשארו כ-24. כ-27 שילמו על הערכות שנמכרו, כ-40 על הוצאות תפעוליות, והיתרה על ריבית ומס.', 'אין שנה קודמת להשוות אליה. משווים לעסקים דומים, ובשנה הבאה ל-2026.']),
+            'מכל 100 ש״ח של מכירות נשארו כ-24. כ-27 הלכו לעלות הערכות (64,000 חלקי 240,000), כ-40 להוצאות תפעוליות (97,000 חלקי 240,000), והיתרה לריבית ולמס.', 'אין שנה קודמת להשוות אליה. משווים לעסקים דומים, ובשנה הבאה ל-2026.']),
         ('H3', 'יחס שוטף', 'האם מה שיהפוך לכסף בתוך שנה מכסה את מה שצריך לשלם בתוך שנה?', 'סך נכסים שוטפים', 'סך התחייבויות שוטפות', 'מתוך המאזן', [
             'מול כל שקל של חוב לשנה הקרובה עומדים 3.74 ש״ח. גם אם חלק מהלקוחות יאחר, יש ממה לשלם.', 'גבוה אינו תמיד טוב: 81% מהנכסים השוטפים הם מזומן. שאלה לבעלים: מה עושים בו?']),
         ('H4', 'יחס מזומן', 'ואם שום לקוח לא ישלם ושום ערכה לא תימכר, האם הקופה לבדה מספיקה?', 'מזומן', 'סך התחייבויות שוטפות', 'מתוך המאזן', [
@@ -384,8 +412,11 @@ BIG('x1r', 1, 'שלושה יחסים: מה שואלים, איך מחשבים, ו
     traps={'G3': [('=B7', 'כאן נכנסה גם ההלוואה, שתיפרע אחרי 2027. במכנה רק התחייבויות שוטפות, B6.')], 'G4': [('=B7', 'כאן נכנסה גם ההלוואה, שתיפרע אחרי 2027. במכנה רק התחייבויות שוטפות, B6.')], 'H2': [('=B2/B3', 'הפוך: הרווח במונה, והמכירות במכנה.')]},
     fmt={**{f'B{r}': 'num0' for r in range(2, 8)}, **{f'{c}{r}': 'num0' for c in 'FG' for r in (2, 3, 4)}, 'H2': 'pct1', 'H3': 'num2', 'H4': 'num2'}, sty={**_H('A1', 'B1', 'C1', 'E1', 'F1', 'G1', 'H1')}, xtitle='שאלה 1ד: שלושה יחסים',
     hints=['שיעור רווח נקי: רווח נקי חלקי מכירות.', 'שוטף: כל הנכסים השוטפים במונה. מזומן: רק המזומן.', 'המכנה של שני יחסי הנזילות זהה: התחייבויות שוטפות.'])
-SL[-1]['body'] += ('<div class="rc9">' + ''.join(f'<article data-cell="{c}" data-v="{ {"H2": 57750 / 240000, "H3": 160750 / 43000, "H4": 129750 / 43000}[c]:.10f}"><header>{RPIC[i] if MODE != "pdf" else ""}<div><h4>{TX(n)}</h4><p>{TX(q)}</p></div></header>{PB(PK(*[(4, 'k-ver', 'שיעורי רווח'), (5, 's-cr-def', 'יחס שוטף'), (5, 's-q-def', 'יחס מזומן')][i]), True)}<div class="fr9"><span class="fq9"><b>{TX(a)}</b><i></i><b>{TX(b)}</b></span><em>{TX(src)}</em></div><div class="rm9"><p><b>{"מה יצא:"}</b> {TX(m[0])}</p><p><b>{"בהקשר:"}</b> {TX(m[1])}</p></div><div class="rw9">{TX(f"חשבו מונה, מכנה ותוצאה בשורה {i + 2}, והמשמעות תיפתח")}</div></article>'
-                                                 for i, (c, n, q, a, b, src, m) in enumerate(_RC8)) + '</div>')
+if MODE == 'pdf':
+    SL[-1]['body'] += ''.join(f'<p><b>{TX(n)}.</b> {TX(q)}</p><p>{TX(a)} חלקי {TX(b)}, {TX(src)}.</p><p><b>מה יצא:</b> {TX(m[0])}</p><p><b>בהקשר:</b> {TX(m[1])}</p>' for c, n, q, a, b, src, m in _RC8)
+else:
+    SL[-1]['body'] += ('<div class="rc9">' + ''.join(f'<article data-cell="{c}" data-v="{ {"H2": 57750 / 240000, "H3": 160750 / 43000, "H4": 129750 / 43000}[c]:.10f}"><header>{RPIC[i] if MODE != "pdf" else ""}<div><h4>{TX(n)}</h4><p>{TX(q)}</p></div></header>{PB(PK(*[(4, 'k-ver', 'שיעורי רווח'), (5, 's-cr-def', 'יחס שוטף'), (5, 's-q-def', 'יחס מזומן')][i]), True)}<div class="fr9"><span class="fq9"><b>{TX(a)}</b><i></i><b>{TX(b)}</b></span><em>{TX(src)}</em></div><div class="rm9"><p><b>{"מה יצא:"}</b> {TX(m[0])}</p><p><b>{"בהקשר:"}</b> {TX(m[1])}</p></div><div class="rw9">{TX(f"שערו, חשבו את שורה {i + 2}, והמשמעות תיפתח")}</div></article>'
+                                                     for i, (c, n, q, a, b, src, m) in enumerate(_RC8)) + '</div>')
 
 # ================================================================= question 2
 opener(3, 'שאלה 2: הערימה המעורבבת', 'תשע עשרה יתרות בסדר אקראי, ומספר אחד חסר', ['לוח המיון: לאיזה דוח, ולאיזו קבוצה', 'חילוץ העודפים מהזהות', 'ניתוח אנכי ומבנה המאזן'], 25, art=('book', 'מיון'))
@@ -400,22 +431,27 @@ STO2 = ['״קול הרחוב בע״מ״ מפיקה פודקאסטים ומוכר
 _g = lambda L: DT(['היתרה', 'ש״ח'], [(a, f'{v:,}') for a, v, *_ in L])
 QSH(2, 'הערימה המעורבבת', 'שנה שנייה, יתרות בלי סדר', STO2, '<div class="tri8">' + _g(_I2[:7]) + _g(_I2[7:13]) + _g(_I2[13:]) + '</div>',
     [('מיינו כל יתרה לדוח ולקבוצה המתאימים.', 6), ('חשבו את הרווח הנקי, וחלצו את העודפים ליום 31.12.2026. כמה היו בתחילת השנה?', 5), ('חשבו כל שורה בדוח רווח והפסד כאחוז מהמכירות.', 4), ('חשבו את מבנה המאזן, יחס שוטף, יחס מהיר ויחס מזומן.', 5)], 35)
-_d = {'A1': 'הערימה', 'B1': 'ש״ח', 'C1': 'רווח והפסד', 'D1': 'הסעיף', 'E1': 'ש״ח', 'F1': 'נכסים', 'G1': 'הסעיף', 'H1': 'ש״ח', 'I1': 'מקורות', 'J1': 'הסעיף', 'K1': 'ש״ח'}
+_d = {'A1': 'הערימה', 'B1': 'ש״ח', 'C1': 'רווח והפסד', 'D1': 'הסעיף', 'E1': 'ש״ח', 'F1': 'נכסים, 31.12.2026', 'G1': 'ש״ח', 'H1': 'התחייבויות והון, 31.12.2026', 'I1': 'ש״ח'}
 for i, x in enumerate(_I2): _d[f'A{i + 2}'] = x[0]; _d[f'B{i + 2}'] = x[1]
-_SEC = {'rev': ('הכנסות', 'E', [2], 1, C_PL, 'C'), 'cogs': ('עלות המכירות', 'E', [3], -1, C_PL, 'C'), 'sell': ('מכירה ושיווק', 'E', [5, 6], -1, C_PL, 'C'), 'ga': ('הנהלה וכלליות', 'E', [7, 8], -1, C_PL, 'C'), 'fin': ('מימון', 'E', [10], -1, C_PL, 'C'),
-        'ca': ('נכסים שוטפים', 'H', [2, 3, 4], 1, C_AS, 'F'), 'nca': ('נכסים לא שוטפים', 'H', [6, 7], 1, C_AS, 'F'), 'cl': ('התחייבויות שוטפות', 'K', [2, 3, 4, 5], 1, C_LI, 'I'), 'ncl': ('התחייבויות לא שוטפות', 'K', [7], 1, C_LI, 'I'), 'eq': ('הון עצמי', 'K', [8, 9], 1, C_EQ, 'I')}
-_SH = {'rev': 'הכנסות', 'cogs': 'עלות מכר', 'sell': 'שיווק', 'ga': 'הנהלה', 'fin': 'מימון', 'ca': 'שוטפים', 'nca': 'לא שוטפים', 'cl': 'חוב שוטף', 'ncl': 'חוב ארוך', 'eq': 'הון'}
+# every group has its heading, its own lines and its subtotal, as in a printed statement: (name, column of the amounts, lines, sign, colour, column of the group names or the row of the heading)
+_SEC = {'rev': ('הכנסות', 'E', [2], 1, C_PL, 'C'), 'cogs': ('עלות המכירות', 'E', [3], -1, C_PL, 'C'), 'sell': ('מכירה ושיווק', 'E', [5, 6], -1, C_PL, 'C'), 'ga': ('הנהלה וכלליות', 'E', [8, 9], -1, C_PL, 'C'), 'fin': ('מימון', 'E', [12], -1, C_PL, 'C'),
+        'ca': ('נכסים שוטפים', 'G', [3, 4, 5], 1, C_AS, 2), 'nca': ('נכסים לא שוטפים', 'G', [8, 9], 1, C_AS, 7), 'cl': ('התחייבויות שוטפות', 'I', [3, 4, 5, 6], 1, C_LI, 2), 'ncl': ('התחייבויות לא שוטפות', 'I', [9], 1, C_LI, 8), 'eq': ('הון עצמי', 'I', [13, 14], 1, C_EQ, 12)}
+_SH = {'rev': 'הכנסות', 'cogs': 'עלות המכירות', 'sell': 'שיווק', 'ga': 'הנהלה', 'fin': 'מימון'}
 _T2 = {C_PL: ('#ffe7a6', '#fff8e4'), C_AS: ('#c9efe8', '#effaf8'), C_LI: ('#fbd5c9', '#fef3ef'), C_EQ: ('#d3dcfa', '#f1f4fe')}   # the column colours of the identity table, meetings 2 and 3
-_secs, _sty = {}, {}
+_secs, _sty, _mg2 = {}, {}, []
 for k, (nm, col, rows, sg, c, lc) in _SEC.items():
     nc = chr(ord(col) - 1); area = []
+    if isinstance(lc, int):
+        _d[f'{nc}{lc}'] = nm; area.append(f'{nc}{lc}'); _sty[f'{nc}{lc}'] = {'b': True, 'fill': _T2[c][0]}; _mg2.append((f'{nc}{lc}', f'{col}{lc}'))
     for r in rows:
-        _d[f'{lc}{r}'] = _SH[k]; area += [f'{lc}{r}', f'{nc}{r}', f'{col}{r}']; _sty[f'{lc}{r}'] = {'b': True, 'fill': _T2[c][0]}; _sty[f'{nc}{r}'] = {'fill': _T2[c][1]}; _sty[f'{col}{r}'] = {'fill': _T2[c][1]}
+        if not isinstance(lc, int): _d[f'{lc}{r}'] = _SH[k]; area.append(f'{lc}{r}'); _sty[f'{lc}{r}'] = {'b': True, 'fill': _T2[c][0]}
+        area += [f'{nc}{r}', f'{col}{r}']; _sty[f'{nc}{r}'] = {'fill': _T2[c][1]}; _sty[f'{col}{r}'] = {'fill': _T2[c][1]}
     _secs[k] = dict(name=nm, slots=[[f'{nc}{r}', f'{col}{r}'] for r in rows], sg=sg, col=c, area=area)
-_tot = {'D4': 'רווח גולמי', 'E4': '=E2+E3', 'D9': 'רווח תפעולי', 'E9': '=E4+SUM(E5:E8)', 'D11': 'רווח לפני מסים', 'E11': '=E9+E10', 'D12': 'מסים, 23%', 'E12': '=-0.23*E11', 'D13': 'רווח נקי', 'E13': '=E11+E12',
-        'G5': 'סך נכסים שוטפים', 'H5': '=SUM(H2:H4)', 'G8': 'סך הנכסים', 'H8': '=H5+H6+H7', 'J6': 'סך התחייבויות שוטפות', 'K6': '=SUM(K2:K5)', 'J10': 'עודפים (חסר)', 'K10': '=H8-K6-SUM(K7:K9)', 'J11': 'סך התחייבויות והון', 'K11': '=SUM(K6:K10)'}
+_tot = {'D4': 'רווח גולמי', 'E4': '=E2+E3', 'D7': 'סך מכירה ושיווק', 'E7': '=E5+E6', 'D10': 'סך הנהלה וכלליות', 'E10': '=E8+E9', 'D11': 'רווח תפעולי', 'E11': '=E4+E7+E10', 'D13': 'רווח לפני מסים', 'E13': '=E11+E12', 'D14': 'מסים, 23%', 'E14': '=-0.23*E13', 'D15': 'רווח נקי', 'E15': '=E13+E14',
+        'F6': 'סך נכסים שוטפים', 'G6': '=SUM(G3:G5)', 'F10': 'סך נכסים לא שוטפים', 'G10': '=SUM(G8:G9)', 'F17': 'סך הנכסים', 'G17': '=G6+G10',
+        'H7': 'סך התחייבויות שוטפות', 'I7': '=SUM(I3:I6)', 'H10': 'סך התחייבויות לא שוטפות', 'I10': '=I9', 'H11': 'סך ההתחייבויות', 'I11': '=I7+I10', 'H15': 'היתרה החסרה', 'I15': '?', 'H16': 'סך הון עצמי', 'I16': '?', 'H17': 'סך התחייבויות והון עצמי', 'I17': '?'}
 _d.update(_tot)
-_sty.update(_H(*[f'{c}1' for c in 'ABCDEFGHIJK'])); _sty.update(_TT(*[a for a in _tot]))
+_sty.update(_H(*[f'{c}1' for c in 'ABCDEFGHI'])); _sty.update(_TT(*[a for a in _tot])); _sty.update({a: {'b': True, 'fill': '#fff0c2', 'al': 'center' if a[0] == 'I' else 'right'} for a in ('H15', 'I15')})
 _sol, _txt, _nx = {}, {}, {k: 0 for k in _SEC}
 for i, x in enumerate(_I2):
     s = _secs[x[2]]; n_, a_ = s['slots'][_nx[x[2]]]; _nx[x[2]] += 1; _sol[a_] = ('=-' if s['sg'] < 0 else '=') + f'B{i + 2}'; _txt[n_] = x[0]
@@ -426,97 +462,155 @@ _NO2 = {'חוב לספקים': {'ca': 'ספקים הם מי שאנחנו חיי�
 _HN = lambda k: ('זו הוצאה של השנה. מה התפקיד שלה: לייצר את מה שנמכר, למכור, לנהל את העסק, או לשלם על הלוואה?' if k in ('cogs', 'sell', 'ga', 'fin')
                  else 'מי נתן את הכסף: הבעלים, או מישהו שצריך להחזיר לו?' if k == 'eq' else 'שאלו: זה קרה במהלך השנה, או קיים בסופה? ואם הוא קיים, בתוך שנה או אחריה?')
 BOARD('f2', 2, 'לוח המיון: תשע עשרה יתרות, עשר קבוצות',
-      dict(mode='sort', sty=_sty, sections=_secs, items=[dict(lab=f'A{i + 2}', src=f'B{i + 2}', to=x[2], why=x[3], pk=PK(*x[4]), no=_NO2.get(x[0]), hint=_HN(x[2])) for i, x in enumerate(_I2)],
-           start='בוחרים יתרה מהרשימה, ולוחצים על הקבוצה שלה (או גוררים). הסיכומים והעודפים נכונים רק כשכל היתרות במקומן.',
-           done='רווח נקי 95,480. העודפים: 380,000 נכסים, פחות 100,000 ו-90,000 התחייבויות, פחות 90,000 הון מניות ופרמיה: 100,000.'),
-      dict(data=_d, sol=_sol, text=_txt, widths=[162, 64, 74, 146, 72, 72, 130, 66, 72, 166, 66], head=[1], sty=_sty, fmt={**{f'B{r}': 'num0' for r in range(2, 21)}, **{f'E{r}': 'acc0' for r in range(2, 14)}, **{f'H{r}': 'num0' for r in range(2, 9)}, **{f'K{r}': 'num0' for r in range(2, 12)}},
+      dict(mode='sort', sty=_sty, merge=_mg2, miss='I15', sections=_secs, items=[dict(lab=f'A{i + 2}', src=f'B{i + 2}', to=x[2], why=x[3], pk=PK(*x[4]), no=_NO2.get(x[0]), hint=_HN(x[2])) for i, x in enumerate(_I2)],
+           start='בוחרים יתרה מהרשימה, ולוחצים על הקבוצה שלה (או גוררים). הסיכומים נכונים רק כשכל היתרות במקומן.',
+           done='רווח נקי 95,480. הנכסים 380,000, ובצד השני רשומים רק 280,000. מה חסר, ואיך קוראים לו? בשקף הבא מחלצים.'),
+      dict(data=_d, sol=_sol, text=_txt, widths=[160, 66, 108, 156, 76, 172, 76, 212, 76], head=[1], sty=_sty, merge=_mg2, look={'F2': GRP['as'], 'F7': GRP['as'], 'H2': GRP['li'], 'H8': GRP['li'], 'H12': GRP['eq']}, tot=[a for a in _tot if a[0] in 'DFH'], fmt={**{f'B{r}': 'num0' for r in range(2, 21)}, **{f'E{r}': 'acc0' for r in range(2, 16)}, **{f'{c}{r}': 'num0' for c in 'GI' for r in range(2, 18)}},
            x='שאלה 2א: מיון היתרות', task='מיינו כל יתרה לקבוצה שלה. הוצאות בדוח רווח והפסד: במינוס.', qtext=STO2[0]))
 
-_d = {'A1': 'רווח והפסד 2026', 'B1': 'ש״ח', 'C1': '% מהמכירות', 'A2': 'הכנסות', 'B2': 620000, 'A3': 'עלות המכירות', 'B3': 248000, 'A4': 'רווח גולמי', 'B4': 372000, 'A5': 'מכירה ושיווק', 'B5': 74400, 'A6': 'הנהלה וכלליות', 'B6': 161200, 'A7': 'רווח תפעולי', 'B7': 136400,
-      'A8': 'מימון', 'B8': 12400, 'A9': 'רווח לפני מסים', 'B9': 124000, 'A10': 'מסים על ההכנסה', 'B10': 28520, 'A11': 'רווח נקי', 'B11': 95480,
-      'D1': 'מאזן 31.12.2026', 'E1': 'ש״ח', 'F1': '% מהנכסים', 'D2': 'מזומן', 'E2': 58000, 'D3': 'לקוחות', 'E3': 102000, 'D4': 'מלאי', 'E4': 40000, 'D5': 'נכסים לא שוטפים', 'E5': 180000, 'D6': 'סך הנכסים', 'E6': 380000,
-      'D7': 'התחייבויות שוטפות', 'E7': 100000, 'D8': 'הלוואה לזמן ארוך', 'E8': 90000, 'D9': 'הון מניות ופרמיה', 'E9': 90000, 'D10': 'עודפים, סוף השנה', 'D11': 'סך התחייבויות והון',
-      'G1': 'מסקנות', 'H1': 'תוצאה', 'G2': 'עודפים, תחילת השנה', 'G3': 'שיעור ההתחייבויות', 'G4': 'שיעור ההון העצמי', 'G5': 'יחס שוטף', 'G6': 'יחס מהיר', 'G7': 'יחס מזומן'}
-_s = {'E10': '=E6-E7-E8-E9', 'E11': '=SUM(E7:E10)', 'H2': '=E10-B11', **{f'C{r}': f'=B{r}/B$2' for r in range(2, 12)}, **{f'F{r}': f'=E{r}/E$6' for r in range(2, 12)}, 'H3': '=(E7+E8)/E6', 'H4': '=(E9+E10)/E6', 'H5': '=SUM(E2:E4)/E7', 'H6': '=(E2+E3)/E7', 'H7': '=E2/E7'}
+_f2v = xl_eval({k: v for k, v in _d.items()}, _sol)
+_nm = {**_d, **_txt}
+_d = {'A1': 'דוח רווח והפסד 2026', 'B1': 'ש״ח', 'C1': '% ממכירות', 'D1': 'נכסים, 31.12.2026', 'E1': 'ש״ח', 'F1': '% נכסים', 'G1': 'התחייבויות והון עצמי', 'H1': 'ש״ח', 'I1': '% נכסים', 'J1': 'עודפים ונזילות', 'K1': 'תוצאה'}
+for r in range(2, 16): _d[f'A{r}'] = 'מסים על ההכנסה' if r == 14 else _nm[f'D{r}']; _d[f'B{r}'] = abs(round(_f2v[f'E{r}']))
+for r in range(2, 18):
+    for a, b, x, y in (('F', 'G', 'D', 'E'), ('H', 'I', 'G', 'H')):
+        if _nm.get(f'{a}{r}'): _d[f'{x}{r}'] = _nm[f'{a}{r}']
+        if isinstance(_f2v.get(f'{b}{r}'), (int, float)): _d[f'{y}{r}'] = round(_f2v[f'{b}{r}'])
+_d.update({'G15': 'עודפים, סוף השנה', 'J2': 'עודפים', 'J3': 'עודפים, סוף השנה', 'J4': 'פחות: רווח נקי השנה', 'J5': 'ועוד: דיבידנד שחולק', 'K5': 0, 'J6': 'עודפים, תחילת השנה', 'J8': 'יחסי נזילות', 'J9': 'יחס שוטף', 'J10': 'יחס מהיר', 'J11': 'יחס מזומן'})
+_AR, _LR = (3, 4, 5, 6, 8, 9, 10, 17), (3, 4, 5, 6, 7, 9, 10, 11, 13, 14, 15, 16, 17)   # the rows with an amount, on each side
+assert _d['B11'] == 136400 and _d['B15'] == 95480 and _d['E17'] == 380000 and _d['H11'] == 190000 and _d['H7'] == 100000, _d
+_s = {'H15': '=E17-H11-H13-H14', 'H16': '=SUM(H13:H15)', 'H17': '=H11+H16', 'K3': '=H15', 'K4': '=B15', 'K6': '=K3-K4+K5', **{f'C{r}': f'=B{r}/B$2' for r in range(2, 16)}, **{f'F{r}': f'=E{r}/E$17' for r in _AR}, **{f'I{r}': f'=H{r}/E$17' for r in _LR}, 'K9': '=E6/H7', 'K10': '=(E3+E4)/H7', 'K11': '=E3/H7'}
 _pick = lambda *k: {x: _s[x] for x in k}
-BIG('x2', 2, 'מהמיון לניתוח: העודפים, האחוזים והיחסים', 'חלצו את העודפים, חשבו כל שורה כאחוז מהבסיס שלה, והשלימו את המסקנות. ההוצאות רשומות כאן בלי מינוס, לצורך האחוזים.', _d, _s, [166, 90, 104, 172, 90, 104, 176, 90], [1], [
-    dict(cells=_pick('E10', 'E11'), note='נכסים הם התחייבויות ועוד הון עצמי. 380,000 פחות 100,000, פחות 90,000, פחות 90,000: העודפים 100,000.'),
-    dict(cells=_pick('H2'), note='העודפים גדלו ברווח הנקי בלבד. לכן בתחילת השנה היו 4,520: השנה הראשונה כמעט לא הרוויחה.'),
-    dict(cells=_pick('C2', 'C3', 'C4'), note='כאן שואלים לאן הלך כל שקל של מכירות. לכן מחלקים כל שורה במכירות, B2.'),
-    dict(cells=_pick('C5', 'C6', 'C7', 'C8'), note='גוררים עד סוף הדוח. ההנהלה לוקחת 26 אגורות מכל שקל.'),
-    dict(cells=_pick('C9', 'C10', 'C11'), note='מכל 100 ש״ח של פרסומות נשארו כ-15.4 לבעלים.'),
-    dict(cells=_pick('F2', 'F3', 'F4', 'F5', 'F6'), note='במאזן שואלים מה החלק של כל נכס בסך הנכסים. לכן מחלקים ב-E6.'),
-    dict(cells=_pick('F7', 'F8', 'F9', 'F10', 'F11'), note='אותו בסיס גם בצד המקורות. יחד 100%.'),
-    dict(cells=_pick('H3', 'H4'), note='מחצית מהנכסים מימנו נושים, ומחצית בעלים.'),
-    dict(cells=_pick('H5', 'H6', 'H7'), note='2.00, ואחרי הוצאת המלאי 1.60. רק במזומן: 0.58.')],
+_cr = lambda c, *R: _pick(*[f'{c}{r}' for r in R])
+BIG('x2', 2, 'מהמיון לניתוח: העודפים, האחוזים והיחסים', 'הדוחות עברו מלוח המיון, באותן שורות. ההוצאות רשומות כאן בלי מינוס, כדי לחשב מהן אחוזים.', _d, _s, [150, 62, 76, 146, 62, 68, 176, 62, 68, 146, 60], [1], [
+    dict(cells=_cr('H', 15, 16, 17), note='נכסים הם התחייבויות ועוד הון עצמי. 380,000 נכסים, פחות 190,000 התחייבויות, פחות 90,000 הון מניות ופרמיה: עודפים 100,000. עכשיו גם סך ההתחייבויות וההון הוא 380,000.', sel='H15'),
+    dict(cells=_cr('K', 3, 4, 6), note='העודפים גדלו השנה ברווח הנקי, ודיבידנד לא חולק. לכן בתחילת השנה היו רק 4,520: השנה הראשונה כמעט לא הרוויחה.', sel='K6'),
+    dict(cells=_cr('C', 2, 3, 4), note='כאן שואלים לאן הלך כל שקל של מכירות. לכן מחלקים כל שורה במכירות, B2.'),
+    dict(cells=_cr('C', *range(5, 12)), note='גוררים עד סוף הדוח. המכירה והשיווק לוקחים 12 אגורות מכל שקל, וההנהלה 26.'),
+    dict(cells=_cr('C', 12, 13, 14, 15), note='מכל 100 ש״ח של פרסומות נשארו כ-15.4 לבעלים.'),
+    dict(cells=_cr('F', *_AR), note='במאזן שואלים מה החלק של כל נכס בסך הנכסים. לכן מחלקים ב-E17. יותר ממחצית הנכסים שוטפים.'),
+    dict(cells=_cr('I', *_LR), note='אותו בסיס גם בצד המקורות. סך ההתחייבויות 50%, וסך ההון העצמי 50%: מחצית מהנכסים מימנו נושים, ומחצית בעלים.', sel='I11'),
+    dict(cells=_cr('K', 9, 10, 11), note='נכסים שוטפים 200,000 חלקי התחייבויות שוטפות 100,000: יחס שוטף 2.00. בלי המלאי 1.60, ורק במזומן 0.58.')],
     pk=[(3, 't-7', 'חילוץ מהזהות'), (4, 'k-ver', 'ניתוח אנכי')], signMsg='הסימן הפוך. עודפים בתחילת השנה: היתרה בסוף השנה פחות הרווח הנקי.',
-    traps={'E10': [('=B11', 'זה הרווח של 2026 בלבד. זו השנה השנייה, והעודפים כוללים גם את השנה הראשונה.'), ('=E6-E7-E8', 'זה כל ההון העצמי. מפחיתים גם את הון המניות והפרמיה.')], 'F2': [('=E2/B2', 'חילקתם במכירות. במאזן הבסיס הוא סך הנכסים, E6.')], 'H6': [('=SUM(E2:E4)/E7', 'ביחס המהיר המלאי אינו נכלל.')]},
-    fmt={**{f'{c}{r}': 'num0' for c in 'BE' for r in range(2, 12)}, **{f'{c}{r}': 'pct1' for c in 'CF' for r in range(2, 12)}, 'H2': 'num0', 'H3': 'pct1', 'H4': 'pct1', 'H5': 'num2', 'H6': 'num2', 'H7': 'num2'},
-    sty={**_H('A1', 'B1', 'C1', 'D1', 'E1', 'F1', 'G1', 'H1'), **_TT('A4', 'B4', 'A7', 'B7', 'A9', 'B9', 'A11', 'B11', 'D6', 'E6', 'D11')}, xtitle='שאלה 2ב: אחוזים, מבנה ויחסים',
-    hints=['נכסים = התחייבויות ועוד הון עצמי. מה חסר?', 'עודפים בסוף = עודפים בהתחלה ועוד הרווח הנקי.', 'קובעים את שורת הבסיס עם $ לפני השורה, וגוררים למטה.'])
+    traps={'H15': [('=B15', 'זה הרווח של 2026 בלבד. זו השנה השנייה, והעודפים כוללים גם את השנה הראשונה.'), ('=E17-H11', 'זה כל ההון העצמי. מפחיתים גם את הון המניות ואת הפרמיה.')], 'F3': [('=E3/B2', 'חילקתם במכירות. במאזן הבסיס הוא סך הנכסים, E17.')], 'K10': [('=E6/H7', 'ביחס המהיר המלאי אינו נכלל.')]},
+    fmt={**{f'{c}{r}': 'num0' for c in 'BEH' for r in range(2, 18)}, **{f'{c}{r}': 'pct1' for c in 'CFI' for r in range(2, 18)}, **{f'K{r}': 'num0' for r in range(3, 7)}, **{f'K{r}': 'num2' for r in (9, 10, 11)}},
+    sty={**_H(*[f'{c}1' for c in 'ABCDEFGHIJK']), **_TT(*[f'{c}{r}' for c in 'AB' for r in (4, 7, 10, 11, 13, 15)], *[f'{c}{r}' for c in 'DE' for r in (6, 10, 17)], *[f'{c}{r}' for c in 'GH' for r in (7, 10, 11, 16, 17)], 'J6')}, asks={1: 'הנכסים 380,000. בצד השני רשומים 190,000 התחייבויות ו-90,000 הון מניות ופרמיה. מה חסר, וכמה?', 2: 'העודפים בסוף השנה 100,000, והרווח של 2026 הוא 95,480. למה הם לא שווים?', 6: 'לפני שמחשבים: מה גדול יותר, הנכסים השוטפים או הלא שוטפים? ומה זה אומר על עסק כזה?'}, xtitle='שאלה 2ב: אחוזים, מבנה ויחסים',
+    hints=['נכסים = התחייבויות ועוד הון עצמי. מה חסר?', 'עודפים בסוף = עודפים בהתחלה ועוד הרווח הנקי, פחות דיבידנד.', 'קובעים את שורת הבסיס עם $ לפני השורה, וגוררים למטה.'])
+LOOK8(merge=[('D2', 'F2'), ('D7', 'F7'), ('G2', 'I2'), ('G8', 'I8'), ('G12', 'I12'), ('J2', 'K2'), ('J8', 'K8')], look={'D2': GRP['as'], 'D7': GRP['as'], 'G2': GRP['li'], 'G8': GRP['li'], 'G12': GRP['eq'], 'J2': GRP['eq'], 'J8': '#e6defd'},
+      tot=['A4', 'A7', 'A10', 'A11', 'A13', 'A15', 'D6', 'D10', 'D17', 'G7', 'G10', 'G11', 'G16', 'G17', 'J6'])
 
 # ================================================================= question 3
 opener(4, 'שאלה 3: שנה מול שנה', 'המכירות עלו ברבע. למה הקופה כמעט ריקה?', ['ניתוח אופקי ואנכי', 'מבנה המאזן ושלושה יחסים, לשתי שנים', 'שלוש פעולות, והשפעתן על היחסים'], 30, art=('bank', 'השוואה'))
 STO3 = ['״אולפני צליל״ מפיקים תסכיתים ומוכרים ציוד הקלטה. הנתונים באלפי ש״ח. במהלך 2027 חולקו לבעלים 168. המנכ״ל כתב להם: ״המכירות עלו ב-25%, שנה מצוינת״.']
 _IS = [('מכירות', 1200, 1500), ('עלות המכירות', 480, 690), ('רווח גולמי', 720, 810), ('הוצאות תפעוליות', 420, 480), ('רווח תפעולי', 300, 330), ('הוצאות מימון', 30, 60), ('רווח לפני מסים', 270, 270), ('מסים על ההכנסה', 62, 62), ('רווח נקי', 208, 208)]
-_BS = [('מזומן', 150, 40), ('לקוחות', 250, 480), ('מלאי', 200, 320), ('סך נכסים שוטפים', 600, 840), ('נכסים לא שוטפים', 600, 660), ('סך הנכסים', 1200, 1500), ('ספקים', 180, 300), ('הלוואות לזמן קצר', 120, 260), ('סך התחייבויות שוטפות', 300, 560), ('הלוואה לזמן ארוך', 300, 300), ('הון עצמי', 600, 640), ('סך התחייבויות והון', 1200, 1500)]
+_BA = [('נכסים שוטפים',), ('מזומן', 150, 40), ('לקוחות', 250, 480), ('מלאי', 200, 320), ('סך נכסים שוטפים', 600, 840), ('נכסים לא שוטפים',), ('ציוד', 600, 660), ('סך נכסים לא שוטפים', 600, 660), ('סך הנכסים', 1200, 1500)]
+_BL = [('התחייבויות שוטפות',), ('ספקים', 180, 300), ('הלוואות לזמן קצר', 120, 260), ('סך התחייבויות שוטפות', 300, 560), ('התחייבויות לא שוטפות',), ('הלוואה לזמן ארוך', 300, 300), ('סך התחייבויות לא שוטפות', 300, 300), ('סך ההתחייבויות', 600, 860),
+       ('הון עצמי',), ('הון מניות ופרמיה', 100, 100), ('עודפים', 500, 540), ('סך הון עצמי', 600, 640), ('סך התחייבויות והון עצמי', 1200, 1500)]
+for k in (1, 2):
+    assert _BA[4][k] == sum(x[k] for x in _BA[1:4]) and _BA[8][k] == _BA[4][k] + _BA[7][k] == _BL[12][k] and _BL[3][k] == _BL[1][k] + _BL[2][k] and _BL[7][k] == _BL[3][k] + _BL[6][k] and _BL[11][k] == _BL[9][k] + _BL[10][k] and _BL[12][k] == _BL[7][k] + _BL[11][k]
+assert _BL[10][2] == _BL[10][1] + 208 - 168
+def _bs2():
+    """The balance sheet of the question: the assets on the right, liabilities and equity on the left, a heading and a subtotal for every group, the two totals on one line."""
+    R = _BA[:-1] + [None] * (len(_BL) - len(_BA)) + [_BA[-1]]; o = ''
+    def side(x, k):
+        if x is None: return '<td colspan="3" class="e9"></td>'
+        c = 'eq' if k == 'li' and x[0] == 'הון עצמי' else k
+        if len(x) == 1: return f'<td colspan="3" class="h9" style="background:{GRP[c]}">{TX(x[0])}</td>'.replace('h9"', 'h9 b9"' if k == 'li' else 'h9"', 1)
+        b = ' t9' if x[0].startswith('סך') else ''
+        return f'<td class="l9{b}{" b9" if k == "li" else ""}">{TX(x[0])}</td>' + ''.join(f'<td class="m9{b}">{TX(f"{v:,}")}</td>' for v in x[1:])
+    for a, l in zip(R, _BL): o += '<tr>' + side(a, 'as') + side(l, 'li') + '</tr>'
+    h = '<th>{}</th><th>2026</th><th>2027</th>'
+    return '<table class="tbl dt8 bs2">' + '<tr>' + h.format(TX('נכסים, 31.12')) + h.format(TX('התחייבויות והון, 31.12')) + '</tr>' + o + '</table>'
 _tb = lambda h, L: DT([h, '2026', '2027'], [(a, f'{x:,}', f'{y:,}') for a, x, y in L], 'tt')
-QSH(3, 'שנה מול שנה', 'שני דוחות, שתי שנים', STO3, '<div class="two8">' + _tb('רווח והפסד', _IS) + _tb('מאזן, 31.12', _BS) + '</div>',
+QSH(3, 'שנה מול שנה', 'שני דוחות, שתי שנים', STO3, '<div class="two8">' + _tb('רווח והפסד', _IS) + _bs2() + '</div>',
     [('ניתוח אופקי ואנכי של דוח רווח והפסד.', 6), ('ניתוח אופקי ומבנה המאזן, לשתי השנים.', 5), ('יחס שוטף, יחס מהיר ויחס מזומן, לשתי השנים.', 5), ('איך משפיעה כל פעולה על יחס שוטף ועל יחס מזומן: תשלום כל הקופה, 40, לספקים; גביית 200 מהלקוחות; גביית 200 ופירעון הלוואות קצרות באותו סכום.', 4)], 35)
+TRP3 = {}
 def _two(L, base, ttl, b):
     d = {'A1': ttl, 'B1': 'שנת 2026', 'C1': 'שנת 2027', 'D1': 'שינוי', 'E1': 'שינוי ב-%', 'F1': f'{b}, 2026', 'G1': f'{b}, 2027'}
     s = {}
-    for i, (a, x, y) in enumerate(L):
-        r = i + 2; d[f'A{r}'] = a; d[f'B{r}'] = x; d[f'C{r}'] = y
+    for i, (a, *v) in enumerate(L):
+        r = i + 2; d[f'A{r}'] = a
+        if not v: continue   # the heading of a group
+        d[f'B{r}'], d[f'C{r}'] = v
         s.update({f'D{r}': f'=C{r}-B{r}', f'E{r}': f'=D{r}/B{r}', f'F{r}': f'=B{r}/B${base}', f'G{r}': f'=C{r}/C${base}'})
     f = {**{f'{c}{r}': 'num0' for c in 'BC' for r in range(2, len(L) + 2)}, **{f'D{r}': 'acc0' for r in range(2, len(L) + 2)}, **{f'{c}{r}': 'pct1' for c in 'EFG' for r in range(2, len(L) + 2)}}
+    R = [i + 2 for i, x in enumerate(L) if len(x) > 1]; r0 = R[0]; tr = {}
+    for r in R[1:]:
+        for c, s_ in (('F', 'B'), ('G', 'C')): tr[f'{c}{r}'] = [(f'={s_}{r}/{s_}{base + r - r0}', f'הבסיס זז בגרירה, משורה {base} לשורה {base + r - r0}. קבעו אותו בסימן $ לפני מספר השורה.')]
+    for r in R: tr.setdefault(f'G{r}', []).append((f'=C{r}/B${base}', 'את 2027 מחלקים בבסיס של 2027, עמודה C.'))
+    for i, x in enumerate(L):
+        if len(x) > 1 and x[1] != x[2]: tr[f'E{i + 2}'] = [(f'=D{i + 2}/C{i + 2}', 'מחלקים בשנה הקודמת, 2026.')]
+    TRP3.clear(); TRP3.update(tr)
     return d, s, f
 _d, _s, _f = _two(_IS, 2, 'רווח והפסד, אלפי ש״ח', '% מהמכירות')
-_rng = lambda c, a, b: {f'{c}{r}': _s[f'{c}{r}'] for r in range(a, b + 1)}
+_rng = lambda c, a, b: {f'{c}{r}': _s[f'{c}{r}'] for r in range(a, b + 1) if f'{c}{r}' in _s}
 BIG('x3a', 3, 'דוח רווח והפסד: שינוי, ואחוז מהמכירות', 'בכל שורה: השינוי בש״ח, השינוי באחוזים מול 2026, והאחוז מהמכירות של אותה שנה.', _d, _s, [210, 104, 104, 110, 120, 150, 150], [1], [
     dict(cells={**_rng('D', 2, 2), **_rng('E', 2, 2)}, note='המכירות עלו ב-300, שהם 25% מהמכירות של 2026. מחלקים תמיד בשנה הקודמת.'),
     dict(cells={**_rng('D', 3, 5), **_rng('E', 3, 5)}, note='העלות עלתה ב-43.8%, הרבה יותר מהמכירות. לכן הרווח הגולמי עלה ב-12.5% בלבד.'),
-    dict(cells={**_rng('D', 6, 10), **_rng('E', 6, 10)}, note='המימון הוכפל, והרווח הנקי לא זז. 300 אלפי ש״ח של מכירות נוספות לא הוסיפו רווח.'),
+    dict(cells={**_rng('D', 6, 10), **_rng('E', 6, 10)}, note='300 של מכירות נוספות: 210 הלכו לעלות המכירות, 60 להוצאות התפעוליות ו-30 לריבית. לרווח לא נשאר דבר.'),
     dict(cells=_rng('F', 2, 10), note='ב-2026 נשארו 17.3 אגורות מכל שקל של מכירות.'),
-    dict(cells=_rng('G', 2, 10), note='ב-2027 נשארו 13.9. עלות המכירות עלתה מ-40% ל-46%.')],
-    pk=[(4, 'k-hor', 'ניתוח אופקי'), (4, 'k-ver', 'ניתוח אנכי')], signMsg='הסימן הפוך. השינוי הוא 2027 פחות 2026.', traps={'E2': [('=D2/C2', 'מחלקים בשנה הקודמת, 2026.')]},
-    fmt=_f, sty={**_H(*[f'{c}1' for c in 'ABCDEFG']), **_TT(*[f'{c}{r}' for c in 'ABC' for r in (4, 6, 8, 10)])}, xtitle='שאלה 3א: רווח והפסד',
+    dict(cells=_rng('G', 2, 10), note='ב-2027 נשארו 13.9. עלות המכירות לקחה 6 אגורות יותר מכל שקל, והריבית 1.5 יותר. ההוצאות התפעוליות והמס לקחו יחד כ-4 פחות.')],
+    pk=[(4, 'k-hor', 'ניתוח אופקי'), (4, 'k-ver', 'ניתוח אנכי')], signMsg='הסימן הפוך. השינוי הוא 2027 פחות 2026.', traps=dict(TRP3), partial=['D2', 'E2', 'F2', 'G2'],
+    fmt=_f, sty={**_H(*[f'{c}1' for c in 'ABCDEFG']), **_TT(*[f'{c}{r}' for c in 'ABC' for r in (4, 6, 8, 10)])}, asks={2: ('המכירות עלו ב-25%, ועלות המכירות עלתה מ-480 ל-690. הרווח הגולמי יעלה ביותר מ-25% או בפחות?', ['ביותר מ-25%', 'בפחות מ-25%'], 1), 3: ('המכירות גדלו ב-300. הרווח הנקי:', ['יעלה', 'יירד', 'לא ישתנה'], 2)}, xtitle='שאלה 3א: רווח והפסד',
     hints=['שינוי באחוזים: השינוי חלקי השנה הקודמת.', 'באחוז מהמכירות כל שנה מחולקת במכירות שלה.'])
-_d, _s, _f = _two(_BS, 7, 'מאזן, אלפי ש״ח', '% מהנכסים')
-BIG('x3b', 3, 'המאזן: שינוי, ומבנה', 'בכל שורה: השינוי בש״ח, השינוי באחוזים, והאחוז מסך הנכסים של אותה שנה.', _d, _s, [210, 104, 104, 110, 120, 150, 150], [1], [
-    dict(cells={**_rng('D', 2, 5), **_rng('E', 2, 5)}, note='המזומן ירד ב-110. הלקוחות והמלאי גדלו יחד ב-350: מכרנו ועוד לא גבינו, וקנינו סחורה שעוד לא נמכרה.'),
-    dict(cells={**_rng('D', 6, 7), **_rng('E', 6, 7)}, note='סך הנכסים גדל ב-300, כמו המכירות: 25%.'),
-    dict(cells={**_rng('D', 8, 13), **_rng('E', 8, 13)}, note='מי מימן? ספקים ובנק: ההתחייבויות השוטפות עלו ב-86.7%. ההון עלה ב-40 בלבד: רווח 208, ומתוכו 168 חולקו לבעלים.', sel='D13'),
-    dict(cells=_rng('F', 2, 13), note='ב-2026 המזומן היה 12.5% מהנכסים, והחוב 50%.'),
-    dict(cells=_rng('G', 2, 13), note='ב-2027 המזומן 2.7% בלבד, והחוב 57.3%: שוטפות 37.3% ועוד ארוכה 20%.')],
-    pk=[(4, 'k-hor', 'ניתוח אופקי'), (4, 'k-bs', 'מבנה המאזן')], signMsg='הסימן הפוך. השינוי הוא 2027 פחות 2026.', traps={'E2': [('=D2/C2', 'מחלקים בשנה הקודמת, 2026.')]},
-    fmt=_f, sty={**_H(*[f'{c}1' for c in 'ABCDEFG']), **_TT(*[f'{c}{r}' for c in 'ABC' for r in (5, 7, 10, 13)])}, xtitle='שאלה 3ב: המאזן',
-    hints=['הבסיס במאזן הוא סך הנכסים: שורה 7.', 'הסימן $ לפני מספר השורה שומר על הבסיס בגרירה.'])
-_d = {'A1': 'מאזן, אלפי ש״ח', 'B1': 'שנת 2026', 'C1': 'שנת 2027'}
-for i, (a, x, y) in enumerate(_BS): _d[f'A{i + 2}'] = a; _d[f'B{i + 2}'] = x; _d[f'C{i + 2}'] = y
-_d.update({'E1': 'היחס', 'F1': 'מונה', 'G1': 'מכנה', 'H1': 'תוצאה'})
-_R3 = [(2, 'יחס שוטף 2026', ['B5'], ['B10']), (3, 'יחס שוטף 2027', ['C5'], ['C10']), (4, 'יחס מהיר 2026', ['B2', 'B3'], ['B10']), (5, 'יחס מהיר 2027', ['C2', 'C3'], ['C10']), (6, 'יחס מזומן 2026', ['B2'], ['B10']), (7, 'יחס מזומן 2027', ['C2'], ['C10'])]
-_W3 = {2: 'כל הנכסים השוטפים, מהסיכום.', 3: 'אותו חישוב, בעמודה של 2027.', 4: 'מזומן ולקוחות, בלי המלאי.', 5: 'גם ב-2027 בלי המלאי.', 6: 'רק המזומן.', 7: 'רק 40 בקופה.'}
+_d, _s, _f = _two(_BA, 10, 'נכסים, אלפי ש״ח', '% מהנכסים')
+_mT = lambda rows, hs, tot, z='G': dict(merge=[(f'A{r}', f'{z}{r}') for r in hs], look={f'A{r}': GRP[k] for r, k in hs.items()}, tot=[f'A{r}' for r in tot])
+BIG('x3b', 3, 'הנכסים: לאן הלך הכסף?', 'בכל שורה: השינוי בש״ח, השינוי באחוזים, והאחוז מסך הנכסים של אותה שנה.', _d, _s, [210, 104, 104, 110, 120, 150, 150], [1], [
+    dict(cells={**_rng('D', 3, 6), **_rng('E', 3, 6)}, note='המזומן ירד ב-110. הלקוחות והמלאי גדלו יחד ב-350: מכרנו ועוד לא גבינו, וקנינו סחורה שעוד לא נמכרה.'),
+    dict(cells={**_rng('D', 8, 10), **_rng('E', 8, 10)}, note='סך הנכסים גדל ב-300, כמו המכירות: 25%.'),
+    dict(cells=_rng('F', 3, 10), note='ב-2026 המזומן היה 12.5% מהנכסים. הבסיס הוא סך הנכסים של אותה שנה, שורה 10.'),
+    dict(cells=_rng('G', 3, 10), note='ב-2027 המזומן הוא 2.7% בלבד, והלקוחות לבדם 32%.')],
+    pk=[(4, 'k-hor', 'ניתוח אופקי'), (4, 'k-bs', 'מבנה המאזן')], signMsg='הסימן הפוך. השינוי הוא 2027 פחות 2026.', traps=dict(TRP3), partial=['D3', 'E3', 'F3', 'G3'],
+    fmt=_f, sty={**_H(*[f'{c}1' for c in 'ABCDEFG']), **_TT(*[f'{c}{r}' for c in 'ABC' for r in (6, 9, 10)])}, asks={1: ('המכירות עלו ב-25%. איזה נכס שוטף גדל הכי הרבה באחוזים?', ['מזומן', 'לקוחות', 'מלאי'], 1)}, xtitle='שאלה 3ב: הנכסים',
+    hints=['הבסיס במאזן הוא סך הנכסים: שורה 10.', 'הסימן $ לפני מספר השורה שומר על הבסיס בגרירה.'])
+LOOK8(**_mT(10, {2: 'as', 7: 'as'}, (6, 9, 10)))
+_d, _s, _f = _two(_BL, 14, 'התחייבויות והון, אלפי ש״ח', '% מהנכסים')
+BIG('x3e', 3, 'התחייבויות והון: מי מימן את הגידול?', 'אותם ארבעה חישובים, בצד השני של המאזן. סך ההתחייבויות וההון שווה לסך הנכסים, ולכן הוא הבסיס כאן.', _d, _s, [226, 100, 100, 110, 120, 148, 148], [1], [
+    dict(cells={**_rng('D', 3, 5), **_rng('E', 3, 5)}, note='ההתחייבויות השוטפות עלו ב-260, שהם 86.7%: גם הספקים וגם הבנק נתנו יותר, ואת שניהם צריך להחזיר בתוך שנה.', sel='D5'),
+    dict(cells={**_rng('D', 7, 9), **_rng('E', 7, 9)}, note='ההלוואה לזמן ארוך לא השתנתה. סך ההתחייבויות עלה מ-600 ל-860.'),
+    dict(cells={**_rng('D', 11, 14), **_rng('E', 11, 14)}, note='העודפים: 500 בתחילת השנה, ועוד רווח נקי 208, פחות 168 שחולקו לבעלים: 540. לכן ההון העצמי גדל ב-40 בלבד.', sel='D12'),
+    dict(cells=_rng('F', 3, 14), note='ב-2026 סך ההתחייבויות היה 50% מהנכסים, וההון העצמי 50%.', sel='F9'),
+    dict(cells=_rng('G', 3, 14), note='ב-2027 סך ההתחייבויות כבר 57.3% מהנכסים: 860 חלקי 1,500. השוטפות לבדן 37.3%.', sel='G9')],
+    pk=[(4, 'k-hor', 'ניתוח אופקי'), (4, 'k-bs', 'מבנה המאזן')], signMsg='הסימן הפוך. השינוי הוא 2027 פחות 2026.', traps=dict(TRP3), partial=['D3', 'E3', 'F3', 'G3'],
+    fmt=_f, sty={**_H(*[f'{c}1' for c in 'ABCDEFG']), **_TT(*[f'{c}{r}' for c in 'ABC' for r in (5, 8, 9, 13, 14)])}, asks={3: 'הרווח הנקי 208, וההון העצמי גדל ב-40 בלבד. לאן הלכו 168?'}, xtitle='שאלה 3ב: התחייבויות והון',
+    hints=['הבסיס הוא סך ההתחייבויות וההון: שורה 14. הוא שווה לסך הנכסים.', 'הסימן $ לפני מספר השורה שומר על הבסיס בגרירה.'])
+LOOK8(**_mT(14, {2: 'li', 6: 'li', 10: 'eq'}, (5, 8, 9, 13, 14)))
+# the board of the ratios: the whole balance sheet, both sides, and beside it the six calculations
+_d = {'A1': 'נכסים, אלפי ש״ח', 'B1': 'שנת 2026', 'C1': 'שנת 2027', 'D1': 'התחייבויות והון', 'E1': 'שנת 2026', 'F1': 'שנת 2027'}
+_mg3, _lk3, _tt3, _sr3 = [], {}, [], []
+for L, c0, k in ((_BA, 'A', 'as'), (_BL, 'D', 'li')):
+    c1, c2 = chr(ord(c0) + 1), chr(ord(c0) + 2)
+    for i, (a, *v) in enumerate(L):
+        r = 14 if a == 'סך הנכסים' else i + 2; _d[f'{c0}{r}'] = a
+        if not v: _mg3.append((f'{c0}{r}', f'{c2}{r}')); _lk3[f'{c0}{r}'] = GRP['eq' if a == 'הון עצמי' else k]; continue
+        _d[f'{c1}{r}'], _d[f'{c2}{r}'] = v; _sr3 += [f'{c1}{r}', f'{c2}{r}']
+        if a.startswith('סך'): _tt3 += [f'{c0}{r}', f'{c1}{r}', f'{c2}{r}']
+_d.update({'H1': 'היחס', 'I1': 'מונה', 'J1': 'מכנה', 'K1': 'תוצאה'})
+_R3 = [(2, 'יחס שוטף 2026', ['B6'], ['E5']), (3, 'יחס שוטף 2027', ['C6'], ['F5']), (4, 'יחס מהיר 2026', ['B3', 'B4'], ['E5']), (5, 'יחס מהיר 2027', ['C3', 'C4'], ['F5']), (6, 'יחס מזומן 2026', ['B3'], ['E5']), (7, 'יחס מזומן 2027', ['C3'], ['F5'])]
+_W3 = {2: 'כל הנכסים השוטפים, משורת הסיכום.', 3: 'אותו חישוב, בעמודה של 2027.', 4: 'מזומן ולקוחות, בלי המלאי.', 5: 'גם ב-2027 בלי המלאי.', 6: 'רק המזומן.', 7: 'רק 40 בקופה.'}
 _st, _sol = [], {}
 for r, nm, nu, de in _R3:
-    _d[f'E{r}'] = nm; pk = PK(5, 's-cr-def') if r < 4 else PK(5, 's-q-def'); oth = 'B' if nm.endswith('2027') else 'C'
-    no = {f'{oth}{k}': 'זו השנה השנייה. בודקים את הכותרת של העמודה.' for k in range(2, 14)}
-    yr = 'C' if oth == 'B' else 'B'
-    if 'שוטף' in nm: no.update({f'{yr}{k}': 'זה רק חלק מהנכסים השוטפים. יש שורה שמסכמת את כולם.' for k in (2, 3, 4)})
-    if 'שוטף' not in nm: no[f'{yr}4'] = 'המלאי צריך קודם להימכר. ביחס הזה הוא לא נכנס.'; no[f'{yr}5'] = 'הסכום הזה כולל את המלאי.'
-    if 'מזומן' in nm: no[f'{yr}3'] = 'הלקוחות עוד לא שילמו. כאן נספר רק מה שבקופה.'
-    no[f'{yr}7'] = 'הציוד והנכסים האחרים לא ישלמו חובות השנה.'
-    _st.append(dict(cell=f'F{r}', srcs=nu, ask=f'<b>{nm}</b>. ' + ('אילו נכסים במונה? (שני סכומים, אחד אחרי השני)' if len(nu) > 1 else 'מה במונה? (סכום אחד)'), why=_W3[r], hint='מי מהנכסים אמור לשלם את חובות השנה, לפי היחס הזה?', pk=pk, no=no))
-    nd = {**no}; nd[f'{yr}8'] = 'הספקים הם רק חלק מהחובות השוטפים.'; nd[f'{yr}9'] = 'ההלוואות הן רק חלק מהחובות השוטפים.'; nd[f'{yr}11'] = 'הלוואה לזמן ארוך לא נפרעת השנה.'
-    _st.append(dict(cell=f'G{r}', srcs=de, ask=f'<b>{nm}</b>. מה במכנה?', why='המכנה לא משתנה בשלושת היחסים: כל ההתחייבויות השוטפות.', hint='מה צריך לשלם בתוך שנה?', pk=pk, no=nd, then={f'H{r}': f'=F{r}/G{r}'}, res=f'H{r}', **{'from': [f'F{r}', f'G{r}']}))
-    _sol.update({f'F{r}': '=' + '+'.join(nu), f'G{r}': '=' + '+'.join(de), f'H{r}': f'=F{r}/G{r}'})
-_ftb = {**{f'{c}{r}': 'num0' for c in 'BC' for r in range(2, 14)}, **{f'{c}{r}': 'num0' for c in 'FG' for r in range(2, 8)}, **{f'H{r}': 'num2' for r in range(2, 8)}}
-_sb = {**_H('A1', 'B1', 'C1', 'E1', 'F1', 'G1', 'H1'), **_TT(*[f'{c}{r}' for c in 'ABC' for r in (5, 7, 10, 13)]), **{f'E{r}': {'b': True, 'fill': '#eaf6f4' if r % 2 == 0 else '#fff3e6'} for r in range(2, 8)}}
+    _d[f'H{r}'] = nm; pk = PK(5, 's-cr-def') if r < 4 else PK(5, 's-q-def'); ya, yl = ('B', 'E') if nm.endswith('2026') else ('C', 'F'); yr = nm[-4:]; prev = {3: '2.00', 5: '1.33', 7: '0.50'}.get(r)
+    base = {a: f'זו עמודה של השנה השנייה. כאן מחשבים את {yr}.' for a in _sr3 if a[0] not in (ya, yl)}
+    no = {**base, **{a: 'זה צד המקורות: מי נתן את הכסף. במונה עומדים נכסים.' for a in _sr3 if a[0] == yl}}
+    if 'שוטף' in nm: no.update({f'{ya}{k}': 'זה רק חלק מהנכסים השוטפים. יש שורה שמסכמת את כולם.' for k in (3, 4, 5)})
+    else: no[f'{ya}5'] = 'המלאי צריך קודם להימכר. ביחס הזה הוא לא נכנס.'; no[f'{ya}6'] = 'הסכום הזה כולל את המלאי.'
+    if 'מזומן' in nm: no[f'{ya}4'] = 'הלקוחות עוד לא שילמו. כאן נספר רק מה שבקופה.'
+    no.update({f'{ya}8': 'הציוד לא נועד למכירה. הוא לא ישלם חובות השנה.', f'{ya}9': 'נכסים לא שוטפים לא ישלמו חובות השנה.', f'{ya}14': 'הסכום הזה כולל גם את הציוד, והוא לא ישלם חובות השנה.'})
+    guess = {3: 'גבוה או נמוך מ-2.00? שערו, ואז: ', 5: 'מעל 1 או מתחת? שערו, ואז: ', 7: 'כמה אגורות בקופה מול כל שקל של חוב? שערו, ואז: '}.get(r, '')
+    _st.append(dict(cell=f'I{r}', srcs=nu, ask=f'<b>{nm}</b>. ' + guess + ('אילו נכסים במונה? (שני סכומים, אחד אחרי השני)' if len(nu) > 1 else 'מה במונה? (סכום אחד)'), why=_W3[r], hint='מי מהנכסים אמור לשלם את חובות השנה, לפי היחס הזה?', pk=pk, no=no))
+    nd = {**base, **{a: 'זה נכס. במכנה עומד מה שצריך לשלם בתוך שנה.' for a in _sr3 if a[0] == ya}}
+    nd.update({f'{yl}3': 'הספקים הם רק חלק מהחובות השוטפים.', f'{yl}4': 'ההלוואות הן רק חלק מהחובות השוטפים.', f'{yl}7': 'ההלוואה לזמן ארוך לא נפרעת השנה.', f'{yl}8': 'התחייבויות לא שוטפות לא נפרעות השנה.', f'{yl}9': 'הסכום הזה כולל גם הלוואה שלא נפרעת השנה.', f'{yl}14': 'הסכום הזה כולל גם את ההון העצמי, והוא לא חוב.',
+               **{f'{yl}{k}': 'הון עצמי שייך לבעלים. הוא לא חוב שמשלמים השנה.' for k in (11, 12, 13)}})
+    _st.append(dict(cell=f'J{r}', srcs=de, ask=f'<b>{nm}</b>. מה במכנה?', why='המכנה זהה בשלושת היחסים: סך ההתחייבויות השוטפות.', hint='מה צריך לשלם בתוך שנה?', pk=pk, no=nd, then={f'K{r}': f'=I{r}/J{r}'}, res=f'K{r}', **{'from': [f'I{r}', f'J{r}']}))
+    _sol.update({f'I{r}': '=' + '+'.join(nu), f'J{r}': '=' + '+'.join(de), f'K{r}': f'=I{r}/J{r}'})
+_ftb = {**{a: 'num0' for a in _sr3}, **{f'{c}{r}': 'num0' for c in 'IJ' for r in range(2, 8)}, **{f'K{r}': 'num2' for r in range(2, 8)}}
+_sb = {**_H(*[f'{c}1' for c in 'ABCDEFHIJK']), **_TT(*_tt3), **{a: {'b': True, 'fill': c} for a, c in _lk3.items()}, **{f'H{r}': {'b': True, 'fill': '#eaf6f4' if r % 2 == 0 else '#fff3e6'} for r in range(2, 8)}}
 BOARD('f3', 3, 'לוח היחסים: מהמאזן אל המונה והמכנה',
-      dict(mode='ratio', steps=_st, sty=_sb, src=[f'{c}{r}' for c in 'BC' for r in range(2, 14)], start='לוחצים על הסכום במאזן, והוא עובר למונה או למכנה. כששניהם מלאים, היחס מחושב.',
+      dict(mode='ratio', steps=_st, sty=_sb, src=_sr3, merge=_mg3, start='לוחצים על הסכום במאזן, והוא עובר למונה או למכנה. כששניהם מלאים, היחס מחושב.',
            done='שוטף: 2.00 ואז 1.50. מהיר: 1.33 ואז 0.93. מזומן: 0.50 ואז 0.07. שלושתם ירדו, והמזומן הכי הרבה.'),
-      dict(data=_d, sol=_sol, widths=[196, 88, 88, 40, 190, 130, 130, 110], head=[1], fmt=_ftb, x='שאלה 3ג: שלושת היחסים', task='לכל יחס: מונה, מכנה ותוצאה, לשתי השנים.', qtext=STO3[0]))
-_d = {'A1': '31.12.2027, אלפי ש״ח', 'B1': 'היום', 'C1': 'א. תשלום 40 לספקים', 'D1': 'ב. גביית 200', 'E1': 'ג. גבייה, ופירעון', 'A2': 'מזומן', 'B2': 40, 'A3': 'לקוחות', 'B3': 480, 'A4': 'מלאי', 'B4': 320, 'A5': 'ספקים', 'B5': 300, 'A6': 'הלוואות לזמן קצר', 'B6': 260,
+      dict(data=_d, sol=_sol, widths=[172, 74, 74, 204, 74, 74, 14, 136, 102, 102, 84], head=[1], fmt=_ftb, merge=_mg3, look=_lk3, tot=[a for a in _tt3 if a[0] in 'AD'], x='שאלה 3ג: שלושת היחסים', task='לכל יחס: מונה, מכנה ותוצאה, לשתי השנים.', qtext=STO3[0]))
+_d = {'A1': '31.12.2027, אלפי ש״ח', 'B1': 'היום', 'C1': 'א. תשלום לספקים', 'D1': 'ב. גבייה מלקוחות', 'E1': 'ג. גבייה, ופירעון', 'A2': 'מזומן', 'B2': 40, 'A3': 'לקוחות', 'B3': 480, 'A4': 'מלאי', 'B4': 320, 'A5': 'ספקים', 'B5': 300, 'A6': 'הלוואות לזמן קצר', 'B6': 260,
       'A7': 'נכסים שוטפים', 'A8': 'התחייבויות שוטפות', 'A9': 'יחס שוטף', 'A10': 'יחס מזומן', 'A12': 'סכום התשלום לספקים', 'B12': 40, 'A13': 'סכום הגבייה מלקוחות', 'B13': 200}
 _s = {'C2': '=B2-B12', 'C3': '=B3', 'C4': '=B4', 'C5': '=B5-B12', 'C6': '=B6', 'D2': '=B2+B13', 'D3': '=B3-B13', 'D4': '=B4', 'D5': '=B5', 'D6': '=B6', 'E2': '=D2-B13', 'E3': '=D3', 'E4': '=D4', 'E5': '=D5', 'E6': '=D6-B13',
       **{f'{c}7': f'=SUM({c}2:{c}4)' for c in 'BCDE'}, **{f'{c}8': f'={c}5+{c}6' for c in 'BCDE'}, **{f'{c}9': f'={c}7/{c}8' for c in 'BCDE'}, **{f'{c}10': f'={c}2/{c}8' for c in 'BCDE'}}
@@ -524,12 +618,12 @@ _col = lambda c, a, b: {f'{c}{r}': _s[f'{c}{r}'] for r in range(a, b + 1)}
 BIG('x3c', 3, 'שלוש פעולות: איזו באמת משפרת?', 'השלימו כל עמודה אחרי הפעולה: א. משלמים לספקים את כל הקופה. ב. גובים 200 מהלקוחות. ג. גובים 200, ופורעים בהם הלוואות.', _d, _s, [220, 130, 190, 160, 190], [1], [
     dict(cells=_col('B', 7, 10), note='נקודת המוצא: 1.50, ורק 7 אגורות במזומן על כל שקל של חוב.'),
     dict(cells=_col('C', 2, 6), note='המזומן והספקים יורדים באותו סכום.'),
-    dict(cells=_col('C', 7, 10), note='נכסים וחוב קטנו באותו סכום, 40. כשהיחס מעל 1 הוא עולה: 1.54. הקופה ריקה. זה קישוט חלונות: היחס השתפר, והעסק לא.'),
+    dict(cells=_col('C', 7, 10), note='40 הם פחות מ-5% מהנכסים השוטפים (840), אבל יותר מ-7% מהחוב (560). החוב קטן בשיעור גדול יותר, ולכן היחס עלה ל-1.54. הקופה ריקה: זה קישוט חלונות.'),
     dict(cells=_col('D', 2, 6), note='לקוחות הופכים למזומן. סך הנכסים השוטפים לא משתנה.'),
     dict(cells=_col('D', 7, 10), note='היחס השוטף נשאר 1.50, אבל יחס המזומן קפץ ל-0.43. היחס השוטף לא רואה את השיפור.'),
     dict(cells=_col('E', 2, 6), note='הכסף שנגבה פורע הלוואות: המזומן חוזר ל-40.'),
     dict(cells=_col('E', 7, 10), note='היחס עלה ל-1.78 בגלל הפירעון, כמו בפעולה א. ההבדל: הכסף בא מהלקוחות ולא מהקופה, והחוב לבנק והריבית קטנו.')],
-    fmt={**{f'{c}{r}': 'num0' for c in 'BCDE' for r in range(2, 9)}, **{f'{c}{r}': 'num2' for c in 'BCDE' for r in (9, 10)}, 'B12': 'num0', 'B13': 'num0'}, sty={**_H(*[f'{c}1' for c in 'ABCDE']), **_TT('A7', 'A8', 'A9', 'A10'), 'B12': {'fill': '#ffe9b8', 'b': True}, 'B13': {'fill': '#ffe9b8', 'b': True}}, xtitle='שאלה 3ד: שלוש פעולות',
+    fmt={**{f'{c}{r}': 'num0' for c in 'BCDE' for r in range(2, 9)}, **{f'{c}{r}': 'num2' for c in 'BCDE' for r in (9, 10)}, 'B12': 'num0', 'B13': 'num0'}, sty={**_H(*[f'{c}1' for c in 'ABCDE']), **_TT('A7', 'A8', 'A9', 'A10'), 'B12': {'fill': '#ffe9b8', 'b': True}, 'B13': {'fill': '#ffe9b8', 'b': True}}, asks={3: ('משלמים לספקים את כל הקופה, 40. היחס השוטף, שהוא 1.50:', ['יעלה', 'יירד', 'לא ישתנה'], 0), 5: ('גובים 200 מהלקוחות. איזה יחס ישתנה?', ['רק השוטף', 'רק המזומן', 'שניהם'], 1), 6: 'גובים 200 ופורעים בהם הלוואות. במה זה שונה מפעולה א?'}, xtitle='שאלה 3ד: שלוש פעולות',
     hints=['כל פעולה משנה שני מקומות באותו סכום.', 'תשלום חוב מהקופה מקטין את המונה ואת המכנה באותו סכום.'],
     pk=[(5, 's-dress', 'קישוט חלונות'), (5, 's-cr-def', 'יחס שוטף')], signMsg='הסימן הפוך. בודקים מה גדל ומה קטן בפעולה הזו.',
     done='עכשיו שנו את B12 או את B13 וקראו את שורות 9 ו-10. ״בדיקה״ מתאימה רק לסכומים המקוריים, 40 ו-200: החזירו אותם לפני הלחיצה. ״איפוס״ מוחק גם את הפתרון.',
@@ -567,9 +661,10 @@ _d = {'A1': 'גיל החוב', 'B1': 'במאזן', 'C1': 'אחוז', 'D1': 'יג
       'A8': 'נכסים שוטפים', 'B8': 'במאזן', 'C8': 'אחוז', 'D8': 'יגיע לקופה', 'A9': 'מזומן', 'B9': 36, 'C9': '100%', 'A10': 'לקוחות', 'A11': 'מלאי', 'B11': 90, 'C11': '25%', 'A12': 'סך הכול',
       'E1': 'נתונים', 'F1': 'אלפי ש״ח', 'E2': 'ספקים', 'F2': 230, 'E3': 'הוצאות לשלם', 'F3': 50, 'E4': 'הלוואות לזמן קצר', 'F4': 140, 'E5': 'התחייבויות שוטפות', 'E6': 'מכירות 2027', 'F6': 1752,
       'E8': 'תוצאות', 'F8': '', 'E9': 'יחס שוטף', 'E10': 'יחס מהיר', 'E11': 'יחס מזומן', 'E12': 'יחס שוטף מציאותי', 'E13': 'חסר לתשלום', 'E14': 'ימי לקוחות',
-      'G1': 'חשבונית', 'H1': 'סוג', 'I1': 'ימים', 'J1': 'סכום', 'G11': 'עבר את המועד שבחוק', 'G12': 'חלק מהחוב'}
+      'G1': 'חשבונית', 'H1': 'סוג', 'I1': 'ימים', 'J1': 'אלפי ש״ח', 'G11': 'עבר את המועד שבחוק', 'G12': 'חלק מהחוב'}
 del _d['F8']
 for i, x in enumerate(_I4): _d[f'G{i + 2}'] = x[0]; _d[f'H{i + 2}'] = x[1]; _d[f'I{i + 2}'] = x[2]; _d[f'J{i + 2}'] = x[3]
+_d.update({'G14': 'בחוק, בימים: ממשלה 30, רשות מקומית 45, פרטי שלא סיכם אחרת 45'})
 _s = {**{f'D{r}': f'=B{r}*C{r}' for r in range(2, 6)}, 'B6': '=SUM(B2:B5)', 'D6': '=SUM(D2:D5)', 'C6': '=D6/B6', 'D9': '=B9*C9', 'B10': '=B6', 'C10': '=C6', 'D10': '=B10*C10', 'D11': '=B11*C11', 'B12': '=SUM(B9:B11)', 'D12': '=SUM(D9:D11)',
       'F5': '=SUM(F2:F4)', 'F9': '=B12/F5', 'F10': '=(B9+B10)/F5', 'F11': '=B9/F5', 'F12': '=D12/F5', 'F13': '=F5-D12', 'F14': '=B10/(F6/365)', 'J11': '=J4+J5+J6+J7+J9', 'J12': '=J11/SUM(J2:J10)'}
 BIG('x4', 4, 'כמה ייכנס לקופה, וכמה חסר', 'לפי הסדר: כמה צפוי להיגבות (עמודה D), היחסים וימי הלקוחות (עמודה F), והחוב שעבר את המועד שבחוק (עמודה J).', _d, _s, [132, 78, 70, 100, 158, 88, 158, 104, 56, 78], [1], [
@@ -580,12 +675,13 @@ BIG('x4', 4, 'כמה ייכנס לקופה, וכמה חסר', 'לפי הסדר: 
     dict(cells=_pick('F9', 'F10', 'F11'), note='היחסים מהמאזן: 1.30, 1.09 ו-0.09.'),
     dict(cells=_pick('F12', 'F13'), note='היחס המציאותי 0.96, מתחת ל-1. חסרים 17.5 אלפי ש״ח.', sel='F13'),
     dict(cells=_pick('F14'), note='מכירות של 4.8 ביום, וחוב של 420: 87.5 ימי לקוחות. זה אומדן לפי מכירות השנה כולה, ולא ממוצע הימים שברשימה.', sel='F14'),
-    dict(cells=_pick('J11', 'J12'), note='ממשלה: עד 30. רשות מקומית: עד 45. פרטי בלי הסכמה מפורשת: עד 45. חמש חשבוניות עברו את המועד: 225, שהם 53.6% מהחוב.')],
+    dict(cells=_pick('J11', 'J12'), note='חמש חשבוניות עברו את המועד: עיריית נוף, חברת הביטוח, הסטארט-אפ, המשרד הממשלתי בדרום (50 יום מול 30) והמועצה. יחד 225, שהם 53.6% מהחוב.')],
     fmt={**{f'B{r}': 'num0' for r in (2, 3, 4, 5, 6, 9, 10, 11, 12)}, **{f'C{r}': 'pct0' for r in (2, 3, 4, 5, 9, 11)}, 'C6': 'pct1', 'C10': 'pct1', **{f'D{r}': 'num1' for r in (2, 3, 4, 5, 6, 9, 10, 11, 12)}, **{f'F{r}': 'num0' for r in range(2, 7)}, **{f'F{r}': 'num2' for r in range(9, 13)}, 'F13': 'num1', 'F14': 'num1', **{f'J{r}': 'num0' for r in range(2, 12)}, 'J12': 'pct1'},
-    sty={**_H(*[f'{c}{r}' for c, r in (('A', 1), ('B', 1), ('C', 1), ('D', 1), ('E', 1), ('F', 1), ('G', 1), ('H', 1), ('I', 1), ('J', 1), ('A', 8), ('B', 8), ('C', 8), ('D', 8), ('E', 8), ('F', 8))]), **_TT('A6', 'A12', 'E5', 'G11', 'G12')}, xtitle='שאלה 4ב: גבייה, יחסים וחוק',
+    sty={**_H(*[f'{c}{r}' for c, r in (('A', 1), ('B', 1), ('C', 1), ('D', 1), ('E', 1), ('F', 1), ('G', 1), ('H', 1), ('I', 1), ('J', 1), ('A', 8), ('B', 8), ('C', 8), ('D', 8), ('E', 8), ('F', 8))]), **_TT('A6', 'A12', 'E5', 'G11', 'G12'), 'G14': {'b': True, 'fill': '#fff4d6'}}, asks={2: ('הממוצע הפשוט של ארבעת האחוזים הוא 71.5%. אחוז הגבייה האמיתי:', ['גבוה ממנו', 'נמוך ממנו'], 0), 8: 'איזה חשבוניות כבר עברו את המועד שבחוק? עברו על עמודה I, ורשמו את השורות לפני שמסכמים.'}, xtitle='שאלה 4ב: גבייה, יחסים וחוק',
     hints=['במציאותי: כל נכס כפול האחוז שלו, חלקי ההתחייבויות השוטפות.', 'המועד המרבי, מסוף חודש החשבונית: משרד ממשלתי 30 יום, רשות מקומית 45, עסק פרטי שלא סיכם אחרת 45. משווים לעמודה I.', 'מכירות ביום: המכירות חלקי 365.'],
     pk=[(6, 's-col4', 'יחס מציאותי'), (7, 's-law', 'המועד שבחוק')], signMsg='הסימן הפוך. החסר הוא ההתחייבויות השוטפות פחות הסכום שיגיע לקופה.',
     traps={'C6': [('=AVERAGE(C2:C5)', 'הקבוצות אינן שוות בגודלן. מחלקים את מה שייגבה, D6, בסך הלקוחות, B6.')], 'J11': [('=J5+J6+J9', 'בדקתם רק חובות מעל 60 יום. המועד המרבי: ממשלה 30, רשות מקומית ועסק פרטי 45.'), ('=J4+J5+J6+J9', 'חסר המשרד הממשלתי בדרום: עברו 50 יום, והמועד המרבי שלו 30.')]})
+LOOK8(merge=[('G14', 'J14')])
 
 # ================================================================= question 5
 opener(6, 'שאלה 5: פגישה בבנק', 'החברה מבקשת 150 אלפי ש״ח. האם היא באמת צריכה אותם?', ['לוח החילוץ: מהיחסים אל הנתונים החסרים', 'שנה מול שנה, ומחזור המזומנים', 'מאיפה בא הכסף, ולאן הלך', 'מעבדת ההחלטה'], 35, art=('bank', 'החלטה'))
@@ -605,9 +701,9 @@ _R5 = [(2, 'לקוחות 2027', ['C9'], ['C2'], 'F{r}*G{r}/365', 'ימים × מ
        (7, 'ימי מלאי 2027', ['C5'], ['C3'], 'F{r}/G{r}*365', 'מלאי ÷ עלות × 365', None, ('היתרה', '270 במחסן.'), ('השנתי', 'עלות המכירות של 2027.'), (7, 'o-dio')),
        (8, 'ימי ספקים 2026', ['B7'], ['B3'], 'F{r}/G{r}*365', 'ספקים ÷ עלות × 365', None, ('היתרה', '100 לספקים.'), ('השנתי', 'חוב לספקים נוצר מקניות, ולכן מול העלות.'), (7, 'o-dpo')),
        (9, 'ימי ספקים 2027', ['C7'], ['C3'], 'F{r}/G{r}*365', 'ספקים ÷ עלות × 365', None, ('היתרה', '180 לספקים.'), ('השנתי', 'עלות המכירות של 2027.'), (7, 'o-dpo'))]
-_st, _sol = [], {}
+_st, _sol, _way5 = [], {}, {}
 for r, nm, a, b, fm, how, back, (qa, wa), (qb, wb), pk in _R5:
-    _d[f'E{r}'] = nm; _d[f'I{r}'] = how; p = PK(*pk); y = nm[-4:]; oth = 'C' if y == '2026' else 'B'
+    _d[f'E{r}'] = nm; p = PK(*pk); y = nm[-4:]; oth = 'C' if y == '2026' else 'B'
     no = {f'{oth}{k}': 'זו השנה השנייה. בודקים את הכותרת של העמודה.' for k in range(2, 11)}
     yr = 'B' if y == '2026' else 'C'
     if 'לקוחות' in nm: no[f'{yr}3'] = 'לקוחות מודדים מול המכירות. העלות מתאימה למלאי ולספקים.'
@@ -615,24 +711,24 @@ for r, nm, a, b, fm, how, back, (qa, wa), (qb, wb), pk in _R5:
     if 'מזומן' in nm: no['H2'] = 'הסכום הזה כבר חזר לטבלה. לחצו עליו בשורת הלקוחות.'
     H_ = '=' + fm.format(r=r)
     _st.append(dict(cell=f'F{r}', srcs=a, ask=f'<b>{nm}</b>. {qa}?', why=wa, hint=f'הדרך: {how}.', pk=p, no=no))
-    t_ = {f'H{r}': H_}
+    t_ = {f'H{r}': H_, f'I{r}': how}
     if back: t_[back] = f'=H{r}'
     _st.append(dict(cell=f'G{r}', srcs=b, ask=f'<b>{nm}</b>. {qb}?', why=wb, hint=f'הדרך: {how}.', pk=p, no=no, then=t_, res=f'H{r}', back=back, **{'from': [f'F{r}', f'G{r}']}))
-    _sol.update({f'F{r}': '=' + '+'.join(a), f'G{r}': '=' + '+'.join(b), **t_})
+    _sol.update({f'F{r}': '=' + '+'.join(a), f'G{r}': '=' + '+'.join(b), **{k: v for k, v in t_.items() if k[0] != 'I'}}); _way5[f'I{r}'] = how
 _ftb = {**{f'{c}{r}': 'num0' for c in 'BC' for r in range(2, 10)}, 'C10': 'num2', **{f'{c}{r}': 'num0' for c in 'FGH' for r in range(2, 10)}, 'F3': 'num2'}
 _sb = {**_H(*[f'{c}1' for c in 'ABCEFGHI']), **{f'E{r}': {'b': True, 'fill': '#eaf6f4' if r < 5 else '#eef2ff'} for r in range(2, 10)}, 'C4': {'b': True, 'fill': '#ffe9b8'}, 'C6': {'b': True, 'fill': '#ffe9b8'}}
 BOARD('f5', 5, 'לוח החילוץ: מהיחסים אל שתי היתרות שנמחקו, ומהן אל הימים',
       dict(mode='ratio', steps=_st, sty=_sb, src=[f'{c}{r}' for c in 'BC' for r in range(2, 11)] + ['H2', 'H3'], start='הופכים את הנוסחה: ימי לקוחות הם לקוחות ÷ מכירות × 365, ולכן לקוחות הם ימים × מכירות ÷ 365. לוחצים על הנתון, והוא עובר למקומו.',
            done='לקוחות 400, מזומן 130. ימי הלקוחות עלו מ-60 ל-80, ימי המלאי מ-80 ל-90, וימי הספקים מ-50 ל-60.'),
-      dict(data=_d, sol=_sol, widths=[170, 78, 78, 30, 180, 100, 100, 100, 200], head=[1], fmt=_ftb, x='שאלה 5א: חילוץ וימים', task='חלצו את לקוחות ומזומן 2027, וחשבו את הימים לשתי השנים.', qtext=STO5[0] + ' ' + ' '.join(f'{a}: {b or "-"}, {c}.' for a, b, c in _Q5 + _Q5b)))
-_d = {'A1': 'אלפי ש״ח', 'B1': 'שנת 2026', 'C1': 'שנת 2027', 'D1': 'שינוי ב-%', 'A2': 'מכירות', 'B2': 1460, 'C2': 1825, 'A3': 'עלות המכירות', 'B3': 730, 'C3': 1095, 'A4': 'רווח נקי', 'B4': 231, 'C4': 154, 'A5': 'מזומן', 'B5': 100, 'C5': 130, 'A6': 'לקוחות', 'B6': 240, 'C6': 400, 'A7': 'מלאי ספרים', 'B7': 160, 'C7': 270, 'A8': 'התחייבויות שוטפות', 'B8': 250, 'C8': 500,
+      dict(data=_d, sol=_sol, text=_way5, widths=[170, 78, 78, 30, 180, 100, 100, 100, 200], head=[1], fmt=_ftb, x='שאלה 5א: חילוץ וימים', task='חלצו את לקוחות ומזומן 2027, וחשבו את הימים לשתי השנים.', qtext=STO5[0] + ' ' + ' '.join(f'{a}: {b or "-"}, {c}.' for a, b, c in _Q5 + _Q5b)))
+_d = {'A1': 'אלפי ש״ח', 'B1': 'שנת 2026', 'C1': 'שנת 2027', 'D1': 'שינוי ב-%', 'A2': 'מכירות', 'B2': 1460, 'C2': 1825, 'A3': 'עלות המכירות', 'B3': 730, 'C3': 1095, 'A4': 'רווח נקי', 'B4': 231, 'C4': 154, 'A5': 'מזומן (2027: חולץ)', 'B5': 100, 'C5': 130, 'A6': 'לקוחות (2027: חולץ)', 'B6': 240, 'C6': 400, 'A7': 'מלאי ספרים', 'B7': 160, 'C7': 270, 'A8': 'התחייבויות שוטפות', 'B8': 250, 'C8': 500,
       'A9': 'ימי לקוחות', 'B9': 60, 'C9': 80, 'A10': 'ימי מלאי', 'B10': 80, 'C10': 90, 'A11': 'ימי ספקים', 'B11': 50, 'C11': 60,
       'E1': 'הניתוח', 'F1': 'שנת 2026', 'G1': 'שנת 2027', 'E2': 'שיעור רווח גולמי', 'E3': 'שיעור רווח נקי', 'E4': 'יחס שוטף', 'E5': 'יחס מהיר', 'E6': 'יחס מזומן', 'E7': 'מחזור המזומנים, ימים', 'E8': 'עלות המכירות ביום', 'E9': 'כסף תקוע במחזור', 'E10': 'תוספת לעומת 2026'}
 _s = {**{f'D{r}': f'=C{r}/B{r}-1' for r in range(2, 9)}}
 for a, b in (('B', 'F'), ('C', 'G')):
     _s.update({f'{b}2': f'=({a}2-{a}3)/{a}2', f'{b}3': f'={a}4/{a}2', f'{b}4': f'=({a}5+{a}6+{a}7)/{a}8', f'{b}5': f'=({a}5+{a}6)/{a}8', f'{b}6': f'={a}5/{a}8', f'{b}7': f'={a}9+{a}10-{a}11', f'{b}8': f'={a}3/365', f'{b}9': f'={b}7*{b}8'})
 _s['G10'] = '=G9-F9'
-BIG('x5a', 5, 'שנה מול שנה: הרווח, היחסים ומחזור המזומנים', 'הנתונים מלאים, כולל היתרות שחולצו. חשבו את השינוי באחוזים, ואת כל שורות הניתוח לשתי השנים.', _d, _s, [180, 92, 92, 110, 220, 110, 110], [1], [
+BIG('x5a', 5, 'שנה מול שנה: הרווח, היחסים ומחזור המזומנים', 'שתי היתרות בצהוב חולצו בלוח הקודם. חשבו את השינוי באחוזים, ואת כל שורות הניתוח לשתי השנים.', _d, _s, [180, 92, 92, 110, 220, 110, 110], [1], [
     dict(cells=_pick(*[f'D{r}' for r in range(2, 5)]), note='המכירות עלו ב-25%, העלות ב-50%, והרווח ירד בשליש.'),
     dict(cells=_pick(*[f'D{r}' for r in range(5, 9)]), note='הלקוחות והמלאי עלו מהר מהמכירות. ההתחייבויות השוטפות הוכפלו.'),
     dict(cells=_pick('F2', 'G2', 'F3', 'G3'), note='הרווח הגולמי ירד מ-50 ל-40 אגורות לשקל, והנקי מ-15.8% ל-8.4%.'),
@@ -643,7 +739,7 @@ BIG('x5a', 5, 'שנה מול שנה: הרווח, היחסים ומחזור המ�
     pk=[(7, 's-ccc', 'מחזור המזומנים'), (5, 's-q-def', 'מהיר ומזומן')], signMsg='הסימן הפוך. השינוי הוא 2027 פחות 2026.',
     traps={'F7': [('=B9+B10+B11', 'את ימי הספקים מפחיתים: בזמן הזה הספקים מממנים.')], 'F9': [('=B6+B7-100', 'חיברתם יתרות מהמאזן. כאן מחשבים לפי ימים: המחזור כפול עלות המכירות ביום.')], 'G9': [('=C6+C7-180', 'חיברתם יתרות מהמאזן. כאן מחשבים לפי ימים: המחזור כפול עלות המכירות ביום.')]},
     fmt={**{f'{c}{r}': 'num0' for c in 'BC' for r in range(2, 12)}, **{f'D{r}': 'pct1' for r in range(2, 9)}, **{f'{c}{r}': 'pct1' for c in 'FG' for r in (2, 3)}, **{f'{c}{r}': 'num2' for c in 'FG' for r in (4, 5, 6)}, **{f'{c}{r}': 'num0' for c in 'FG' for r in (7, 8, 9, 10)}},
-    sty={**_H(*[f'{c}1' for c in 'ABCDEFG']), **_TT('E7', 'E9', 'E10')}, xtitle='שאלה 5ב: שנה מול שנה', hints=['מחזור המזומנים: ימי לקוחות ועוד ימי מלאי פחות ימי ספקים.', 'כסף תקוע במחזור: המחזור כפול עלות המכירות ביום.'])
+    sty={**_H(*[f'{c}1' for c in 'ABCDEFG']), **_TT('E7', 'E9', 'E10'), 'C5': {'b': True, 'fill': '#ffe9b8'}, 'C6': {'b': True, 'fill': '#ffe9b8'}}, asks={5: ('הלקוחות משלמים 20 יום מאוחר יותר, המלאי מחכה עוד 10, והספקים מחכים עוד 10. בכמה ימים יתארך המחזור?', ['20', '30', '40'], 0)}, xtitle='שאלה 5ב: שנה מול שנה', hints=['מחזור המזומנים: ימי לקוחות ועוד ימי מלאי פחות ימי ספקים.', 'כסף תקוע במחזור: המחזור כפול עלות המכירות ביום.'])
 _I5 = [('גידול במזומן', 100, 130, 'use', 'גם הקופה היא שימוש: הכסף שנשאר בה.'), ('גידול בלקוחות', 240, 400, 'use', 'מכרנו ועוד לא גבינו: 160 נוספים אצל הלקוחות. כך צמיחה במכירות יכולה לרוקן את הקופה.'), ('גידול במלאי', 160, 270, 'use', 'הכסף עומד על המדפים.'), ('גידול בנכסים לא שוטפים', 400, 504, 'use', 'נקנה ציוד חדש.'),
        ('גידול בספקים', 100, 180, 'src', 'הספקים מחכים יותר, וכך מממנים.'), ('גידול בהלוואות קצרות', 150, 320, 'src', 'הבנק הוסיף מימון.'), ('גידול בעודפים', 350, 504, 'src', 'הרווח הנקי נשאר בחברה.')]
 _ord = [5, 1, 6, 3, 4, 0, 2]; _I5 = [_I5[i] for i in _ord]
@@ -660,7 +756,7 @@ BOARD('f5b', 5, 'מאיפה בא הכסף, ולאן הלך',
       dict(mode='sort', sty=_sty, sections=_secs, items=[dict(lab=f'A{i + 2}', src=f'D{i + 2}', more=[f'B{i + 2}', f'C{i + 2}'], to=x[3], why=x[4], no={('src' if x[3] == 'use' else 'use'): _NO5[x[0]]} if x[0] in _NO5 else None, pk=PK(2, 's-uses'), hint='נכס שגדל: שימוש, הוא לקח כסף. התחייבות או הון שגדלו: מקור, הם נתנו כסף.') for i, x in enumerate(_I5)],
            start='בוחרים שינוי, ולוחצים על הצד שלו. היתרות שלא השתנו אינן ברשימה.', done='404 מקורות ו-404 שימושים. 30 נשארו בקופה. 270 הלכו ללקוחות ולמלאי, יותר מכל הרווח, 154.'),
       dict(data=_d, sol=_sol, text=_txt, widths=[210, 84, 84, 92, 34, 230, 100, 200, 100], head=[], fmt={**{f'{c}{r}': 'num0' for c in 'BCDGI' for r in range(2, 9)}, 'G8': 'acc0'}, x='שאלה 5ג: מקורות ושימושים', task='סווגו כל שינוי: מקור או שימוש. שני הצדדים צריכים להיות שווים.', qtext=STO5[0]))
-_d = {'A1': 'אלפי ש״ח', 'B1': 'שנת 2027', 'C1': 'גבייה מהירה', 'D1': 'פחות מלאי', 'E1': 'ספקים מאוחר', 'F1': 'שתי הראשונות', 'A2': 'ימי לקוחות', 'B2': 80, 'C2': 60, 'D2': 80, 'E2': 80, 'F2': 60, 'A3': 'ימי מלאי', 'B3': 90, 'C3': 90, 'D3': 70, 'E3': 90, 'F3': 70, 'A4': 'ימי ספקים', 'B4': 60, 'C4': 60, 'D4': 60, 'E4': 70, 'F4': 60,
+_d = {'A1': 'אלפי ש״ח', 'B1': 'שנת 2027', 'C1': 'גבייה מהירה', 'D1': 'פחות מלאי', 'E1': 'ספקים מאוחר', 'F1': 'גבייה ומלאי יחד', 'A2': 'ימי לקוחות', 'B2': 80, 'C2': 60, 'D2': 80, 'E2': 80, 'F2': 60, 'A3': 'ימי מלאי', 'B3': 90, 'C3': 90, 'D3': 70, 'E3': 90, 'F3': 70, 'A4': 'ימי ספקים', 'B4': 60, 'C4': 60, 'D4': 60, 'E4': 70, 'F4': 60,
       'A5': 'לקוחות', 'A6': 'מלאי', 'A7': 'ספקים', 'A8': 'מחזור המזומנים, ימים', 'A9': 'כסף שמשתחרר', 'A10': 'חסר מתוך 150', 'A12': 'מכירות 2027', 'B12': 1825, 'A13': 'עלות המכירות 2027', 'B13': 1095, 'A14': 'ההלוואה המבוקשת', 'B14': 150}
 _s = {}
 for c in 'BCDEF':
@@ -670,7 +766,7 @@ _c5 = lambda c, a=5, b=10: {f'{c}{r}': _s[f'{c}{r}'] for r in range(a, b + 1) if
 BIG('x5c', 5, 'מעבדת ההחלטה: האם צריך הלוואה?', 'חשבו לכל עמודה: היתרות לפי הימים, המחזור, הכסף שמשתחרר לעומת עמודה B (ירידה בלקוחות ובמלאי, עלייה בספקים), והחסר מתוך 150.', _d, _s, [210, 130, 150, 150, 150, 160], [1], [
     dict(cells=_c5('B'), note='מימים לכסף: ימים כפול הסכום השנתי, חלקי 365. 80 כפול 1,825 חלקי 365 הם 400 אצל הלקוחות. כך גם 270 במלאי ו-180 לספקים.'),
     dict(cells=_c5('C', 5, 8), note='גבייה תוך 60 יום: הלקוחות יורדים מ-400 ל-300, והמחזור מתקצר מ-110 ימים ל-90.'),
-    dict(cells=_c5('C', 9, 10), note='20 ימי גבייה פחות, כפול 5 אלפי ש״ח של מכירות ביום: 100 נכנסים לקופה. לפי מחיר המכירה ולא לפי העלות, כי זה מה שהלקוח משלם.'),
+    dict(cells=_c5('C', 9, 10), note='20 ימי גבייה פחות, כפול 5 אלפי ש״ח של מכירות ביום: 100 נכנסים לקופה. במחזור המזומנים מדדנו לפי העלות, 20 כפול 3 הם 60: זה מה שכבר שילמנו. כאן שואלים כמה ייכנס, והלקוח משלם את מחיר המכירה.'),
     dict(cells=_c5('D', 5, 8), note='מהדורות קטנות יותר: המלאי יורד מ-270 ל-210.'),
     dict(cells=_c5('D', 9, 10), note='20 ימי מלאי פחות, כפול 3 אלפי ש״ח של עלות ביום: 60 משתחררים.'),
     dict(cells=_c5('E', 5, 8), note='תשלום לספקים אחרי 70 יום: החוב להם עולה מ-180 ל-210.'),
@@ -680,7 +776,7 @@ BIG('x5c', 5, 'מעבדת ההחלטה: האם צריך הלוואה?', 'חשב�
     pk=[(7, 'x-ccc', 'כמה כסף משתחרר'), (7, 's-law', 'המועד שבחוק')], signMsg='הסימן הפוך. כסף משתחרר כשהלקוחות והמלאי קטנים, וכשהחוב לספקים גדל. החסר הוא 150 פחות הכסף שמשתחרר.',
     done='עכשיו שנו ימים בשורות 2 עד 4 וקראו את שורות 9 ו-10. ״בדיקה״ מתאימה רק לימים המקוריים: החזירו אותם לפני הלחיצה. ״איפוס״ מוחק גם את הפתרון.',
     traps={'C5': [('=C2*B13/365', 'לקוחות מחשבים לפי המכירות, B12.')], 'C9': [('=B8-C8', 'זה הפרש בימים. כאן מחפשים כסף: כמה קטנו הלקוחות והמלאי, וכמה גדל החוב לספקים.')]},
-    fmt={**{f'{c}{r}': 'num0' for c in 'BCDEF' for r in range(2, 10)}, **{f'{c}10': 'acc0' for c in 'CDEF'}, 'B12': 'num0', 'B13': 'num0', 'B14': 'num0'}, sty={**_H(*[f'{c}1' for c in 'ABCDEF']), **{f'{c}{r}': {'fill': '#ffe9b8', 'b': True} for c in 'CDEF' for r in (2, 3, 4)}, **_TT('A9', 'A10')}, xtitle='שאלה 5ד: מעבדת ההחלטה',
+    fmt={**{f'{c}{r}': 'num0' for c in 'BCDEF' for r in range(2, 10)}, **{f'{c}10': 'acc0' for c in 'CDEF'}, 'B12': 'num0', 'B13': 'num0', 'B14': 'num0'}, sty={**_H(*[f'{c}1' for c in 'ABCDEF']), **{f'{c}{r}': {'fill': '#ffe9b8', 'b': True} for c in 'CDEF' for r in (2, 3, 4)}, **_TT('A9', 'A10')}, asks={2: '20 ימי גבייה פחות, 20 ימי מלאי פחות, 10 ימי ספקים יותר. דרגו: איזו פעולה תשחרר הכי הרבה כסף, ואיזו הכי מעט?'}, xtitle='שאלה 5ד: מעבדת ההחלטה',
     hints=['לקוחות: ימים כפול המכירות, חלקי 365. מלאי וספקים: ימים כפול העלות, חלקי 365.', 'כסף משתחרר כשלקוחות ומלאי קטנים, וכשספקים גדלים.', 'לפני גרירה לעמודה הבאה שמים $ לפני האות B בכל תא שנלקח מעמודה B, כדי שהעמודה לא תזוז.'])
 
 # ================================================================= part 7: the explanations
@@ -688,7 +784,7 @@ opener(7, 'מהמספרים להסבר', 'אותן חמש שאלות, ועכשי
 _FT = 'תשובה אחרת, אם היא מנומקת במספרים, תתקבל. ניתוח הוא בסיס להתרשמות, לא אמת מוחלטת.'
 OW('w1', 1, 'שאלה 1 במילים: הרווח 57,750, ובקופה 129,750', 'הבעלים של ״ערכה״ שואלת למה שני המספרים שונים.',
    ['הסבירו למה הרווח הנקי שונה מהמזומן. תנו שתי דוגמאות מהעסקאות.', 'כמה היו ההכנסות על בסיס מזומן, וכמה על בסיס מצטבר? ולמה החשמל נרשם ב-2026, והחוזה לא?', 'כתבו במשפט אחד מה מספר כל אחד מארבעת הדוחות.', 'הבנק מבקש דוחות, והיא רוצה דוח על רווחיות כל ערכה. איזה סוג חשבונאות מתאים לכל אחד?'],
-   [(3, 'מזומן אינו רווח', 'במזומן יש 150,000 מהבעלים ומהבנק, אחרי החזר הקרן, שאינם הכנסה. מנגד 60,000 יצאו לציוד, 15,000 עוד לא נגבו, ו-3,000 במלאי: 16,000 פחות חוב של 10,000 על ערכות ו-3,000 על חשמל. כך מגיעים מ-57,750 ל-129,750.', PK(3, 't-3')),
+   [(3, 'מזומן אינו רווח', '57,750 רווח, ועוד 150,000 מהבעלים ומהבנק, פחות 60,000 לציוד, פחות 15,000 שהלקוחות חייבים, פחות 16,000 מלאי שלא נמכר, ועוד 13,000 שעוד לא שילמנו (10,000 ערכות, 3,000 חשמל): 129,750.', PK(3, 't-3')),
     (3, 'בסיס מזומן ובסיס מצטבר', 'מזומן: 190,000 ועוד 35,000, יחד 225,000. מצטבר: 240,000. החשמל נצרך ב-2026, גם אם ישולם אחר כך. בחוזה עוד לא נמסר דבר.', PK(1, 's-accrual')),
     (2, 'מה מספר כל דוח', 'רווח והפסד: הסרט של השנה. מאזן: צילום ליום אחד. השינויים בהון: השקעה, רווח וחלוקה. תזרימי המזומנים: מאיפה בא המזומן ולאן הלך.', PK(1, 's-stmts')),
     (2, 'פיננסית מול ניהולית', 'לבנק: חשבונאות פיננסית, לפי כללים מחייבים. רווח לכל ערכה: חשבונאות ניהולית, לשימוש פנימי.', PK(1, 's-two-acc'))])
@@ -812,6 +908,7 @@ if MODE == 'deck':
         if re.fullmatch(r'w[1-5]', _s['id']): _s['body'] = re.sub(r'(<textarea\b.*?</textarea>)', lambda m: '<div class="tw8">' + m.group(1) + _peek8(int(_s['id'][1])) + '</div>', _s['body'], flags=re.S)
         if _s['id'] in ('f1', 'f2', 'f3', 'f4', 'f5b'): _s['body'] += _pause8(_s['id'])
         if _s['id'] == 'x1b': _s['body'] += _stripe8()
+        if _s['id'] == 'x3c': _s['body'] += _window8()
         if _s['id'] == 'f1b': _s['body'] = _s['body'].replace('<div class="lt9"></div>', '<div class="lc9">' + _lens8() + '</div><div class="lt9"></div>', 1)
         if _s['id'] == 's-check': _s['body'] = _s['body'].replace('<div class="ko8"></div>', '<div class="ko8"></div><div class="wv8">' + _wave() + '</div>')
     LMETA['next_t'] += '<span class="en8">' + _svg(TOONS['e8tvm']) + '</span>'

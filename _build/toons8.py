@@ -167,9 +167,16 @@ def _pause8(i):
 
 # the empty middle panel of "from the board to the statements": a magnifying glass over one column (24.12.2026)
 def _lens8():
-    return ('<svg viewBox="0 0 300 374" preserveAspectRatio="xMidYMax slice" dir="ltr" aria-hidden="true">' + _bub(150, 62, 270, ['הסך אומר כמה.', 'השורות אומרות על מה'], 150, 150, 23)
+    return ('<svg viewBox="0 0 300 374" preserveAspectRatio="xMidYMax slice" dir="ltr" aria-hidden="true">' + _bub(150, 62, 270, ['סכום אחד לא יעבור', 'כמו שהוא. איזה?'], 150, 150, 23)
             + _g(150, 226, 1.02, _yoel(False, False, True), -2) + _g(214, 268, 1, _p('M20 26L52 62', w=13) + _p('M20 26L52 62', s='#ff6a4d', w=7) + f'<circle cx="-4" cy="0" r="34" fill="#dff3ff" fill-opacity=".72" stroke="{_K}" stroke-width="6"/>' + _p('M-20 -13Q-10 -24 4 -22', s='#fff', w=5)) + _hand(258, 322, 1.25, -30)
             + _p('M-10 352H310V390H-10Z', '#ffd37a') + '</svg>')
+
+# window dressing: a tidy shop window in front, an empty drawer behind it
+def _window8():
+    win = (f'<rect x="0" y="0" width="120" height="74" rx="5" fill="#dff3ff" stroke="{_K}" stroke-width="3"/>' + _p('M-6 -2H126L118 -16H2Z', '#ff6a4d', w=3) + ''.join(_p(f'M{8 + 28 * i} -2L{12 + 27 * i} -16', s='#fff', w=6) for i in range(5))
+           + _p('M10 66V42L24 30L38 42V66Z', '#ffd37a', w=2.6) + _p('M50 66V34H74V66Z', '#c9efe8', w=2.6) + _p('M86 66V46H110V66Z', '#d3dcfa', w=2.6) + _p('M12 14L26 6M96 12L108 6', s='#fff', w=4))
+    till = _p('M0 0H50V22H0Z', '#8a93a8', w=3) + _p('M-8 22H58V34H-8Z', '#fff', w=3) + _p('M6 28H44', s='#b9c1d2', w=2.4) + _p('M20 -14q6 -8 12 0q6 8 12 0', s='#8a93a8', w=2.4)
+    return '<svg class="hw8" viewBox="0 0 158 250" dir="ltr" aria-hidden="true">' + _bub(79, 38, 152, ['חלון הראווה מסודר.', 'מאחוריו קופה ריקה'], 62, 92, 14.5) + _g(8, 112, 1.02, win) + _g(66, 212, .92, till) + '</svg>'
 
 # the balance sheet is complete: the empty cells under the assets hold a sweater that balances too
 def _stripe8():
