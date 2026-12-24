@@ -80,6 +80,13 @@ def build(path, solved):
         for a, t in (s.get('text') or {}).items():   # meeting 8: the names of the sorted items, only in the solutions
             c = ws[a]; c.fill = PatternFill('solid', fgColor=GRN if solved else YEL); c.border = BOX
             if solved: c.value = t
+        for a, col in (s.get('look') or {}).items():   # a formal statement: coloured titles and group headings, ruled subtotals (meeting 8)
+            c = ws[a]; c.fill = PatternFill('solid', fgColor=col.lstrip('#').upper()); lum = sum(int(col[i:i + 2], 16) for i in (1, 3, 5)) if col.startswith('#') else sum(int(col[i:i + 2], 16) for i in (0, 2, 4))
+            c.font = Font(name='Arial', size=12, bold=True, color='FFFFFF' if lum < 380 else '16213A'); c.alignment = Alignment(horizontal='center' if lum < 380 else 'right')
+        for a in s.get('tot') or []:
+            r = int(re.sub('[A-Z]', '', a)); k = chr(ord(a[0]) + 1)
+            for q in (a, f'{k}{r}'): ws[q].font = Font(name='Arial', size=12, bold=True); ws[q].border = Border(top=Side(style='medium', color='46536F'), bottom=thin, left=thin, right=thin)
+        for a, z in s.get('merge') or []: ws.merge_cells(f'{a}:{z}'); ws[a].alignment = Alignment(horizontal='center', vertical='center')
         for a in s.get('zone', []):
             if a not in s['sol']:
                 c = ws[a]; c.fill = PatternFill('solid', fgColor=YEL); c.border = BOX; c.number_format = '#,##0'

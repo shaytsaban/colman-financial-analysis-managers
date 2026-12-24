@@ -168,10 +168,14 @@ document.querySelectorAll('.xlq .sheet').forEach(h=>{const api=h.__api,sl=h.clos
  h.addEventListener('click',e=>{if(e.target.closest('[data-x="step"]'))after();});
  const tl=h.querySelector('.xl-tools');if(tl&&steps.length)MO.pace(tl,tl.querySelector('.xl-msg'));});
 
+/* merged titles, as in a printed statement: the first cell spans, the others stay in the row (so every address keeps its place) and are not shown */
+function merge8(host,L){L.forEach(([a,z])=>{const A=parseA(a),Z=parseA(z);for(let r=A.r;r<=Z.r;r++)for(let c=A.c;c<=Z.c;c++){const t=host.querySelector(`td[data-a="${nameA(r,c)}"]`);if(!t)continue;if(r===A.r&&c===A.c){t.colSpan=Z.c-A.c+1;t.classList.add('mg8');t.dataset.mg=1;}else t.style.display='none';}});}
+document.querySelectorAll('.xlq[data-mg]').forEach(x=>merge8(x.querySelector('.sheet'),x.dataset.mg.split(' ').map(y=>y.split(':'))));
+
 /* ---------- the flying board ---------- */
 document.querySelectorAll('.flyb').forEach(b=>{const cfg=JSON.parse(b.dataset.cfg),host=b.querySelector('.sheet'),say8=b.querySelector('.fb8'),cnt=b.querySelector('.cnt8'),top=b.querySelector('.txc'),sl=b.closest('.slide');
  const X={rows:cfg.rows,cols:cfg.cols,widths:cfg.widths,data:cfg.data,fmt:cfg.fmt,headRows:cfg.head||[],inputs:[],sty:cfg.sty,tools:false,maxh:2000};
- const api=XL.mount(host,X);host.__api=api;const cell=a=>host.querySelector(`td[data-a="${a}"]`),wrap=host.querySelector('.xl-wrap');
+ const api=XL.mount(host,X);host.__api=api;if(cfg.merge)merge8(host,cfg.merge);const HR=cfg.hr||1,HD=cfg.heads||[],opened=new Set();let grpOn=false,pend=null;const cell=a=>host.querySelector(`td[data-a="${a}"]`),wrap=host.querySelector('.xl-wrap');
  const T=cfg.mode==='post'?[].concat(...cfg.tx.map((t,i)=>t.none?[{tx:i,none:1,why:t.why,pk:t.pk}]:t.fx.map(f=>({...f,tx:i,a:f.col+t.row,why:f.why,pk:f.pk})))):cfg.mode==='ratio'?[].concat(...cfg.steps.map((s,i)=>s.srcs.map((x,j)=>({st:i,k:j,src:x})))):cfg.items.map(x=>({...x}));
  let done=new Set(),pick=null,sign=1,cur=0,demo=false,err=0,resv=new Set(),held=null;const air=new Set();
  /* what the class sees while numbers are still on their way: the open transaction, and the items that have not landed yet */
@@ -188,11 +192,21 @@ document.querySelectorAll('.flyb').forEach(b=>{const cfg=JSON.parse(b.dataset.cf
  function msg(h,c){say8.className='fb8 '+(c||'');say8.innerHTML=h;if(sl.classList.contains('on')&&window.__fitSheets)window.__fitSheets(sl);}
  function deco(){const vc=vcur(),vp=vpick();host.querySelectorAll('td').forEach(td=>{td.classList.remove('s8','p8','d8','t8','a8');});
   if(cfg.mode==='sort'){T.forEach((it,i)=>{const L=[it.lab,it.src].concat(it.more||[]);L.forEach(a=>{const t=cell(a);if(!t)return;t.classList.add('s8');if(landed(i))t.classList.add('d8');if(vp===i)t.classList.add('p8');});});if(vp!=null&&!held)Object.keys(secOf).forEach(a=>cell(a).classList.add('t8'));}
-  if(cfg.mode==='post'&&vc<cfg.tx.length){const r=cfg.tx[vc].row;for(let c=0;c<cfg.cols;c++){const t=cell(nameA(r-1,c));if(t)t.classList.add('a8');}}
+  if(cfg.mode==='post'&&vc<cfg.tx.length&&!heads()){const r=cfg.tx[vc].row;for(let c=0;c<cfg.cols;c++){const t=cell(nameA(r-1,c));if(t)t.classList.add('a8');}}
   if(cfg.mode==='ratio'&&vc<cfg.steps.length){const s=cfg.steps[vc];const t=cell(s.cell);if(t)t.classList.add('p8');cfg.src.forEach(a=>{const c=cell(a);if(c&&api.get(a)!=null)c.classList.add('s8');});}
-  cnt.innerHTML=`<span class="n">${T.length-left().length}</span> מתוך <span class="n">${T.length}</span>`;b.querySelector('.pg8 i').style.width=(100*(T.length-left().length)/T.length)+'%';piles();}
+  if(HD.length)shut();cnt.innerHTML=heads()?`כותרת <span class="n">${opened.size}</span> מתוך <span class="n">${HD.length}</span>`:`<span class="n">${T.length-left().length}</span> מתוך <span class="n">${T.length}</span>`;b.querySelector('.pg8 i').style.width=(heads()?100*opened.size/HD.length:100*(T.length-left().length)/T.length)+'%';piles();}
+ /* the headings of the board open one by one: every column has its heading, every row its transaction, and the totals of the groups come only at the end */
+ const heads=()=>HD.length>opened.size;
+ function shut(){HD.forEach((h,i)=>{const on=opened.has(i);cell(h.a).classList.toggle('sh9',!on);if(h.a.slice(1)===String(HR))for(let r=HR+1;r<=cfg.rows;r++){const t=cell(h.c+r);if(t)t.classList.toggle('dm9',!on);}});
+  const vc=heads()?-1:vcur();cfg.tx.forEach((t,i)=>{const c=cell('A'+t.row);if(c)c.classList.toggle('sr9',i>vc);});
+  const r=cfg.rows;for(let c=0;c<cfg.cols;c++){const t=cell(nameA(r-1,c));if(t)t.classList.toggle('sr9',!grpOn);}}
+ function openHead(i){MO.stop();if(i==null)i=HD.findIndex((_,j)=>!opened.has(j));if(i<0||opened.has(i))return;opened.add(i);const h=HD[i],c=cell(h.a);api.render();card();
+  if(!NOFLY()){c.animate([{transform:'perspective(300px) rotateX(88deg)',filter:'brightness(1.6)'},{transform:'perspective(300px) rotateX(-14deg)',offset:.7},{transform:'none',filter:'none'}],{duration:420,easing:'ease-out'});if(h.a.slice(1)===String(HR))for(let r=HR+1;r<cfg.rows;r++){const t=cell(h.c+r);if(t)t.animate([{opacity:0},{opacity:1}],{duration:260,delay:24*(r-HR),fill:'backwards'});}}
+  if(heads())msg(`<b>${esc(String(api.get(h.a)))}.</b> ${h.d}`,'ok');else{msg(`<b>${esc(String(api.get(h.a)))}.</b> ${h.d} <b>כל הכותרות פתוחות.</b> ${cfg.start}`,'ok');rowIn();}}
+ function openAll(){if(!heads())return;HD.forEach((_,i)=>opened.add(i));api.render();card();msg(cfg.start);}
+ function rowIn(){const t=cfg.tx&&cfg.tx[cur];if(t&&HD.length&&!NOFLY())cell('A'+t.row).animate([{transform:'translateX(60px)',opacity:0},{transform:'none',opacity:1}],{duration:380,easing:'cubic-bezier(.2,1.3,.4,1)'});}
  /* the row of the open transaction, and the one after it, stay in sight */
- function rowView(){if(cfg.mode!=='post'||MO.on(host)||cur>=cfg.tx.length)return;const R=a=>cell(a).getBoundingClientRect(),g=wrap.getBoundingClientRect(),k=g.width/wrap.offsetWidth||1,r=cfg.tx[cur].row,over=(R('A'+Math.min(cfg.rows,r+1)).bottom-g.top)/k-wrap.clientHeight,up=(R('A1').bottom-R('A'+r).top)/k;if(over>1)wrap.scrollTop+=over;else if(up>1)wrap.scrollTop-=up;}
+ function rowView(){if(cfg.mode!=='post'||MO.on(host)||cur>=cfg.tx.length)return;const R=a=>cell(a).getBoundingClientRect(),g=wrap.getBoundingClientRect(),k=g.width/wrap.offsetWidth||1,r=cfg.tx[cur].row,over=(R('A'+Math.min(cfg.rows,r+1)).bottom-g.top)/k-wrap.clientHeight,up=(R('A'+HR).bottom-R('A'+r).top)/k;if(over>1)wrap.scrollTop+=over;else if(up>1)wrap.scrollTop-=up;}
  const r0=api.render;api.render=()=>{trim8(host);r0();deco();MO.cover(host);rowView();};
  function look(a){api.select(a);deco();}
  /* sources against uses: two piles on one scale, in the empty row under the totals */
@@ -205,16 +219,18 @@ document.querySelectorAll('.flyb').forEach(b=>{const cfg=JSON.parse(b.dataset.cf
    if(MO.on(host))[...d.children].forEach(e=>{if(!had.includes(e.dataset.i))e.classList.add('new8');});});}
  const slotOf=i=>{const s=cfg.sections[T[i].to].slots.findIndex(x=>api.raw(x[1])==='='+T[i].src);return s<0?99:s;};
  /* the card is redrawn only when its text changes, so a chip under the pointer is never replaced in the middle of a click */
- function card(){if(!top)return;const vc=vcur(),L=cfg.mode==='post'?cfg.tx:cfg.steps,key=vc>=L.length?'end':String(vc);
-  if(top.dataset.k!==key){top.dataset.k=key;
-   if(cfg.mode==='post'){if(key==='end')top.innerHTML=`<div class="tt8"><b>כל העסקאות נרשמו.</b></div>`;else{const t=cfg.tx[vc];
-    top.innerHTML=`<div class="tt8"><b>עסקה <span class="n">${vc+1}</span>.</b> ${t.text}</div><div class="ch8">${t.chips.map((c,i)=>`<button class="cp8" data-c="${i}" style="--cc:${colr(i)}">${c.h}</button>`).join('')}<span class="sg8"><button data-s="1">+ גדל</button><button data-s="-1">− קטן</button></span><button class="no8">אין מה לרשום</button></div>`;}}
+ function card(){if(!top)return;const vc=vcur(),L=cfg.mode==='post'?cfg.tx:cfg.steps,key=heads()?'h'+opened.size:vc>=L.length?'end':String(vc);
+  if(top.dataset.k!==key){top.dataset.k=key;b.classList.toggle('hd9',key[0]==='h');const nx=b.querySelector('.nx8'),rw=b.querySelector('[data-k="row"]');if(HD.length){nx.textContent=key[0]==='h'?'▶ הכותרת הבאה':'▶ הראו את הסכום הבא';rw.lastChild.textContent=key[0]==='h'?'פתיחת כל הכותרות':'השלמת העסקה';}
+   if(key[0]==='h'){const h=HD.find((_,i)=>!opened.has(i));top.innerHTML=`<div class="ic9 q9">?</div><div class="tt8"><b>איזו כותרת מסתתרת כאן?</b> ${h.q}<small>חשבו על השם, ואז לחצו על התא הסגור.</small></div>`;}
+   else if(cfg.mode==='post'){if(key==='end')top.innerHTML=`<div class="tt8"><b>כל העסקאות נרשמו.</b></div>`;else{const t=cfg.tx[vc];
+    const chip=(c,i,x)=>`<button class="cp8 ${x}" data-c="${i}" style="--cc:${colr(i)}">${c.h}</button>`;
+    top.innerHTML=`${t.ic?`<div class="ic9">${t.ic}</div>`:''}<div class="tt8"><b>עסקה <span class="n">${vc+1}</span>.</b> ${t.text.replace(/⟪([a-z])⟫/g,(m,l)=>chip(t.chips[l.charCodeAt(0)-97],l.charCodeAt(0)-97,'in8'))}</div><div class="ch8">${t.chips.map((c,i)=>c.x?chip(c,i,''):'').join('')}<button class="no8">אין מה לרשום</button></div>`;}}
    else top.innerHTML=key==='end'?`<div class="tt8"><b>כל החישובים מוכנים.</b></div>`:`<div class="tt8"><b>עכשיו:</b> ${cfg.steps[vc].ask}</div>`;}
-  if(cfg.mode==='post'&&key!=='end')top.querySelectorAll('.cp8').forEach(c=>{const i=+c.dataset.c,need=T.filter(x=>x.tx===vc&&x.chip===i).length,got=T.filter((x,j)=>x.tx===vc&&x.chip===i&&landed(j)).length;c.classList.toggle('on',vpick()===i);c.classList.toggle('off',need>0&&got>=need);});
-  if(cfg.mode==='post')top.querySelectorAll('[data-s]').forEach(s=>s.classList.toggle('on',+s.dataset.s>0===vsign()>0));}
+  if(cfg.mode==='post'&&key!=='end'&&key[0]!=='h')top.querySelectorAll('.cp8').forEach(c=>{const i=+c.dataset.c,need=T.filter(x=>x.tx===vc&&x.chip===i).length,got=T.filter((x,j)=>x.tx===vc&&x.chip===i&&landed(j)).length;c.classList.toggle('on',vpick()===i);c.classList.toggle('off',need>0&&got>=need);});
+}
  const pkb=p=>p?` <button class="peek" data-l="${p[0]}" data-n="${p[1]}" data-id="${p[2]}" data-t="${p[3]}">📖 מפגש <span class="n">${p[0]}</span>, שקף <span class="n">${p[1]}</span></button>`:'';
  const whyOf=i=>{const it=T[i],s=cfg.mode==='ratio'&&cfg.steps[it.st];return '<b>✔</b> '+(it.why||s&&s.why||'')+pkb(it.pk||s&&s.pk);};
- function complete(i){demo=false;b.classList.add('fin8');msg((i==null?'':`<div class="ls8">${whyOf(i)}</div>`)+'<b>✔ הלוח הושלם.</b> '+cfg.done,'ok');look(cfg.mode==='post'?nameA(cfg.rows-1,1):nameA(0,0));}
+ function complete(i){demo=false;b.classList.add('fin8');if(HD.length){grpOn=true;api.render();}msg((i==null?'':`<div class="ls8">${whyOf(i)}</div>`)+'<b>✔ הלוח הושלם.</b> '+cfg.done,'ok');look(cfg.mode==='post'?nameA(cfg.rows-1,1):nameA(0,0));}
  /* the cells an item writes, and the cells its value lands in */
  function writes(i){const it=T[i],o={};
   if(cfg.mode==='sort'){const s=cfg.sections[it.to],free=s.slots.find(x=>api.raw(x[0])==null&&!resv.has(x[0]));resv.add(free[0]);o[free[0]]=api.get(it.lab);o[free[1]]='='+(s.sg<0?'-':'')+it.src;return {o,to:[free[0],free[1]],val:free[1],see:free[1]};}
@@ -239,7 +255,7 @@ document.querySelectorAll('.flyb').forEach(b=>{const cfg=JSON.parse(b.dataset.cf
   /* a transaction: the amount leaves the card with its direction, lands in the column, and the control of the row moves. When the last amount is in, both sides are compared. */
   post:async(me,i,p,q,w,from)=>{const it=T[i],tx=cfg.tx[it.tx],M1=CC+tx.row;
    if(it.none){await me.view([w.see,M1]);me.land(w.to,q,null,C8.add);await me.wait(300);me.pulse([M1],C8.res,'in',900);me.tag([M1],'✓',C8.res,{cls:'ok9'});air.delete(i);await me.wait(900);return;}
-   held.pick=it.chip;held.sign=it.v<0?-1:1;card();await me.view([it.a,M1]);const c=colr(it.chip),up=!SD[0]||SD[0].includes(it.col),R=[me.ring([it.a],c,'tgt'),me.ring([it.col+'1'],c)],pil=me.pill((it.v<0?'− ':'+ ')+num8(Math.abs(it.v)),c);
+   held.pick=it.chip;held.sign=it.v<0?-1:1;card();await me.view([it.a,M1]);const c=colr(it.chip),up=!SD[0]||SD[0].includes(it.col),R=[me.ring([it.a],c,'tgt'),me.ring([it.col+HR],c)],pil=me.pill((it.v<0?'− ':'+ ')+num8(Math.abs(it.v)),c);
    await me.go(pil,from||top.querySelector(`[data-c="${it.chip}"]`),it.a);air.delete(i);held.pick=null;card();me.land(w.to,q,pil,c);await me.wait(170);
    const d=a=>{const v=a===M1&&!up?-it.v:it.v;return (v<0?'− ':'+ ')+num8(Math.abs(v));};await me.chain([it.a],p,q,{c,delta:d});R.forEach(r=>r.off());
    if(T.every((x,j)=>x.tx!==it.tx||landed(j)))await balance(me,tx.row);},
@@ -264,6 +280,9 @@ document.querySelectorAll('.flyb').forEach(b=>{const cfg=JSON.parse(b.dataset.cf
   deco();card();const rest=[...q.keys()].filter(a=>S[0].get(a).t!==q.get(a).t&&me.mask.get(a).t!==q.get(a).t);await Promise.all(rest.map(a=>me.count(a,q.get(a),520)));await me.wait(150);}
  /* the end of a board: the two numbers that must be equal, or the results that were asked for */
  async function finale(me){await me.wait(200);
+  if(cfg.grp){const r=cfg.rows;grpOn=true;deco();const z=MO.shot(host);cfg.grp.forEach(g=>me.put(g.a,{t:'',n:false}));me.put(CC+r,{t:'',n:false});await me.view(['A'+r,CC+r]);
+   for(const g of cfg.grp){const L=g.c.split('').map(c=>c+(r-1)),R=me.ring(L,g.col,'sd8'),p=me.pill(esc(z.get(g.a).t),g.col);await me.go(p,L,g.a,{hold:260,min:460});me.land([g.a],z,p,g.col);await me.wait(330);R.off();}
+   const f=x=>num8(api.get(x)),[A,B,C]=cfg.grp.map(x=>x.a);me.land([CC+r],z,null);me.tag([B],`${f(A)} = ${f(B)} + ${f(C)}`,C8.res,{cls:'ok9'});await me.wait(1900);return;}
   if(cfg.mode==='post'){const r=cfg.rows;await me.view(['A'+r,CC+r]);await me.wait(120);await balance(me,r);return;}
   const P=cfg.mode==='sort'?EQ:cfg.steps.map(s=>s.back).filter(Boolean);if(!P.length){const R=cfg.mode==='ratio'?cfg.steps.map(s=>s.res).filter(Boolean):[];if(R.length){me.pulse(R,C8.res,'in',1200);await me.wait(1100);}return;}
   await me.view(P);P.forEach(a=>me.pulse([a],C8.res,'in',1300));if(cfg.mode==='sort'){if(pair){const d=total('הפרש');if(d)me.pulse([d],C8.res,'in',1300);}else{const f=a=>num8(api.get(a)),z=P.slice().sort((x,y)=>rowOf(y)-rowOf(x))[0];me.tag([z],f(P[0])+' = '+f(P[1]),C8.res,{cls:'ok9'});}}await me.wait(1250);}
@@ -271,14 +290,24 @@ document.querySelectorAll('.flyb').forEach(b=>{const cfg=JSON.parse(b.dataset.cf
  /* a wrong choice: the value goes most of the way, stops at the edge of the group, and comes back to where it was. Then the cells that hold the hint light up. */
  function wrong(o){err++;msg(o.say,'bad');if(MO.off()||!sl.classList.contains('on'))return;MO.play({host,api,sl,run:async me=>{const p=me.pill(o.html,'#4a5672',o.cls),g=me.ring(o.to,C8.warn,'dash');await me.go(p,o.from,o.to,{part:o.part||.84,hold:60});await me.wait(190);await me.go(p,p.at8,o.home||o.from,{flat:1,ms:430,arc:6});g.off();me.drop(p,160);const cl=(o.clue||[]).filter(Boolean);for(let i=0;i<2&&cl.length;i++){cl.forEach(c=>me.pulse([].concat(c),C8.warn,'in',640));await me.wait(620);}await me.wait(80);}});}
 
- function reset(){MO.stop();done=new Set();resv=new Set();pick=null;sign=1;cur=0;demo=false;err=0;b.classList.remove('fin8');Object.keys(api.sheet.raw).forEach(a=>{if(!(a in cfg.data))api.sheet.set(a,'');});Object.entries(cfg.data).forEach(([a,v])=>api.sheet.set(a,v));api.select('A1');wrap.scrollTop=0;api.render();card();msg(cfg.start);deco();}
- function nextDemo(){MO.stop();const i=T.findIndex((x,j)=>!done.has(j)&&(cfg.mode==='sort'||(cfg.mode==='post'?x.tx===cur:x.st===cur)));if(i<0)return;demo=true;place([i]);}
+ function reset(){MO.stop();unask();opened.clear();grpOn=false;done=new Set();resv=new Set();pick=null;sign=1;cur=0;demo=false;err=0;b.classList.remove('fin8');Object.keys(api.sheet.raw).forEach(a=>{if(!(a in cfg.data))api.sheet.set(a,'');});Object.entries(cfg.data).forEach(([a,v])=>api.sheet.set(a,v));api.select('A1');wrap.scrollTop=0;api.render();if(top)delete top.dataset.k;card();msg(HD.length?'הלוח סגור. כל לחיצה פותחת כותרת אחת: קודם קבוצה, ואחריה החשבונות שלה. אחר כך גוררים אליהם את הסכומים.':cfg.start);deco();}
+ function nextDemo(){MO.stop();unask();if(heads()){openHead();return;}const i=T.findIndex((x,j)=>!done.has(j)&&(cfg.mode==='sort'||(cfg.mode==='post'?x.tx===cur:x.st===cur)));if(i<0)return;demo=true;place([i]);}
+
+ /* the account is right; now the direction: is there more or less in it after the transaction? */
+ function unask(){if(pend){pend.el.remove();pend=null;}}
+ const nameOf=c=>String(cfg.data[c+HR]||'').replace(/ \(.*/,'');
+ function ask(i){unask();const it=T[i],q=MO.box(cell(it.a));if(!q)return;const ex=/^הוצאות(?! לשלם)/.test(cfg.data[it.col+HR]||''),e=el8('div','ak9',`<b class="ak-v">${num8(Math.abs(it.v))}</b><span>${ex?'ההון העצמי':nameOf(it.col)}: אחרי העסקה</span><button data-g="1">+ גדל</button><button data-g="-1">− קטן</button>`);e.style.setProperty('--c',colr(it.chip));stage8.appendChild(e);
+  const w=e.offsetWidth,h=e.offsetHeight;e.style.left=Math.max(20,Math.min(1260-w,q.x+q.w/2-w/2))+'px';e.style.top=(q.y+q.h+h+12<676?q.y+q.h+9:q.y-h-9)+'px';pend={el:e,i};msg(`<b>העמודה נכונה: ${nameOf(it.col)}.</b> ${ex?'ההוצאות שייכות להון העצמי. אחרי העסקה, חלקם של הבעלים גדל או קטן?':'ואחרי העסקה, יש בחשבון הזה יותר או פחות?'}`);
+  e.addEventListener('pointerdown',x=>x.stopPropagation());e.addEventListener('click',x=>{x.stopPropagation();const g=x.target.closest('[data-g]');if(g)settle(+g.dataset.g);});}
+ function settle(g){if(!pend)return;const i=pend.i,it=T[i],e=pend.el;if((it.v<0)===(g<0)){const bx=MO.box(e);unask();place([i],bx);return;}
+  err++;msg('<b>העמודה נכונה, הכיוון הפוך.</b> '+(it.v<0&&/^הוצאות(?! לשלם)/.test(cfg.data[it.col+HR]||'')?'הוצאה מקטינה את ההון העצמי, ולכן היא נרשמת במינוס.':cfg.tx[it.tx].hint),'bad');e.classList.remove('sk9');void e.offsetWidth;e.classList.add('sk9');}
  function tryAt(a,from){MO.stop();
   if(cfg.mode==='sort'){const k=secOf[a];if(pick==null){if(k)msg('קודם בוחרים סכום מהרשימה, ואז את הקבוצה שלו.','bad');return;}if(!k){msg((isTot(a)?'זו שורת סיכום, והיא מחושבת לבד. ':'')+'לחצו על אחת הקבוצות הצבועות.','bad');return;}const it=T[pick];if(it.to===k){place([pick],from);return;}
    const line=[it.lab,...(it.more||[]),it.src],s=cfg.sections[k];wrong({say:`<b>לא ${s.name}.</b> ${(it.no&&it.no[k])||it.hint||'חזרו להגדרה, ונסו שוב.'}`+pkb(it.pk),html:tile(pick),cls:'tl8',from:from||line,home:line,part:from?.2:.84,to:s.area,clue:cfg.sections.b1?[it.more[1],s.area[0]]:pair?[it.lab,it.src]:[it.lab]});return;}
-  if(cfg.mode==='post'){if(cur>=cfg.tx.length)return;const none=cfg.tx[cur].none&&'עוד לא נמסר דבר ולא שולם דבר. האם משהו שיש לחברה, או שהיא חייבת, השתנה?';if(pick==null){msg(none||'קודם לוחצים על סכום בכרטיס העסקה, ואז על העמודה.','bad');return;}const c=a[0],t=cfg.tx[cur];const i=T.findIndex((x,j)=>x.tx===cur&&!done.has(j)&&!x.none&&x.col===c&&x.chip===pick);
-   const base={html:(sign<0?'− ':'+ ')+t.chips[pick].h,from:top.querySelector(`[data-c="${pick}"]`),to:[c+t.row]};
-   if(i<0){wrong({...base,say:none||`<b>לא בעמודה הזו.</b> ${t.hint}`+pkb(t.pk),clue:none?[top.querySelector('.no8')]:SD.some(x=>x.includes(c))?[c+'1']:[]});return;}if(T[i].v<0!==sign<0){wrong({...base,say:'<b>העמודה נכונה, הכיוון הפוך.</b> '+(T[i].v<0&&/^הוצאות(?! לשלם)/.test(cfg.data[c+'1']||'')?'הוצאה מקטינה את ההון העצמי, ולכן בעמודת ההוצאות בוחרים ״קטן״.':'שאלו: אחרי העסקה, יש בחשבון הזה יותר או פחות?'),part:.97,clue:[top.querySelector('.sg8')]});return;}place([i]);return;}
+  if(cfg.mode==='post'){if(heads()){const i=HD.findIndex((h,j)=>!opened.has(j)&&(h.a===a||(rowOf(a)>HR||h.a.slice(1)===String(rowOf(a)))&&h.c.includes(a[0])&&h.a.slice(1)===String(HR)||rowOf(a)<HR&&rowOf(h.a)<HR&&h.c.includes(a[0])));openHead(i<0?null:i);return;}
+   if(cur>=cfg.tx.length)return;unask();const none=cfg.tx[cur].none&&'עוד לא נמסר דבר ולא שולם דבר. האם משהו שיש לחברה, או שהיא חייבת, השתנה?';if(pick==null){msg(none||'קודם בוחרים סכום צבוע בעסקה, ואז גוררים אותו לעמודה.','bad');return;}const c=a[0],t=cfg.tx[cur],k=pick;const i=T.findIndex((x,j)=>x.tx===cur&&!done.has(j)&&!x.none&&x.col===c&&x.chip===pick);
+   if(i<0){const is=SD.some(x=>x.includes(c));wrong({html:t.chips[k].h.replace(/^\D+/,''),from:from||top.querySelector(`[data-c="${k}"]`),home:top.querySelector(`[data-c="${k}"]`),part:from?.12:.84,to:[c+t.row],say:none||(is?`<b>לא בעמודת ${esc(String(cfg.data[c+HR]).replace(/ \(.*/,''))}.</b> `:'<b>לא כאן.</b> ')+t.hint+pkb(t.pk),clue:none?[top.querySelector('.no8')]:is?[c+HR]:[]});return;}
+   ask(i);return;}
   if(cur>=cfg.steps.length)return;const s=cfg.steps[cur],i=T.findIndex((x,j)=>x.st===cur&&!done.has(j)&&x.src===a);if(i>=0){place([i]);return;}if(!cfg.src.includes(a))return;
   const r=s.cell.slice(1);wrong({say:`<b>לא הנתון הזה.</b> ${(s.no&&s.no[a])||s.hint}`+pkb(s.pk),html:esc(cell(a).textContent),from:[a],to:[s.cell],part:.55,clue:a[0]!==s.srcs[0][0]?[a[0]+'1',LB+r]:[PT?PT+r:LB+r]});}
  /* pointer: a click picks and a second click places; dragging from the list to the group works as well */
@@ -291,20 +320,90 @@ document.querySelectorAll('.flyb').forEach(b=>{const cfg=JSON.parse(b.dataset.cf
  window.addEventListener('pointerup',e=>{const d=dr8;if(!d)return;if(!d.g){dr8=null;return;}const p=d.p;undrag();const t=document.elementFromPoint(e.clientX,e.clientY),td=t&&t.closest('td');if(td&&host.contains(td))tryAt(td.dataset.a,p);});
  window.addEventListener('pointercancel',undrag);
  ['mousedown','click','dblclick','contextmenu'].forEach(v=>host.addEventListener(v,e=>{if(e.target.closest('.xl-wrap')){e.stopPropagation();if(v!=='click')e.preventDefault();}},true));
- if(top)top.addEventListener('click',e=>{const c=e.target.closest('.cp8'),s=e.target.closest('[data-s]'),z=e.target.closest('.no8');if(!c&&!s&&!z)return;MO.stop();if(!top.contains(e.target))return;if(c&&!c.classList.contains('off')){pick=+c.dataset.c;card();msg('עכשיו: גדל או קטן, ולאיזו עמודה? לחצו על התא בשורה המודגשת.');}
-  if(s){sign=+s.dataset.s;card();}
+
+ if(top&&cfg.mode==='post'){let d=null;const end=()=>{if(d){if(d.g)d.g.remove();if(d.r)d.r.remove();d=null;}};
+  top.addEventListener('pointerdown',e=>{const c=e.target.closest('.cp8');if(!c||c.classList.contains('off')||e.button)return;e.preventDefault();MO.stop();unask();if(!top.contains(c))return;end();d={x:e.clientX,y:e.clientY,i:+c.dataset.c,id:e.pointerId};});
+  window.addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;if(!sl.classList.contains('on')){end();return;}if(!d.g){if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<6)return;pick=d.i;card();d.g=el8('div','fly8 dg8',cfg.tx[cur].chips[d.i].h.replace(/^\D+/,''));d.g.style.background=colr(d.i);d.r=el8('div','rg8 dg8 cl9');d.r.style.setProperty('--c',colr(d.i));stage8.append(d.r,d.g);msg('לאיזו עמודה? שחררו את הסכום מעל החשבון שהשתנה.');}
+   const sr=stage8.getBoundingClientRect(),k=sr.width/1280||1,x=(e.clientX-sr.left)/k,y=(e.clientY-sr.top)/k,g=d.g;d.p={x:x-g.offsetWidth/2,y:y-g.offsetHeight/2,w:g.offsetWidth,h:g.offsetHeight};g.style.transform=`translate(${d.p.x}px,${d.p.y}px)`;
+   const t=document.elementFromPoint(e.clientX,e.clientY),td=t&&t.closest('td'),c=td&&host.contains(td)&&SD.some(z=>z.includes(td.dataset.a[0]))?td.dataset.a[0]:null;if(c!==d.c){d.c=c;const bx=c&&MO.box([cell(c+HR),cell(c+cfg.tx[cur].row)]),s=d.r.style;s.display=bx?'block':'none';if(bx){s.left=bx.x+'px';s.top=bx.y+'px';s.width=bx.w+'px';s.height=bx.h+'px';}}});
+  window.addEventListener('pointerup',e=>{if(!d||e.pointerId!==d.id)return;const q=d;end();if(!q.g)return;top.__dg=e.timeStamp;if(q.c)tryAt(q.c+cfg.tx[cur].row,q.p);else msg('הסכום חזר לעסקה. שחררו אותו מעל אחת העמודות.','bad');});window.addEventListener('pointercancel',end);
+  new MutationObserver(()=>{if(!sl.classList.contains('on')){end();unask();}}).observe(sl,{attributes:true,attributeFilter:['class']});}
+ if(top)top.addEventListener('click',e=>{const c=e.target.closest('.cp8'),z=e.target.closest('.no8');if(!c&&!z)return;if(top.__dg&&e.timeStamp-top.__dg<60)return;MO.stop();unask();if(!top.contains(e.target))return;if(c&&!c.classList.contains('off')){pick=+c.dataset.c;card();msg('לאיזו עמודה? לחצו על התא בשורה המודגשת, או גררו לשם את הסכום.');}
   if(z){const t=cfg.tx[cur];if(t.none)place([T.findIndex(x=>x.tx===cur)]);else msg('<b>יש מה לרשום.</b> משהו שיש לחברה, או שהיא חייבת, השתנה. '+t.hint,'bad');}});
  b.querySelector('.bar8').addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;const k=x.dataset.k;if(k==='next')nextDemo();if(k==='reset')reset();
-  if(k==='row'){MO.stop();if(cfg.mode==='sort')return;/* the open transaction, or the whole open ratio: numerator, denominator and result */const c0=cur;let c1=c0;if(cfg.mode==='ratio')while(c1<cfg.steps.length-1&&!cfg.steps[c1].res)c1++;place(T.map((q,j)=>{const g=cfg.mode==='post'?q.tx:q.st;return !done.has(j)&&g>=c0&&g<=c1?j:-1;}).filter(j=>j>=0));}
-  if(k==='all'){MO.stop();place(T.map((_,i)=>i).filter(i=>!done.has(i)),null,'all');}});
+  if(k==='row'){MO.stop();unask();if(heads()){openAll();rowIn();return;}if(cfg.mode==='sort')return;/* the open transaction, or the whole open ratio: numerator, denominator and result */const c0=cur;let c1=c0;if(cfg.mode==='ratio')while(c1<cfg.steps.length-1&&!cfg.steps[c1].res)c1++;place(T.map((q,j)=>{const g=cfg.mode==='post'?q.tx:q.st;return !done.has(j)&&g>=c0&&g<=c1?j:-1;}).filter(j=>j>=0));}
+  if(k==='all'){MO.stop();unask();openAll();place(T.map((_,i)=>i).filter(i=>!done.has(i)),null,'all');}});
  MO.pace(b.querySelector('.bar8'),b.querySelector('.pg8'));
  /* the deck's own "next": a click in the middle of a flight ends it, and goes on to the next value if there is one */
- api.stepActive=()=>demo&&left().length>0||MO.on(host);api.stepNext=()=>{if(MO.on(host)&&(!demo||!left().length)){MO.stop();return;}nextDemo();};api.buildPending=()=>false;
+ api.stepActive=()=>demo&&left().length>0||MO.on(host);api.stepNext=()=>{if(MO.on(host)&&(!demo||!left().length)){MO.stop();return;}nextDemo();};api.buildPending=()=>sl.classList.contains('on')&&heads();api.buildNext=()=>openHead();
  /* coming back with "previous" shows the board as it was; opening a finished board again starts it over */
- const ba=api.buildAll;api.buildAll=()=>{b.__keep=1;ba();};
+ const ba=api.buildAll;api.buildAll=()=>{b.__keep=1;ba();openAll();};
  new MutationObserver(()=>{if(!sl.classList.contains('on')){b.__was=0;b.__keep=0;undrag();return;}if(b.classList.contains('fin8')&&b.__was!==1&&!b.__keep)reset();b.__was=1;}).observe(sl,{attributes:true,attributeFilter:['class']});
- b.__t8={T,tryAt,reset,state:()=>({left:left().length,err,cur}),pick:i=>{pick=i;},sign:s=>{sign=s;},all:()=>b.querySelector('[data-k="all"]').click()};
+ b.__t8={T,tryAt,ask,settle,openHead,openAll,reset,state:()=>({left:left().length,err,cur}),pick:i=>{pick=i;},sign:s=>{sign=s;},all:()=>b.querySelector('[data-k="all"]').click()};
  reset();});
+
+/* ---------- from the board to the statements: where does every total come from? (24.12.2026)
+   A balance sheet account gives the total of its column. The revenue and expense columns are opened, row by row, because the income statement shows every kind of expense on its own line. ---------- */
+document.querySelectorAll('.src9').forEach(w=>{const cfg=JSON.parse(w.dataset.cfg),sl=w.closest('.slide'),$1=s=>w.querySelector(s),A={},ti=c=>$1(`.ti9[data-c="${c}"]`),ln=k=>$1(`.ln9[data-k="${k}"]`),amt=k=>ln(k).lastChild,say=$1('.fb8'),lg=$1('.lg9'),lt=$1('.lt9'),lr=$1('.lr9'),bs=$1('.bs9'),is=$1('.is9');cfg.acc.forEach(a=>A[a.c]=a);
+ const P=v=>v<0?`(${num8(-v)})`:num8(v),GC=['#0b7a70','#b83a18','#27447f'],XR=A.L.rows.map(r=>'r'+r[0]),STG=[['B','C','D','E'],['F','G','H'],['I','J'],['K'],['L'],XR,['q'],['re'],['bal']],ORD=[].concat(...STG),NI=A.K.v+A.L.v;
+ let done=new Set(),pick=null,open=null,air=new Set();const has=k=>done.has(k)&&!air.has(k),msg=(h,c)=>{say.className='fb8 '+(c||'');say.innerHTML=h;},pkb=p=>` <button class="peek" data-l="${p[0]}" data-n="${p[1]}" data-id="${p[2]}" data-t="${p[3]}">📖 מפגש <span class="n">${p[0]}</span>, שקף <span class="n">${p[1]}</span></button>`;
+ const col=c=>c==='K'||c==='L'?'#7d5a00':GC[A[c].g],row=(a,b,v,x)=>`<p class="lw9 ${x||''}"><i>${a}</i><span>${b}</span><b class="n">${v}</b></p>`;
+ /* the middle panel: the column that is open now, the accumulated earnings, or the two sides of the balance */
+ function ledger(k){open=k;lg.classList.toggle('no9',!k);if(!k){lt.innerHTML=lr.innerHTML='';return;}
+  if(A[k]){const a=A[k];lg.style.setProperty('--gc',col(k));lt.innerHTML=`עמודה <span class="n">${k}</span>: ${esc(a.n.replace(/ \(.*/,''))}`;lr.innerHTML=a.rows.map(r=>row(`<span class="n">${r[0]}</span>`,esc(r[1]),P(r[2]),k==='L'&&done.has('L')?'dr9 '+(has('r'+r[0])?'gn9':''):'').replace('<p ',`<p data-r="${r[0]}" `)).join('')+row('','סך העמודה',P(a.v),'sm9');}
+  else if(k==='re'){lg.style.setProperty('--gc','#27447f');lt.textContent='איך צוברים עודפים';lr.innerHTML=row('','עודפים לתחילת השנה','0')+row('+','רווח נקי של השנה (הפסד: פחות)',num8(NI),'n9')+row('−','דיבידנד שחולק','0')+row('','עודפים לסוף השנה',num8(NI),'sm9')+'<div class="wn9"><b>כאן הפתיחה היא 0, כי החברה הוקמה ב-<span class="n">2026</span>.</b> בחברה ותיקה מתחילים מהרווחים של השנים הקודמות, אחרי ההפסדים והדיבידנדים שלהן.</div>';}
+  else{lg.style.setProperty('--gc','#1b2d55');lt.textContent='דרישת האיזון';lr.innerHTML=row('','נכסים','250,750','sm9 e1')+row('','התחייבויות','93,000')+row('+','הון עצמי','157,750')+row('=','סך המקורות','250,750','sm9 e2')+'<div class="wn9"><b>ההפרש: <span class="n">0</span>.</b> כל נכס מומן על ידי מישהו: נושים או בעלים.</div>';}}
+ const sum=L=>L.reduce((t,c)=>t+(has(c)?Math.abs(A[c].v):0),0);
+ function vals(){const o={};cfg.acc.forEach(a=>{if(a.to==='bs')o[a.c]=has(a.c)?num8(a.v):'';});o.ta=num8(sum(['B','C','D','E']));o.re=has('re')?num8(NI):'';o.tl=num8(sum(['F','G','H','I','J'])+(has('re')?NI:0));
+  const L={rev:has('K')?A.K.v:0};A.L.rows.forEach(r=>{const x=cfg.xp[r[0]].to;L[x]=(L[x]||0)+(has('r'+r[0])?r[2]:0);});let t=0;cfg.lines.forEach(l=>{o[l.k]=L[l.k]?P(L[l.k]):'';t+=L[l.k]||0;});o.ni=t?num8(t):'';const f=XR.concat('K').every(has);ln('ni').classList.toggle('mid9',!f);o.q1=has('q')?num8(A.K.v):'';o.q2=has('q')?P(A.L.v):'';o.q3=has('q')?num8(NI):'';if(o.ta==='0')o.ta='';if(o.tl==='0')o.tl='';return o;}
+ function paint(){const o=vals();Object.entries(o).forEach(([k,v])=>{amt(k).textContent=v;ln(k).classList.toggle('in9',!!v);});cfg.acc.forEach(a=>{ti(a.c).classList.toggle('us9',has(a.c));ti(a.c).classList.toggle('on9',pick===a.c||open===a.c);});$1('.qk9').classList.toggle('op9',has('q'));
+  if(open==='L')lr.querySelectorAll('.lw9[data-r]').forEach(e=>{const k='r'+e.dataset.r;e.classList.toggle('dr9',has('L'));e.classList.toggle('gn9',has(k));e.classList.toggle('on9',pick===k);});
+  const n=ORD.filter(k=>done.has(k)).length;$1('.pg8 i').style.width=100*n/ORD.length+'%';$1('.cnt8').innerHTML=`<span class="n">${n}</span> מתוך <span class="n">${ORD.length}</span>`;w.classList.toggle('fin9',n===ORD.length);}
+ const M1={K:()=>`<b>הכנסות: עסקה <span class="n">6</span> בעמודה <span class="n">K</span>.</b> הכנסות והוצאות מתארות את כל שנת <span class="n">2026</span> ולא יום אחד, ולכן הן עוברות לדוח רווח והפסד.`,
+  L:()=>'<b><span class="n">182,250</span> הוא כל ההוצאות יחד, ולדוח זה לא מספיק.</b> הדוח מציג כל סוג של הוצאה בשורה נפרדת, ורק כך רואים רווח גולמי, תפעולי ולפני מסים. לכן העמודה נפתחת לשורות שלה: גררו כל הוצאה לשורה המתאימה.'+pkb(cfg.pk.map),
+  q:()=>'<b>אותו רווח נקי, ישר מהלוח.</b> סך ההכנסות <span class="n">240,000</span> פחות סך ההוצאות <span class="n">182,250</span> הם <span class="n">57,750</span>. כשמבקשים רק את הרווח הנקי, די בשני הסיכומים.',
+  re:()=>'<b>הרווח הנקי עובר לעודפים.</b> העתקה ישירה נכונה רק בחברה שהוקמה השנה. בחברה ותיקה: עודפים לתחילת השנה, ועוד הרווח או פחות ההפסד, פחות דיבידנד.'+pkb(cfg.pk.re),
+  bal:()=>'<b>דרישת האיזון: <span class="n">250,750</span> מול <span class="n">250,750</span>.</b> אם הצדדים אינם שווים, חוזרים ללוח ומחפשים שורה שבה הבקרה אינה <span class="n">0</span>, או סכום שלא עבר לדוח.'};
+ const why=k=>M1[k]?M1[k]():k[0]==='r'?`<b>${esc(A.L.rows.find(r=>'r'+r[0]===k)[1])}.</b> ${cfg.xp[k.slice(1)].w}`:`<b>${esc(A[k].n)}: סך עמודה <span class="n">${k}</span>.</b> ${A[k].w}`;
+ const lineOf=k=>k[0]==='r'?cfg.xp[k.slice(1)].to:k==='K'?'rev':k;
+ /* the statements hold their final state first; the motion covers the new amounts and uncovers each one when it lands */
+ function put(L,from){MO.stop();L=L.filter(k=>!done.has(k));if(!L.length)return;const fly=!MO.off()&&sl.classList.contains('on');L.forEach(k=>done.add(k));pick=null;const z=L[L.length-1],view=k=>A[k]?k:k[0]==='r'?'L':k==='q'?null:k;
+  if(!fly){ledger(view(z));paint();msg(why(z),'ok');return;}
+  L.forEach(k=>air.add(k));MO.play({own:w,sl,host:w,end:()=>{air.clear();if(view(z)!==open||z==='L')ledger(view(z));paint();msg(why(z),'ok');},run:async me=>{me.f=L.length>3?.72:1;for(let i=0;i<L.length;i++){const k=L[i];if(view(k)!==open||k==='L')ledger(view(k));paint();msg(why(k),'ok');await one(me,k,i?null:from);air.delete(k);paint();await me.wait(L.length>1?160:120);}await me.wait(150);}});}
+ async function rows(me){const R=[...lr.children];R.forEach((e,i)=>me.anim(e,[{opacity:0,transform:'translateY(-10px)'},{opacity:1,transform:'none'}],170,'ease-out',i*55));await me.wait(170+55*R.length);}
+ async function one(me,k,from){const show=(key,v)=>{amt(key).textContent=v;ln(key).classList.add('in9');me.pulse([ln(key)],C8.res,'in');};
+  if(A[k]&&k!=='L'){const t=ti(k),c=col(k),r=me.ring([t],c),r2=me.ring([lg],c);if(!from)await rows(me);const p=me.pill(P(A[k].v),c);await me.go(p,from||lr.lastChild.lastChild,amt(lineOf(k)),{min:460});me.drop(p);air.delete(k);paint();me.pulse([ln(lineOf(k))],C8.res,'in');r.off();r2.off();return;}
+  if(k==='L'){lr.querySelectorAll('.lw9').forEach(e=>e.style.opacity=0);const t=ti('L'),r=me.ring([t],col('L')),p=me.pill(P(A.L.v),col('L')),g=me.ring([is],C8.warn,'dash');await me.go(p,from||t,is,{part:.8,hold:160});await me.wait(620);g.off();await me.go(p,p.at8,lt,{flat:1,ms:520});me.drop(p);lr.querySelectorAll('.lw9').forEach(e=>e.style.opacity='');await rows(me);r.off();await me.wait(300);return;}
+  if(k[0]==='r'){const e=lr.querySelector(`[data-r="${k.slice(1)}"]`),x=A.L.rows.find(r=>'r'+r[0]===k),p=me.pill(P(x[2]),'#7d5a00'),r=me.ring([ln(lineOf(k))],'#7d5a00','tgt');await me.go(p,from||e,amt(lineOf(k)),{min:460});me.drop(p);air.delete(k);paint();me.pulse([ln(lineOf(k))],C8.res,'in');r.off();return;}
+  if(k==='q'){$1('.qk9').classList.add('op9');for(const [c,q] of [['K','q1'],['L','q2']]){const p=me.pill(P(A[c].v),col(c));await me.go(p,ti(c),amt(q),{min:620});me.drop(p);show(q,P(A[c].v));await me.wait(180);}await me.wait(200);show('q3',num8(NI));me.pulse([ln('ni')],C8.res,'in',1200);me.pulse([ln('q3')],C8.res,'in',1200);await me.wait(1100);return;}
+  if(k==='re'){await rows(me);const p=me.pill(num8(NI),C8.res),n=lr.querySelector('.n9');await me.go(p,amt('ni'),n.lastChild,{min:560});me.drop(p);me.pulse([n],C8.res,'in');await me.wait(420);const s=lr.querySelector('.sm9'),p2=me.pill(num8(NI),GC[2]);await me.go(p2,s.lastChild,amt('re'),{min:560});me.drop(p2);return;}
+  await rows(me);me.pulse([ln('ta')],C8.res,'in',1500);me.pulse([ln('tl')],C8.res,'in',1500);me.pulse([lr.querySelector('.e1')],C8.res,'in',1500);me.pulse([lr.querySelector('.e2')],C8.res,'in',1500);await me.wait(1500);}
+ const nextOf=()=>ORD.find(k=>!done.has(k)),stage=()=>{const k=nextOf();if(k)put(STG.find(s=>s.includes(k)));};
+ function wrong(o){if(MO.off()){msg(o.say,'bad');return;}msg(o.say,'bad');MO.play({own:w,sl,host:w,end:paint,run:async me=>{const p=me.pill(o.t,'#4a5672'),g=me.ring([o.to],C8.warn,'dash');await me.go(p,o.from,o.to,{part:o.part||.7,hold:40});await me.wait(200);await me.go(p,p.at8,o.home,{flat:1,ms:420,arc:6});g.off();me.drop(p,150);await me.wait(60);}});}
+ /* one amount on one report, or one expense on one line of the income statement */
+ function tryOn(k,e,from){const pn=e.closest('.ds9');if(!pn)return;const l=e.closest('.ln9'),part=from?.12:.7;
+  if(k[0]==='r'){const x=A.L.rows.find(r=>'r'+r[0]===k),home=lr.querySelector(`[data-r="${k.slice(1)}"]`);if(pn===bs||!l||!cfg.lines.some(y=>y.k===l.dataset.k)){pick=k;paint();msg(pn===bs?'<b>לא למאזן.</b> הוצאה מתארת את השנה כולה. היא שייכת לדוח רווח והפסד.':'שחררו את ההוצאה על אחת השורות של הדוח.','bad');return;}
+   if(l.dataset.k===cfg.xp[k.slice(1)].to){put([k],from);return;}const no=l.firstChild.textContent;wrong({t:P(x[2]),from:from||home,home,to:l,part,say:`<b>לא בשורה ״${no}״.</b> שאלו מה סוג ההוצאה: העלות של מה שנמכר, הוצאה כדי למכור, הוצאה כללית של העסק, מחיר ההלוואה או מס?`});return;}
+  const a=A[k];if((pn===bs)===(a.to==='bs')){put([k],from);return;}
+  wrong({t:P(a.v),from:from||ti(k),home:ti(k),to:pn,part,say:a.to==='bs'?`<b>לא לדוח רווח והפסד.</b> ${esc(a.n)}: זו יתרה, כמה יש ביום אחד, <span class="n">31.12.2026</span>. יתרות שייכות למאזן.`:'<b>לא ישירות למאזן.</b> הכנסות והוצאות מתארות שנה שלמה. למאזן יגיע רק ההפרש ביניהן, הרווח הנקי, בתוך העודפים.'});}
+ function choose(k){MO.stop();if(k[0]==='r'){pick=done.has(k)?null:k;paint();if(pick)msg(`נבחר: <b>${esc(A.L.rows.find(r=>'r'+r[0]===k)[1])}</b>. לאיזו שורה בדוח? לחצו עליה, או גררו.`);return;}
+  pick=done.has(k)?null:k;ledger(k);paint();[...lr.children].forEach((e,i)=>{if(!NOFLY())e.animate([{opacity:0,transform:'translateY(-10px)'},{opacity:1,transform:'none'}],{duration:170,delay:i*45,fill:'backwards'});});msg(pick?`<b>העמודה של ${esc(A[k].n.replace(/ \(.*/,''))} נפתחה:</b> כל השורות שלה, והסך. לאיזה דוח הוא הולך? לחצו על הדוח, או גררו אליו.`:why(k),pick?'':'ok');}
+ let d=null;const end=()=>{if(d){if(d.g)d.g.remove();if(d.r)d.r.remove();d=null;}};
+ w.addEventListener('pointerdown',e=>{const t=e.target.closest('.ti9'),r=e.target.closest('.lw9.dr9');if(!t&&!r||e.button)return;e.preventDefault();const k=t?t.dataset.c:'r'+r.dataset.r;end();d={x:e.clientX,y:e.clientY,k,id:e.pointerId,t:P(t?A[k].v:A.L.rows.find(x=>'r'+x[0]===k)[2])};});
+ window.addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;if(!sl.classList.contains('on')){end();return;}if(!d.g){if(done.has(d.k)||Math.hypot(e.clientX-d.x,e.clientY-d.y)<6)return;const k=d.k,keep=d;d=null;choose(k);d=keep;d.g=el8('div','fly8 dg8',d.t);d.g.style.background=k[0]==='r'?'#7d5a00':col(k);d.r=el8('div','rg8 dg8 cl9');d.r.style.setProperty('--c','#d9981e');stage8.append(d.r,d.g);}
+  const sr=stage8.getBoundingClientRect(),q=sr.width/1280||1,x=(e.clientX-sr.left)/q,y=(e.clientY-sr.top)/q,g=d.g;d.p={x:x-g.offsetWidth/2,y:y-g.offsetHeight/2,w:g.offsetWidth,h:g.offsetHeight};g.style.transform=`translate(${d.p.x}px,${d.p.y}px)`;
+  const t=document.elementFromPoint(e.clientX,e.clientY),c=t&&w.contains(t)?(d.k[0]==='r'?t.closest('.is9 .ln9'):t.closest('.ds9')):null;if(c!==d.c){d.c=c;const bx=c&&MO.box([c]),s=d.r.style;s.display=bx?'block':'none';if(bx){s.left=bx.x+'px';s.top=bx.y+'px';s.width=bx.w+'px';s.height=bx.h+'px';}}});
+ window.addEventListener('pointerup',e=>{if(!d||e.pointerId!==d.id)return;const q=d;end();if(!q.g){choose(q.k);return;}w.__dg=e.timeStamp;const t=document.elementFromPoint(e.clientX,e.clientY);if(t&&w.contains(t)&&t.closest('.ds9'))tryOn(q.k,t,q.p);else msg('הסכום חזר למקומו. שחררו אותו מעל אחד הדוחות.','bad');});window.addEventListener('pointercancel',end);
+ w.addEventListener('click',e=>{if(w.__dg&&e.timeStamp-w.__dg<60)return;const x=e.target.closest('.bar8 button');if(x){const k=x.dataset.k;if(k==='next'){MO.stop();const n=nextOf();if(n)put([n]);}if(k==='row'){MO.stop();stage();}if(k==='reset')reset();return;}const p=e.target.closest('.ds9');if(p&&!MO.on(w)){if(pick)tryOn(pick,e.target);else msg('קודם בוחרים סכום בשורת הסיכום, ואז את הדוח שלו.','bad');}});
+ w.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('.ti9');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();choose(t.dataset.c);}});
+ function reset(){MO.stop();done=new Set();air.clear();pick=null;ledger(null);paint();msg('זו שורת הסיכום של הלוח. לאיזה דוח הולך כל סכום? גררו אותו אל המאזן או אל דוח רווח והפסד. לחיצה על סכום פותחת את העמודה שלו.');}
+ MO.pace($1('.bar8'),$1('.pg8'));$1('.sheet').__api={stepActive:()=>!!nextOf()||MO.on(w),stepNext:()=>{if(MO.on(w)){MO.stop();return;}stage();},render(){},buildAll(){}};
+ new MutationObserver(()=>{if(!sl.classList.contains('on'))end();}).observe(sl,{attributes:true,attributeFilter:['class']});
+ w.__s9={ORD,put,tryOn,choose,reset,left:()=>ORD.filter(k=>!done.has(k)).length,all:()=>{const f=window.__noFly;window.__noFly=true;put(ORD.slice());window.__noFly=f;}};reset();});
+/* the completed board, on demand */
+document.addEventListener('click',e=>{if(!e.target.closest('.brd9,.src9 [data-k="brd"]'))return;e.preventDefault();e.stopPropagation();const t=document.querySelector('.fl9');if(t)openOv(t.innerHTML,'bd9o');},true);
+/* the meaning of a ratio opens when its result is right */
+document.querySelectorAll('.rc9').forEach(r=>{const sl=r.closest('.slide'),h=sl.querySelector('.xlq .sheet'),api=h.__api,cs=[...r.children],r1=api.render;api.render=()=>{r1();if(MO.on(h))return;cs.forEach(c=>{const v=api.get(c.dataset.cell),w=+c.dataset.v,on=typeof v==='number'&&Math.abs(v-w)<1e-6*Math.max(1,w),was=c.classList.contains('op9');c.classList.toggle('op9',on);if(on&&!was&&!NOFLY()&&sl.classList.contains('on'))c.querySelector('.rm9').animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:420,easing:'ease-out'});});};api.render();});
 
 /* ---------- the envelope: five questions around every topic ---------- */
 document.querySelectorAll('.env8').forEach(w=>{const tp=[...w.querySelectorAll('.tp8')],bs=[...w.querySelectorAll('[data-eq]')],out=w.querySelector('.eo8'),sl=w.closest('.slide');let k=0,only=0;

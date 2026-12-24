@@ -148,3 +148,9 @@ def _pause8(i):
             'f3': (_g(58, 62, .64, _yoel(False, True, True), -4), ['0.07 הוא לא סוכן חשאי.', 'הוא יחס המזומן']), 'f4': (_g(60, 40, .62, _tall(300, True, -100)), ['מעל 90 יום זה לא חוב.', 'זו מערכת יחסים']),
             'f5b': (_g(58, 62, .66, _peace(False), -4), ['404 מקורות, 404 שימושים.', 'והדף דווקא נמצא'])}[i]
     return '<svg class="jp8" viewBox="0 0 352 92" dir="ltr" aria-hidden="true"><rect x="2" y="2" width="348" height="88" rx="14" fill="#fff6dc" stroke="#2a2140" stroke-width="2.4"/><svg x="3" y="3" width="346" height="86" viewBox="0 0 346 86">' + F + _side(230, 43, 222, L, 100, 52, 17.5) + '</svg></svg>'
+
+# the empty middle panel of "from the board to the statements": a magnifying glass over one column (24.12.2026)
+def _lens8():
+    return ('<svg viewBox="0 0 300 374" preserveAspectRatio="xMidYMax slice" dir="ltr" aria-hidden="true">' + _bub(150, 62, 270, ['הסך אומר כמה.', 'השורות אומרות על מה'], 150, 150, 23)
+            + _g(150, 226, 1.02, _yoel(False, False, True), -2) + _g(214, 268, 1, _p('M20 26L52 62', w=13) + _p('M20 26L52 62', s='#ff6a4d', w=7) + f'<circle cx="-4" cy="0" r="34" fill="#dff3ff" fill-opacity=".72" stroke="{_K}" stroke-width="6"/>' + _p('M-20 -13Q-10 -24 4 -22', s='#fff', w=5)) + _hand(258, 322, 1.25, -30)
+            + _p('M-10 352H310V390H-10Z', '#ffd37a') + '</svg>')
