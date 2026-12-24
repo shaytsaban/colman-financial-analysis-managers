@@ -96,7 +96,13 @@ def build(path, solved):
             for col in (2, 3):
                 se = Series(Reference(ws, min_col=col, min_row=4, max_row=15), Reference(ws, min_col=1, min_row=5, max_row=15), title_from_data=True); se.marker.symbol = 'circle'; ch.series.append(se)
             ws.add_chart(ch, 'E5')
-        ws[f'{tc}{tr + 2}'] = NOTE; ws[f'{tc}{tr + 2}'].font = Font(name='Arial', size=10, italic=True, color='5D6A86')
+        nr = tr + 19 if LESSON >= 8 and tc != 'A' else tr + 2
+        ws[f'{tc}{nr}'] = NOTE; ws[f'{tc}{nr}'].font = Font(name='Arial', size=10, italic=True, color='5D6A86')
+        if LESSON >= 8:   # the story beside the table is one merged cell, so its length does not stretch row 2; Hebrew cells that end with a column letter keep their direction
+            if tc != 'A': ws.merge_cells(f'{tc}{tr + 1}:{tc}{tr + 18}')
+            for row in ws.iter_rows():
+                for c in row:
+                    if isinstance(c.value, str) and not c.value.startswith('='): k = c.alignment; c.alignment = Alignment(horizontal=k.horizontal, vertical=k.vertical, wrap_text=k.wrap_text, readingOrder=2)
     wb.calculation.fullCalcOnLoad = True
     wb.save(path)
 

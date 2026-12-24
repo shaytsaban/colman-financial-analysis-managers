@@ -61,27 +61,33 @@ def BLK(sid, block, mark=None):
     sp = SP[sid]; val = sp['vals']; num = {re.match('[A-Z]+', c)[0] for c in sp['fmt']}
     parts = [cells(x) for x in block.split(',')]; c1, _, c2, _ = parts[0]
     rows = [r for p in parts for r in range(p[1], p[3] + 1)]
-    cols = [CL(c) for c in range(c1, c2 + 1)]
+    cols = [CL(c) for c in range(c1, c2 + 1)]; look = sp.get('look') or {}; span = {}  # merged titles and group headings of a formal statement
+    for x, y in sp.get('merge') or []:
+        (a1, r1), (a2, _) = (re.match(r'([A-Z]+)(\d+)', q).groups() for q in (x, y)); span[x] = CI(a2) - CI(a1) + 1
+        for q in range(CI(a1) + 1, CI(a2) + 1): span[f'{CL(q)}{r1}'] = 0
+    dark = lambda x: sum(int(x.lstrip('#')[i:i + 2], 16) for i in (0, 2, 4)) < 380
     h = '<table class="xs"><tr><th class="cn"></th>' + ''.join(f'<th class="cn">{c}</th>' for c in cols) + '</tr>'
     for r in rows:
         hd, bold = set(), set(); lab = ''
         for i, c in enumerate(cols):
             v = val.get(f'{c}{r}')
-            if isinstance(v, str) and v and (r in sp['head'] or r == 1 or (c in num)):
+            if isinstance(v, str) and v and (r in sp['head'] or r == 1 or (sid == 'f1' and r == 2) or (c in num and f'{c}{r}' not in look)):
                 hd.add(c)
                 if i and isinstance(val.get(f'{cols[i-1]}{r}'), str): hd.add(cols[i - 1])
             if isinstance(v, str): lab = v
             if re.match(r'(סך|רווח)', lab or ''): bold.add(c)
-        hd |= {c for c in cols if (sid, f'{c}{r}') in {('x4', 'E8'), ('x4', 'F8')}}
+        hd |= {c for c in cols if (sid, f'{c}{r}') in {('x4', 'E8'), ('x4', 'F8')} or (f'{c}{r}' in look and dark(look[f'{c}{r}']))}
         h += f'<tr><td class="rn">{r}</td>'
         for c in cols:
             a = f'{c}{r}'; v = val.get(a); k = []
+            if span.get(a) == 0: continue
             if c in hd: k.append('hd')
+            elif a in look: k.append('gh')
             elif c in bold and v not in (None, ''): k.append('b')
             if a in sp['sol'] and v is not None and c not in hd and not isinstance(v, str): k.append('sv' if mark is None or a in mark else 'sv0')
             if isinstance(v, (int, float)): k.append('num')
             t = '' if v is None else TX(v) if isinstance(v, str) else f'<span class="n">{FV(sid, a)}</span>'
-            h += f'<td class="{" ".join(k)}">{t}</td>'
+            h += f'<td class="{" ".join(k)}"' + (f' colspan="{span[a]}"' if a in span else '') + (f' style="{"text-align:center;" if a in span else ""}{"background:#" + look[a].lstrip("#") if a in look else ""}"' if a in span or a in look else '') + f'>{t}</td>'
         h += '</tr>'
     return h + '</table>'
 
@@ -147,7 +153,7 @@ def TXTABLE():
     a, kw = REC['board']['f1']; hd = SP['f1']['vals']
     h = '<table class="st tx"><thead><tr><th>עסקה</th><th>מה רושמים</th><th>למה</th><th>נלמד</th></tr></thead>'
     for t in a[3]['tx']:
-        w = ''.join(f'<div><b>{hd[x["col"] + "1"]}</b> <span class="n">{_fmtx(x["v"], "acc0")}</span></div>' for x in t.get('fx', [])) or '<div><b>לא רושמים</b></div>'
+        w = ''.join(f'<div><b>{hd[x["col"] + "2"]}</b> <span class="n">{_fmtx(x["v"], "acc0")}</span></div>' for x in t.get('fx', [])) or '<div><b>לא רושמים</b></div>'
         y = ' '.join(T(x['why']) for x in t.get('fx', [])) or T(t['why'])
         h += f'<tbody><tr><td>{T(t["lab"])}<em>שורה <span class="n">{t["row"]}</span></em></td><td class="mv">{w}</td><td>{y}</td><td class="lk">מפגש <span class="n">{t["pk"][0]}</span>, שקף <span class="n">{t["pk"][1]}</span></td></tr></tbody>'
     return h + '</table>'
@@ -203,29 +209,29 @@ FULL = {
  (1, 0): dict(
     ask='לרשום ליד כל עסקה איזה חשבון השתנה, בכמה ובאיזה כיוון. סכום כל עמודה הוא היתרה ל-31.12.2026, ובהכנסות ובהוצאות הוא הסכום של כל השנה.',
     how='לכל עסקה שלוש שאלות: איזה נכס השתנה? איזו התחייבות השתנתה? האם הבעלים התעשרו או נעשו עניים יותר? פלוס כשהחשבון גדל, מינוס (בסוגריים) כשהוא קטן.',
-    sh=[('f1', 'A1:M16')], body=lambda: TXTABLE(),
-    chk='עמודה M היא נכסים פחות התחייבויות והון, למשל בשורה 2: `=SUM(B2:E2)-SUM(F2:L2)`. היא חייבת להיות 0 בכל שורה. שורה 16 מסכמת, למשל המזומן: `=SUM(B2:B15)`, {f1!B16}. סך הנכסים {x1!F7}.',
+    sh=[('f1', 'A1:M18')], body=lambda: TXTABLE(),
+    chk='עמודה M היא נכסים פחות התחייבויות והון, למשל בשורה 3: `=SUM(B3:E3)-SUM(F3:L3)`. היא חייבת להיות 0 בכל שורה. שורה 17 מסכמת כל עמודה, למשל המזומן: `=SUM(B3:B16)`, {f1!B17}. שורה 18 מסכמת כל קבוצה: נכסים {f1!B18}, מול התחייבויות {f1!F18} והון עצמי {f1!I18}.',
     trap=['קניית מלאי נרשמת כהוצאה. המלאי הוא נכס, ורק מה שנמכר, 64,000, הוא הוצאה.', 'החוזה עם המכללה (עסקה 14) נרשם כהכנסה. עוד לא נמסר דבר ולא שולם דבר, ולכן השורה ריקה.'],
     pk=lambda: [PK(3, 'r2-ask')]),
  (1, 1): dict(
     ask='לסדר את ההכנסות ואת ההוצאות מהטבלה לפי מבנה הדוח, מהמכירות ועד הרווח הנקי.',
-    how='עמודת ההוצאות בטבלה היא סכום אחד. בדוח מפרקים אותה לשורות לפי העסקאות. ההוצאות במינוס, ולכן כל שורת רווח היא חיבור של מה שמעליה.',
-    sh=[('x1', 'A1:B17'), ('x1', 'C1:D11')], body=lambda: STEPS('x1', [1, 2, 3, 4]),
-    chk='בטבלה של סעיף א: הכנסות {f1!K16} והוצאות {f1!L16}. יחד {x1!D11}, אותו רווח נקי כמו בדוח.',
-    trap=lambda: TRAPS('x1', ['D3', 'D6', 'D10']), pk=lambda: BIGPK('x1')),
+    how='סך עמודת ההוצאות בטבלה הוא מספר אחד, והדוח מציג כל סוג של הוצאה בשורה נפרדת. לכן לוקחים מהעמודה כל שורה בנפרד, לפי העסקאות. ההוצאות במינוס, ולכן כל שורת רווח היא חיבור של מה שמעליה.',
+    sh=[('x1', 'A1:C14'), ('x1', 'E1:F14')], body=lambda: STEPS('x1', range(1, 8)),
+    chk='הדרך הקצרה, ישר מהטבלה של סעיף א: סך ההכנסות {f1!K17} וסך ההוצאות {f1!L17}. יחד {x1!B13}, אותו רווח נקי כמו בדוח.',
+    trap=lambda: TRAPS('x1', ['F4', 'F8', 'F13']), pk=lambda: BIGPK('x1')),
  (1, 2): dict(
     ask='לרשום מה יש לחברה ומי מימן אותו, ביום אחד: 31.12.2026. נכסים מימין, התחייבויות והון עצמי משמאל.',
-    how='היתרות הן שורת הסיכום של הטבלה. בכל יתרה שואלים: האם היא תהפוך למזומן, או תשולם, בתוך שנה? אם כן, היא שוטפת. העודפים באים מדוח רווח והפסד.',
-    sh=[('x1', 'A1:B10'), ('x1', 'E1:F7'), [('x1', 'G1:H9'), ('x1', 'G11:H12')]], body=lambda: STEPS('x1', [5, 6, 7, 8, 9, 10]),
-    chk='תא H12: סך הנכסים פחות סך ההתחייבויות וההון. ההפרש 0.',
-    trap=['שוכחים את העודפים, והמאזן לא מאוזן בדיוק ברווח הנקי, {x1!D11}. העודפים של חברה חדשה הם הרווח הנקי של השנה הראשונה.'],
-    pk=lambda: BIGPK('x1')[:1]),
+    how='היתרות הן שורת הסיכום של הטבלה: סך של עמודה שלמה. בכל יתרה שואלים: האם היא תהפוך למזומן, או תשולם, בתוך שנה? אם כן, היא שוטפת. לכל קבוצה כותרת וסיכום ביניים. עודפים לסוף השנה: עודפים לתחילת השנה, ועוד הרווח הנקי, פחות דיבידנד.',
+    sh=[('x1b', 'A1:C15'), ('x1b', 'E1:H17')], body=lambda: STEPS('x1b', range(1, 10)),
+    chk='דרישת האיזון, תא F17: סך הנכסים {x1b!F16} פחות סך ההתחייבויות וההון {x1b!H16}. ההפרש 0.',
+    trap=['שוכחים את העודפים, והמאזן לא מאוזן בדיוק ברווח הנקי, {x1!F14}. העודפים שווים לרווח של השנה רק כי החברה הוקמה השנה. בחברה ותיקה מתחילים מהעודפים של תחילת השנה.'],
+    pk=lambda: BIGPK('x1b')),
  (1, 3): dict(
     ask='שלושה יחסים: אחד מדוח רווח והפסד, ושניים מהמאזן.',
     how='שיעור רווח נקי: רווח נקי חלקי מכירות. יחס שוטף: נכסים שוטפים חלקי התחייבויות שוטפות. יחס מזומן: מזומן חלקי התחייבויות שוטפות.',
-    sh=[[('x1', 'C2:D2,C11:D11')], ('x1', 'E2:F5'), ('x1', 'G2:H4'), ('x1', 'E11:F14')], body=lambda: STEPS('x1', [11]),
-    chk='יחס המזומן, {x1!F14}, קטן מהיחס השוטף, {x1!F13}. כך חייב להיות: הוא סופר רק חלק מהנכסים השוטפים.',
-    trap=['מוסיפים את ההלוואה, {x1!H5}, למכנה. היא תיפרע אחרי 2027, ולכן אינה התחייבות שוטפת.'],
+    sh=[('x1r', 'A1:C7'), ('x1r', 'E1:H4')], body=lambda: STEPS('x1r', [1, 2, 3]),
+    chk='יחס המזומן, {x1r!H4}, קטן מהיחס השוטף, {x1r!H3}. כך חייב להיות: הוא סופר רק חלק מהנכסים השוטפים.',
+    trap=['מוסיפים את ההלוואה, {x1b!H8}, למכנה. היא תיפרע אחרי 2027, ולכן אינה התחייבות שוטפת.'],
     pk=lambda: [PK(4, 'k-ver'), PK(5, 's-cr-def'), PK(5, 's-q-def')]),
  (2, 0): dict(
     ask='לשייך כל יתרה לדוח הנכון ולשורה הנכונה בו.',
@@ -337,10 +343,10 @@ for d in FULL.values(): d['sh'] = [('f2', PLB) if x == ('f2', 'PL') else x for x
 
 # ---------------------------------------------------------------- short version: sheet, key formulas, one closing line
 KEY = {
- (1, 0): ([('f1', 'A1:M16')], [('f1', 'B16'), ('f1', 'M2')], 'סך הנכסים {x1!F7}. עסקה 14 אינה נרשמת: נחתם חוזה, ועוד לא נמסר דבר.'),
- (1, 1): ([('x1', 'C1:D11')], [('x1', 'D4'), ('x1', 'D6'), ('x1', 'D7'), ('x1', 'D10'), ('x1', 'D11')], ''),
- (1, 2): ([('x1', 'E1:F7'), ('x1', 'G1:H9'), ('x1', 'G11:H12')], [('x1', 'F5'), ('x1', 'H4'), ('x1', 'H8'), ('x1', 'H12')], ''),
- (1, 3): ([('x1', 'E11:F14')], [('x1', 'F12'), ('x1', 'F13'), ('x1', 'F14')], ''),
+ (1, 0): ([('f1', 'A1:M18')], [('f1', 'B17'), ('f1', 'M3'), ('f1', 'B18')], 'סך הנכסים {f1!B18}. עסקה 14 אינה נרשמת: נחתם חוזה, ועוד לא נמסר דבר.'),
+ (1, 1): ([('x1', 'E1:F14')], [('x1', 'F5'), ('x1', 'F8'), ('x1', 'F9'), ('x1', 'F10'), ('x1', 'F12'), ('x1', 'F14')], ''),
+ (1, 2): ([('x1b', 'E1:H17')], [('x1b', 'F7'), ('x1b', 'F16'), ('x1b', 'H6'), ('x1b', 'H10'), ('x1b', 'H14'), ('x1b', 'H16'), ('x1b', 'F17')], 'העודפים: 0 בתחילת השנה, ועוד הרווח הנקי של השנה, {x1!F14}.'),
+ (1, 3): ([('x1r', 'E1:H4')], [('x1r', 'H2'), ('x1r', 'H3'), ('x1r', 'H4')], ''),
  (2, 0): ([('f2', PLB), 'BS'], [], ''),  # filled below
  (2, 1): ([('f2', 'D1:E1,D9:E13'), ('x2', 'D6:E11'), [('x2', 'G1:H2'), ('x2', 'A11:B11')]], [('f2', 'E12'), ('f2', 'E13'), ('x2', 'E10'), ('x2', 'H2')], 'רווח נקי {x2!B11}. עודפים בסוף השנה {x2!E10}, ובתחילתה {x2!H2}.'),
  (2, 2): ([('x2', 'A1:C11')], [('x2', 'C2'), ('x2', 'C11')], ''),
@@ -368,7 +374,7 @@ WMAP = {1: [1, 2, 3, 4], 2: [1, 2, 3, 4], 3: [1, 2, 3, 2], 4: [1, 2, 3, 3], 5: [
 
 # numbers written in the guidance lines, checked against the sheets
 assert len(REC['board']['f2'][0][3]['items']) == 19
-assert abs(SP['x4']['vals']['B6'] - SP['x4']['vals']['J11'] - 195) < 1e-9 and SP['f1']['vals']['L8'] == -64000
+assert abs(SP['x4']['vals']['B6'] - SP['x4']['vals']['J11'] - 195) < 1e-9 and SP['f1']['vals']['L9'] == -64000
 assert SP['f5']['vals']['C9'] == 80 and SP['f5']['vals']['C10'] == 1.6 and SP['x5c']['vals']['B14'] == 150
 
 # ---------------------------------------------------------------- the three documents
@@ -408,7 +414,7 @@ table.tbl2{width:100%;border-collapse:collapse;font-size:10.6pt}
 .sh{display:flex;flex-wrap:wrap;gap:3mm;align-items:flex-start;margin:1.2mm 0 1.6mm;break-inside:avoid}.stk{display:flex;flex-direction:column;gap:2mm}
 table.xs{border-collapse:collapse;font-size:9.6pt;line-height:1.16;break-inside:avoid;background:#fff}
 .xs td,.xs th{border:.2mm solid #c9cfdb;padding:.45mm 1.5mm}.xs th.cn,.xs td.rn{background:#e9ecf2;color:#5d6a86;font-weight:400;font-size:8pt;text-align:center;padding:.2mm 1mm}
-.xs .hd{background:var(--navy);color:#fff;font-weight:700}.xs td.hd{border:.2mm solid #c9cfdb;border-radius:0}.xs .b{font-weight:700}.xs .sv{background:#dcf5e6}.xs .sv0{background:#f4f6fa}.xs .num{text-align:left}
+.xs .hd{background:var(--navy);color:#fff;font-weight:700}.xs td.hd{border:.2mm solid #c9cfdb;border-radius:0}.xs .b{font-weight:700}.xs td.gh{font-weight:700}.xs .sv{background:#dcf5e6}.xs .sv0{background:#f4f6fa}.xs .num{text-align:left}
 .wide table.xs{font-size:8pt;width:100%}.wide .xs td{padding:.45mm .7mm}.wide .xs td:nth-child(2){white-space:nowrap}
 table.st{width:100%;border-collapse:collapse;font-size:10.6pt;line-height:1.2;margin:1mm 0 1.4mm}
 .st th{background:var(--navy);color:#fff;text-align:right;padding:.5mm 1.6mm}.st td{border:.2mm solid var(--line);padding:.55mm 1.6mm;vertical-align:middle}

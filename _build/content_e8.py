@@ -89,6 +89,7 @@ def BOARD(sid, q, h, cfg, spec):
     r = _xsheet(sid, spec['task'], {}, spec['sol'], spec['widths'], spec['head'], fmt=spec['fmt'], given=given, title=h, xtitle=spec['x'], qtext=spec.get('qtext'), steps=None)
     XSPECS[-1]['text'] = txt
     if spec.get('merge'): XSPECS[-1]['merge'] = spec['merge']
+    if sid == 'f1': XSPECS[-1]['look'] = {'A1': NAVY, 'A2': NAVY, **{c: C_AS for c in ('B1', 'B2', 'C2', 'D2', 'E2')}, **{c: C_LI for c in ('F1', 'F2', 'G2', 'H2')}, **{c: C_EQ for c in ('I1', 'I2', 'J2')}, 'K2': C_PL, 'L2': C_PL, 'M1': SLATE, 'M2': SLATE}
     if MODE == 'pdf':
         if sid in ('f1', 'f2', 'f4'): r = r.replace('class="tbl2 xlp"', 'class="tbl2 xlp xwide"')
         S(sid, h, h, r, kick=f'חלק {CUR[0]} · לוח', cls='qslide'); return
