@@ -1,4 +1,52 @@
 /* meeting 6 only: the studio funding bars, the interest cushion, grouped columns, DuPont factors, the pocket card */
+/* ==== motion (deck_l8.js): start ==== */
+/* one short entrance on the cover and on the part openers, no endless loops */
+.s1 .orb{animation:orb8 1.2s cubic-bezier(.2,.8,.2,1) both}@keyframes orb8{from{opacity:0;transform:translateY(36px) scale(.86)}}
+.slide.on .pd-num{animation:num8 .9s cubic-bezier(.2,.8,.2,1) both}@keyframes num8{from{opacity:0;transform:translateX(-46px)}}
+.slide.on .pd-art{animation:art8 .6s .25s cubic-bezier(.2,.8,.2,1) both}@keyframes art8{from{opacity:0;transform:scale(.88)}}
+/* the step cells of a sheet: the staircase of meeting 7 has the same class name, and its look must not reach the cells */
+.xl .xl-g td.stp{display:table-cell;vertical-align:middle;box-sizing:border-box;border-radius:0;transition:none;transform:none;cursor:cell}
+/* the layer above the slide */
+.mo8{position:absolute;inset:0;z-index:60;pointer-events:none;overflow:hidden;direction:ltr;contain:layout style}
+.mo8 .rg8,.dg8.rg8{position:absolute;box-sizing:border-box;border:3px solid var(--c);border-radius:7px;z-index:1}
+.dg8.rg8{pointer-events:none;z-index:59;display:none}
+.mo8 .rg8.tgt{border-style:solid;box-shadow:0 0 0 4px rgba(255,255,255,.75)}
+.mo8 .rg8.grp::before,.dg8.grp::before,.mo8 .rg8.in::before,.mo8 .rg8.th::before,.mo8 .rg8.sd8::before{content:"";position:absolute;inset:0;background:var(--c);opacity:.13;border-radius:4px}
+.mo8 .rg8.in::before{opacity:.24}.mo8 .rg8.th{border-width:2px}.mo8 .rg8.sd8{border-width:2.5px}.mo8 .rg8.dash{border-style:dashed}.mo8 .rg8.big{border-width:5px;border-radius:16px}
+.mo8 .fly8{left:0;top:0;z-index:5;font:700 18px/1.1 Rubik,Heebo,sans-serif;padding:7px 12px;border-radius:10px;box-shadow:0 8px 16px rgba(16,28,60,.3);background:#1b2d55;will-change:transform,opacity;transform:translate(-400px,-400px)}
+.mo8 .fly8.v9,.mo8 .cb8 .v8{font:700 18px/1.1 Rubik,Heebo,sans-serif;padding:4px 9px;border-radius:8px}
+.mo8 .fly8.v9{box-shadow:0 5px 11px rgba(16,28,60,.28)}
+.mo8 .fly8.sm8{font-size:16px;padding:4px 8px;border-radius:8px;z-index:4;box-shadow:0 4px 9px rgba(16,28,60,.25)}
+.mo8 .fly8.dot8{width:14px;height:14px;padding:0;border-radius:50%;z-index:4;box-shadow:0 0 0 4px rgba(255,255,255,.7)}
+.fly8.tl8{display:flex;align-items:center;gap:10px;direction:rtl;font:600 16.5px/1.1 Rubik,Heebo,sans-serif}.fly8.tl8 b{direction:ltr;font-weight:800;font-size:18px}.fly8.tl8 em{font-style:normal;font-weight:700;font-size:16px;background:rgba(255,255,255,.24);border-radius:6px;padding:2px 7px}
+.fx8{display:inline-grid;justify-items:center}.fx8>.fc8{grid-area:1/1}.fx8>.fc8.b{opacity:0}
+/* the calculation, worked out beside its cell */
+.mo8 .cb8{position:absolute;left:0;top:0;z-index:3;display:flex;align-items:center;gap:7px;white-space:nowrap;background:#fff;border:2.5px solid #1b2d55;border-radius:14px;padding:9px 13px;box-shadow:0 14px 30px rgba(16,28,60,.3);color:#1b2d55}
+.mo8 .cb8 .v8{margin:0;color:#fff;background:#1a5fb4;display:inline-block}.mo8 .cb8 .v8.sub{background:#c4421f}.mo8 .cb8 .v8.den{background:#a86703}.mo8 .cb8 .v8.rs8{background:#137a3e}
+.mo8 .cb8 .v8.gh8{background:#f3f5fb;color:transparent;box-shadow:inset 0 0 0 2px #b4bfd6}
+.mo8 .cb8 .o8{font:700 21px/1 Rubik,Heebo,sans-serif}.mo8 .cb8 .k8{font:700 19px/1 Rubik,Heebo,sans-serif}
+.mo8 .fr8{display:flex;flex-direction:column;align-items:stretch;gap:5px}.mo8 .nu8,.mo8 .de8{display:flex;align-items:center;justify-content:center;gap:6px}.mo8 .br8{height:3px;border-radius:2px;background:#1b2d55}
+.mo8 .tg9{position:absolute;left:0;top:0;z-index:4;font:700 17px/1.1 Rubik,Heebo,sans-serif;background:#fff;color:var(--c);border:2.5px solid var(--c);border-radius:9px;padding:3px 11px;white-space:nowrap;box-shadow:0 5px 12px rgba(16,28,60,.22)}
+.mo8 .tg9.ok9{background:var(--c);color:#fff}.mo8 .tg9.eq9{border-color:transparent;box-shadow:none;background:transparent;font-size:24px;padding:0 4px}.mo8 .fly8.eq8x{font-size:24px;padding:3px 13px;will-change:auto}
+/* the explanation appears when the number has landed */
+.fb8,.xl-fb{transition:opacity .22s}.fb8.sh8,.xl-fb.sh8{opacity:0;transition:none}
+/* the last explanation stays above the line that closes the board */
+.fb8 .ls8{padding-bottom:3px;margin-bottom:3px;border-bottom:1px solid rgba(19,122,62,.25)}
+/* an open answer: the marking scheme is announced, and named only once it is uncovered */
+.ow8.wait8 .oh8>b:not(.wt8),.ow8:not(.wait8) .wt8{display:none}
+/* the groups that wait for an answer are framed, without blinking */
+.flyb .xl-g td.t8{animation:none;box-shadow:inset 0 0 0 2px #1a73e87a}
+/* while a value is in the air, the frame of the selected cell waits with it */
+.air8 .xl-g td.act{outline-color:transparent}.air8 .xl-g th.hs{background:#f3f3f3;color:#444}.air8 .xl-fh{display:none}
+/* the pace, on the boards and on the sheets */
+.bar8 .spd8.on,.xl-tools .spd8.on{background:#fff1cf;border-color:#d9981e;color:#6b4700}
+/* sources against uses, on one scale */
+#f5b .xl-wrap{position:relative}.pl8{position:absolute;z-index:3;display:flex;flex-direction:column;gap:3px;pointer-events:none}
+.pl8>div{flex:1;min-height:0;display:flex;direction:rtl;background:repeating-linear-gradient(90deg,#eef0f6 0 6px,#f8f9fc 6px 12px);border-radius:6px;overflow:hidden}
+.pl8 i{box-sizing:border-box;height:100%;display:grid;place-items:center;font:700 15.5px/1 Rubik,Heebo,sans-serif;color:#fff;border-left:2px solid #fff;overflow:hidden}.pl8 i.new8{animation:pl8 .5s cubic-bezier(.3,.05,.3,1) both;transform-origin:right}@keyframes pl8{from{transform:scaleX(0)}}
+@media print{.mo8,.spd8,.wt8{display:none!important}.ow8.wait8 .oh8>b:not(.wt8){display:inline}.fb8.sh8,.xl-fb.sh8{opacity:1}}
+@media (prefers-reduced-motion:reduce){.s1 .orb,.slide.on .pd-num,.slide.on .pd-art,.pl8 i.new8{animation:none}}
+/* ==== motion: end ==== */
 .fbc{padding:14px 18px}.fbc.k1{border-top:6px solid #0f9d90}.fbc.k2{border-top:6px solid #c4421f}
 .fb-h{display:flex;align-items:center;gap:10px}.fb-i{font-size:40px;line-height:1}.fb-h b{font-size:30px}.fb-h em{font-style:normal;font-size:19px;color:#5d6a86;font-weight:700}
 .fb-a{display:flex;justify-content:space-between;align-items:center;margin:10px 0 4px;background:#eef2fb;border-radius:10px;padding:8px 14px;font-size:21px;font-weight:700}
@@ -28,71 +76,187 @@
 .dp-eq{font-size:22px;font-weight:700;line-height:1.4}
 .pk6{width:100%}.pk6 td,.pk6 th{font-size:19px;padding:6px 10px}.pk6 td:nth-child(2){font-size:17px}
 .lrn6 td{font-size:18px;padding:5px 9px}.lrn6 th{font-size:19px}
-/* open questions (meeting 8 review, 21.12.2026) */
-/* ---- five big questions (21.12.2026) ---- */
-.strip8{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:16px}
-.strip8>b{background:var(--qc);color:#fff;border-radius:9px;padding:4px 12px;font-size:16.5px;white-space:nowrap}
-.strip8 button{font:600 16px/1.1 Rubik,Heebo,sans-serif;border:1.5px solid #d9d2c3;background:#fff;color:#33415f;border-radius:9px;padding:5px 11px;cursor:pointer;white-space:nowrap}
-.strip8 button:hover{border-color:var(--qc)}.strip8 button.on{border-color:var(--qc);color:var(--qc);background:#fff;box-shadow:inset 0 -3px 0 var(--qc)}
-.strip8 .qpop{margin-inline-start:auto;background:#fff7e0;border-color:#e0b75c;color:#6b4700}
-.slide.b8,.slide.x8,.slide.w8,.slide.q8{padding-top:22px}
-.slide.b8 h2,.slide.x8 h2,.slide.w8 h2,.slide.q8 h2,#s-env h2,#s-check h2{font-size:27px;margin-bottom:6px}
-.slide.b8 .kick,.slide.x8 .kick,.slide.w8 .kick,.slide.q8 .kick{margin-bottom:0;font-size:16px}
-/* the question sheet */
-.qsheet{background:#fff;border-radius:16px;border:1.5px solid #e3dccb;border-top:7px solid var(--qc);padding:10px 20px 12px;box-shadow:0 8px 22px rgba(22,33,58,.08)}
-.qs-h{display:flex;gap:12px;align-items:center;margin-bottom:6px;flex-wrap:wrap}.qs-h b{font-size:22px;color:var(--qc)}.qs-h span{background:#f3f1ea;border-radius:8px;padding:2px 10px;font-size:16px;color:#4a5672}
-.qs-s p{font-size:18px;line-height:1.4;margin:0 0 6px}
-.qs-r{background:#f7f9ff;border-radius:12px;padding:8px 16px;margin-top:8px}.qs-r .ct{font-size:18px}
-.qs-r ol{list-style:hebrew;margin:2px 0 0;padding-inline-start:26px}.qs-r li{font-size:17.5px;line-height:1.35;margin:3px 0;font-weight:600}.qs-r li span{margin-inline-end:8px}.qs-r li i{font-style:normal;font-size:15.5px;background:#fff;border:1.5px solid var(--qc);color:var(--qc);border-radius:7px;padding:0 7px;white-space:nowrap}
+/* ---- five big questions (21.12.2026), redesigned 23.12.2026 ----
+   one system: --qc is the colour of the question (stage bar, sheet header of what is built, active row, main button);
+   navy = given data; yellow = a cell to fill; green = right; a dark line above a bold row = total */
+.qk1{--qc:#0b7a70;--ql:#e6f4f2}.qk2{--qc:#6d4df2;--ql:#efebff}.qk3{--qc:#c4421f;--ql:#fef1ed}.qk4{--qc:#965b00;--ql:#fbf0dc}.qk5{--qc:#1a5fb4;--ql:#e6effb}
+#s-env,#s-how,#s-check{--qc:#1b2d55;--ql:#e8edfc}
+/* small coral and grey text of the shell is too light for a weak projector */
+.slide:not(.dark) .kick,.slide:not(.dark) .ft b{color:#b83a18}.slide:not(.dark) .ft{color:#5d6a86}
+.ic8{width:18px;height:18px;vertical-align:-3.5px;margin-inline-end:6px;flex:none}
+.nw8{white-space:nowrap}
+/* the top line of a question slide: the stage bar */
+.kick:has(>span>.strip8){position:absolute;top:13px;left:56px;right:56px;margin:0;display:block;letter-spacing:0}.kick:has(>span>.strip8):before{display:none}.kick>span:has(>.strip8){display:block}
+.strip8{display:flex;align-items:center;gap:6px;margin:0;font-size:16px}
+.strip8>b{background:var(--qc);color:#fff;border-radius:9px;padding:7px 14px;font:800 17px/1.1 Rubik,Heebo,sans-serif;white-space:nowrap;margin-inline-end:4px}
+.strip8 button{font:600 16px/1.1 Rubik,Heebo,sans-serif;border:1.5px solid #cdd3e0;background:#fff;color:#2a3858;border-radius:9px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.strip8 button:hover{border-color:var(--qc);color:var(--qc)}.strip8 button.on{border-color:var(--qc);color:var(--qc);background:var(--ql,#fff);font-weight:800;box-shadow:inset 0 -3px 0 var(--qc)}
+.strip8 .qpop{margin-inline-start:auto;background:#fff;border-color:#1b2d55;color:#1b2d55;display:inline-flex;align-items:center;padding:5px 12px}
+.slide.b8,.slide.x8,.slide.w8,.slide.q8{padding-top:55px}
+.slide.b8 h2,.slide.x8 h2,.slide.w8 h2,.slide.q8 h2{font-size:29px;line-height:1.2;margin-bottom:6px}
+#s-env,#s-check{padding-top:24px}#s-env h2,#s-check h2{font-size:30px;margin-bottom:8px}
+
+/* ---------- the question sheet ---------- */
+.qsheet{position:relative;background:#fff;border-radius:16px;border:1.5px solid #dcd5c5;border-top:6px solid var(--qc);padding:12px 22px 14px;box-shadow:0 8px 22px rgba(22,33,58,.08)}
+.qs-h{display:flex;gap:10px;align-items:center;margin-bottom:8px;flex-wrap:wrap}.qs-h b{font-size:23px;color:var(--qc)}
+.qs-h>span{background:#eef1f8;border-radius:8px;padding:4px 12px;font-size:16.5px;line-height:1.25;color:#2a3858;font-weight:600}.qs-h>span:last-child{background:var(--qc);color:#fff}
+/* on the slide the name of the question is already the title, so the two tags move up to its line */
+.q8 .qs-h{position:absolute;top:-43px;left:0;margin:0}.q8 .qs-h b{display:none}
+.qs-s p{font-size:19px;line-height:1.42;margin:0 0 8px}
+.qs-r{background:var(--ql,#f3f6ff);border-radius:12px;padding:10px 18px 12px;margin-top:10px}.qs-r .ct{font-size:19px;color:var(--qc);margin-bottom:6px}
+.qs-r ol{list-style:none;counter-reset:rq;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:7px 34px}
+.qs-r li{counter-increment:rq;display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:start;font-size:18px;line-height:1.35;font-weight:500;margin:0}
+.qs-r li:before{content:counter(rq,hebrew);width:28px;height:28px;border-radius:50%;background:var(--qc);color:#fff;font-weight:800;font-size:17px;line-height:28px;text-align:center}
+.qs-r li>span{padding-top:2px}.qs-r li>i{font-style:normal;font-weight:700;font-size:16px;line-height:1.2;background:#fff;border:1.5px solid var(--qc);color:var(--qc);border-radius:8px;padding:3px 9px;white-space:nowrap}
 .qsheet .n{display:inline}
-.ev8{columns:2;column-gap:28px;margin:0;padding-inline-start:26px}.ev8 li{font-size:16.5px;line-height:1.32;margin:0 0 4px;break-inside:avoid}
-.two8{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.tri8{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
-table.dt8{width:100%;margin:0 0 8px}table.dt8 td,table.dt8 th{font-size:16.5px;padding:2px 10px;line-height:1.35}table.dt8 th{background:#1d2b53;color:#fff}table.dt8 td{text-align:center}table.dt8 td:first-child,table.dt8 th:first-child{text-align:right}
-.qs-b.wide{display:grid;grid-template-columns:2.5fr 1fr;gap:18px;align-items:start}.qs-b.wide .qs-r{margin-top:0}.qs-b.wide .qs-r li{margin:9px 0}
-/* the board */
+.ev8{list-style:none;counter-reset:ev;columns:2;column-gap:60px;column-rule:1.5px solid #d5dbe8;margin:0;padding:0}
+.ev8 li{counter-increment:ev;position:relative;padding-inline-start:36px;font-size:17.5px;line-height:1.36;margin:0 0 7px;break-inside:avoid}
+.ev8 li:before{content:counter(ev);position:absolute;right:0;top:0;width:26px;height:24px;border-radius:7px;background:#e8edfc;color:#1b2d55;font-weight:700;font-size:16px;line-height:24px;text-align:center}
+.two8{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.tri8{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+table.dt8{width:100%;margin:0 0 10px;border-radius:10px;font-variant-numeric:tabular-nums;border:1.5px solid #cfd6e6;border-collapse:separate;border-spacing:0}
+table.dt8 td,table.dt8 th{font-size:17.5px;padding:3px 12px;line-height:1.38;text-align:right}table.dt8 th{background:#1b2d55;color:#fff;white-space:nowrap;padding:4px 12px}
+table.dt8 td{border-bottom:1px solid #e1e5ee}table.dt8 tr:last-child td{border-bottom:0}table.dt8 td:not(:first-child){color:#0b3b8c;font-weight:500}
+table.dt8 td:first-child,table.dt8 th:first-child{text-align:right}
+table.dt8 tr:has(.tot8) td{background:#e8edfa;font-weight:700;border-top:1.5px solid #8b98b8}
+.ask8{display:inline-block;min-width:34px;text-align:center;background:#ffe98f;border:1.5px dashed #8a6200;border-radius:7px;color:#5c4100;line-height:1.1;padding:1px 8px}
+.qs-b.wide{display:grid;grid-template-columns:2.25fr 1fr;gap:20px;align-items:start}.qs-b.wide .qs-r{margin-top:0}.qs-b.wide .qs-r ol{grid-template-columns:1fr;gap:13px}
+.qs-b.wide .qs-r li{display:block;position:relative;padding-inline-start:38px}.qs-b.wide .qs-r li:before{position:absolute;right:0;top:0}.qs-b.wide .qs-r li>i{display:inline-block;margin-inline-start:8px;padding:2px 8px}
+.qk4 .qs-b.wide,.qq .qsheet[style*="#965b00"] .qs-b.wide{grid-template-columns:2.5fr 1fr;gap:16px}.qk4 .two8,.qq .qsheet[style*="#965b00"] .two8{grid-template-columns:max-content minmax(0,1fr);gap:14px}.qk4 table.dt8 td,.qk4 table.dt8 th{padding-inline:8px}.qk4 .two8>table.dt8 td{white-space:nowrap}
+.qk5 .qs-b.wide{grid-template-columns:1.62fr 1fr}.qk5 table.dt8 td{padding-block:7px}
+
+/* ---------- a sheet, on the boards and on the large slides ---------- */
+.b8 .xl-g,.x8 .xl-g{width:100%;table-layout:auto;font-variant-numeric:tabular-nums}
+.b8 .xl-g td,.x8 .xl-g td{border-color:#d9dde6}
+.b8 .xl-g th,.x8 .xl-g th{background:#eceef2;color:#3c465c;border-color:#c9ced9}.b8 .xl-g tr>th:first-child,.x8 .xl-g tr>th:first-child{min-width:27px;width:27px;padding:0 2px}.b8 .xl-g th.hs,.x8 .xl-g th.hs{background:#cfe3d7;color:#14532d}
+/* header fills are dark (navy: given; the question colour or a statement colour: to build), so their text is white */
+.xl-g td[style*="rgb(27, 45, 85)"],.xl-g td[style*="rgb(70, 83, 111)"],.xl-g td[style*="rgb(11, 122, 112)"],.xl-g td[style*="rgb(184, 58, 24)"],.xl-g td[style*="rgb(39, 68, 127)"],.xl-g td[style*="rgb(125, 90, 0)"],
+.xl-g td[style*="rgb(109, 77, 242)"],.xl-g td[style*="rgb(196, 66, 31)"],.xl-g td[style*="rgb(150, 91, 0)"],.xl-g td[style*="rgb(26, 95, 180)"],
+.xl-g td[style*="rgb(23, 113, 60)"],.xl-g td[style*="rgb(179, 71, 10)"],.xl-g td[style*="rgb(156, 28, 28)"]{color:#fff!important;border-color:rgba(255,255,255,.55)}
+.b8 .xl-g td.hd:empty,.x8 .xl-g td.hd:empty{background:#fff}
+.b8 .xl-g td.frz,.x8 .xl-g td.frz{box-shadow:none}
+/* given numbers are blue, results are black */
+.x8 .xl-g td.n:not(.tg){color:#0b3b8c;font-weight:500}
+.x8 .xl-g td.tg{background-color:#fff0a8;box-shadow:inset 0 0 0 1px #d9b43c;font-weight:500}
+.x8 .xl-g td.tg.n{background-color:#fffbe9}
+.x8 .xl-g td.tg.ok{background-color:#e0f4e6;box-shadow:inset 0 0 0 1px #6fbd8b}
+.x8 .xl-g td.tg.bad{background-color:#fde3e5;box-shadow:inset 0 0 0 2px #d2353f}
+.x8 .xl-g td.sel.tg:not(.ok){background-color:#eef3b4}
+/* totals */
+.xl-g td[style*="rgb(219, 227, 246)"],.x8 .xl-g td.tg[style*="font-weight: 700"],#f1 .xl-g tbody tr:nth-child(16) td{border-top:2px solid #46536f}
+
+/* ---------- the board ---------- */
 .flyb .xl-rib,.flyb .xl-tools{display:none}.flyb .xl-top{border-radius:8px 8px 0 0;padding:3px 6px}
-.flyb .xl-g td{cursor:pointer}.flyb .xl-g td,.x8 .xl-g td{font-size:16px;height:27px}.flyb .xl-g th,.x8 .xl-g th{font-size:15px;height:22px}
-.m-post .xl-g td,#f2 .xl-g td{font-size:15.5px;height:25px;padding:0 5px}
-#f2 .xl-top{display:none}#f2 .xl-wrap{border-top:1px solid #c8c8c8;border-radius:8px}#f2 .xl-g td{font-size:14.8px;height:22.5px;padding:0 4px}#f2 .fb8{padding:4px 12px;min-height:30px}
-#f3 .xl-g td{font-size:17px;height:26.5px}#f4 .xl-g td{font-size:17.5px;height:32px}#f5 .xl-g td{font-size:17.5px;height:33px}#f5b .xl-g td{font-size:18.5px;height:50px}
-#q4 .two8{grid-template-columns:1.45fr 1fr;gap:12px}#q4 table.dt8 td,#q4 table.dt8 th{padding:2px 6px;font-size:16px}
+.flyb .xl-g td{cursor:pointer}.flyb .xl-g td,.x8 .xl-g td{font-size:17px;height:29px}.flyb .xl-g th,.x8 .xl-g th{font-size:15px;height:21px}
+#f1 .xl-g td{font-size:15.5px;height:23px;padding:0 6px}#f1 .xl-g th{height:20px}
+#f2 .xl-top{display:none}#f2 .xl-wrap{border-top:1px solid #c8c8c8;border-radius:8px}#f2 .xl-g td{font-size:15.5px;height:23.8px;padding:0 4px;letter-spacing:-.1px}#f2 .fb8{padding:4px 12px;min-height:30px}
+#f3 .xl-g td{font-size:18px;height:30px}#f4 .xl-g td{font-size:18.5px;height:36px}#f5 .xl-g td{font-size:18px;height:38px}#f5b .xl-g td{font-size:19.5px;height:54px;padding:0 7px}
 .flyb .xl-g td.act{outline-width:2px}.flyb .xl-fh{display:none}
-.flyb td.s8{cursor:grab;color:#0b3b8c;font-weight:600}.flyb td.s8:hover{box-shadow:inset 0 0 0 2px #1a73e8}
-.flyb td.d8{color:#9aa3b5!important;font-weight:400;text-decoration:line-through;cursor:default}.flyb td.d8:hover{box-shadow:none}
-.flyb td.p8{box-shadow:inset 0 0 0 3px #ff6a4d!important;background-color:#fff1ec!important}
+/* the blocks of the sorting board stand apart: list, income statement, assets, sources */
+#f2 .xl-g tr>:nth-child(4),#f2 .xl-g tr>:nth-child(7),#f2 .xl-g tr>:nth-child(10){border-right:3px solid #46536f}
+.flyb td.s8{cursor:grab;color:#0b3b8c;font-weight:600}.flyb td.s8:hover{box-shadow:inset 0 0 0 2px var(--qc)}
+.flyb td.d8{color:#69738a!important;font-weight:400;text-decoration:line-through;text-decoration-color:#9aa3b5!important;cursor:default}.flyb td.d8:hover{box-shadow:none}
+.flyb td.p8{box-shadow:inset 0 0 0 3px var(--qc)!important;background:var(--ql)!important}
 .flyb td.t8{animation:t8 1.1s ease-in-out infinite alternate}@keyframes t8{from{box-shadow:inset 0 0 0 1px #1a73e866}to{box-shadow:inset 0 0 0 2px #1a73e8}}
-.flyb td.a8{background-color:#fff6d6!important;box-shadow:inset 0 2px 0 #e8b23a,inset 0 -2px 0 #e8b23a}
+.flyb td.a8{background:#fff0a8!important;box-shadow:inset 0 2px 0 #d9a21b,inset 0 -2px 0 #d9a21b}
+.flyb td.a8:nth-child(2){background:var(--qc)!important;color:#fff;font-weight:700;box-shadow:none}
 .flyb td.no8c{animation:no8 .45s}@keyframes no8{25%{transform:translateX(6px)}50%{transform:translateX(-6px)}75%{transform:translateX(4px)}}
 .xl-g td.land8{animation:land8 .65s}@keyframes land8{0%{box-shadow:inset 0 0 0 4px #ffb020;background-color:#ffe08a}100%{box-shadow:inset 0 0 0 0 #ffb020}}
 .fly8{position:absolute;left:0;top:0;z-index:60;color:#fff;font:700 18px/1 Rubik,Heebo,sans-serif;direction:ltr;padding:8px 13px;border-radius:11px;box-shadow:0 10px 24px rgba(16,28,60,.35);pointer-events:none;white-space:nowrap;background:#1a73e8}
-.txc{background:#fffdf6;border:1.5px solid #ecd9a8;border-radius:12px;padding:6px 14px;margin-bottom:7px}
-.tt8{font-size:18px;line-height:1.35}.ch8{display:flex;gap:8px;align-items:center;margin-top:5px}
-.cp8{font:800 18px/1 Rubik,Heebo,sans-serif;direction:ltr;color:#fff;background:var(--cc);border:3px solid transparent;border-radius:11px;padding:7px 14px;cursor:pointer;transition:transform .15s}.cp8:hover{transform:translateY(-2px)}.cp8.on{border-color:#16213a;transform:scale(1.08)}.cp8.off{opacity:.28;cursor:default;transform:none}
-.sg8{display:inline-flex;margin-inline-start:18px;border:1.5px solid #c9cfdd;border-radius:10px;overflow:hidden}.sg8 button{font:700 16px/1 Rubik,Heebo,sans-serif;border:0;background:#fff;padding:9px 14px;cursor:pointer;color:#33415f}.sg8 button.on{background:#16213a;color:#fff}
-.no8{font:600 16px/1 Rubik,Heebo,sans-serif;border:1.5px dashed #8a93aa;background:#fff;border-radius:10px;padding:8px 13px;cursor:pointer;color:#33415f;margin-inline-start:auto}
-.bar8{display:flex;gap:8px;align-items:center;margin-top:7px}.bar8 button{font:600 16px/1 Rubik,Heebo,sans-serif;border:1.5px solid #c9cfdd;background:#fff;border-radius:10px;padding:8px 13px;cursor:pointer;color:#33415f}.bar8 button:hover{border-color:#1a73e8}.bar8 .nx8{background:#1b2d55;border-color:#1b2d55;color:#fff}
-.pg8{flex:1;height:9px;border-radius:6px;background:#e6e9f2;overflow:hidden}.pg8 i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0f9d90,#58e0cf);transition:width .4s}.cnt8{font-size:16px;color:#4a5672;white-space:nowrap}
-.fb8{margin-top:6px;font-size:17.5px;line-height:1.35;background:#eef2ff;border-right:4px solid #1b2d55;border-radius:9px;padding:6px 12px;min-height:36px}.fb8.ok{background:#e3f6ea;border-color:#25a65f}.fb8.bad{background:#fdecea;border-color:#e0454f}
+/* the card of the current transaction or calculation: the text on the right, the amounts on the left */
+.txc{display:flex;align-items:center;gap:8px 20px;background:#fff;border:1.5px solid #cdd3e0;border-right:6px solid var(--qc);border-radius:12px;padding:6px 14px;margin-bottom:7px;min-height:44px}
+.m-post .txc{min-height:60px;padding:4px 14px;margin-bottom:5px}.m-post .bar8{margin-top:5px}.m-post .fb8{margin-top:5px;padding:4px 12px;min-height:32px}
+.tt8{font-size:18.5px;line-height:1.35;flex:1;min-width:0}.tt8 b:first-child{color:var(--qc)}.ch8{display:flex;gap:8px;align-items:center;flex:none}
+.cp8{font:800 19px/1 Rubik,Heebo,sans-serif;direction:ltr;color:#fff;background:var(--cc);border:3px solid transparent;border-radius:11px;padding:8px 13px;cursor:pointer;transition:transform .15s}.cp8:hover{transform:translateY(-2px)}.cp8.on{border-color:#16213a;box-shadow:0 0 0 2px #fff inset;transform:scale(1.08)}.cp8.off{opacity:.3;cursor:default;transform:none}
+.sg8{display:inline-flex;margin-inline-start:8px;border:1.5px solid #8a93aa;border-radius:10px;overflow:hidden}.sg8 button{font:700 16.5px/1 Rubik,Heebo,sans-serif;border:0;background:#fff;padding:9px 12px;cursor:pointer;color:#2a3858}.sg8 button.on{background:#1b2d55;color:#fff}
+.no8{font:600 16px/1 Rubik,Heebo,sans-serif;border:1.5px dashed #69738a;background:#fff;border-radius:10px;padding:9px 12px;cursor:pointer;color:#2a3858}
+.bar8{display:flex;gap:8px;align-items:center;margin-top:7px}.bar8 button{font:600 16px/1 Rubik,Heebo,sans-serif;border:1.5px solid #aeb6c9;background:#fff;border-radius:10px;padding:8px 13px;cursor:pointer;color:#2a3858;display:inline-flex;align-items:center}.bar8 .ic8{width:15px;height:15px}.bar8 button:hover{border-color:var(--qc)}
+.bar8 .nx8,.x8 .xl-tools button.xl-st{background:var(--qc);border-color:var(--qc);color:#fff}.bar8 .nx8{font-weight:800;padding:8px 18px}
+.pg8{flex:1;height:10px;border-radius:6px;background:#dde1ea;overflow:hidden}.pg8 i{display:block;height:100%;width:0;background:var(--qc);transition:width .4s}.cnt8{font-size:16.5px;font-weight:600;color:#2a3858;white-space:nowrap}
+.fb8{margin-top:6px;font-size:18px;line-height:1.35;background:#e8edfc;border-right:5px solid #1b2d55;border-radius:9px;padding:5px 12px;min-height:34px}.fb8.ok{background:#dcf3e4;border-color:#17713c}.fb8.bad{background:#fde3e1;border-color:#c22e37}
 .bal8 .xl-wrap{animation:bal8 .7s}@keyframes bal8{30%{box-shadow:0 0 0 5px #25a65f88}}
-.peek{font:600 15.5px/1.15 Rubik,Heebo,sans-serif;border:1.5px solid #b9a5f2;background:#f5f1ff;color:#4527a0;border-radius:9px;padding:4px 10px;cursor:pointer;white-space:nowrap}.peek:hover{background:#6d4df2;color:#fff}
-/* overlay */
+.peek{font:600 15.5px/1.15 Rubik,Heebo,sans-serif;border:1.5px solid #a893ee;background:#f5f1ff;color:#4527a0;border-radius:9px;padding:4px 10px;cursor:pointer;white-space:nowrap}.peek:hover{background:#6d4df2;color:#fff}
+
+/* ---------- overlay ---------- */
 .ov8{position:absolute;inset:0;z-index:80;background:rgba(10,18,40,.72);display:grid;place-items:center;animation:ov8 .2s}@keyframes ov8{from{opacity:0}}
 .ovb{position:relative;width:1130px;max-height:700px;overflow:auto;background:#fff;border-radius:18px;padding:14px 18px}.ovh{display:flex;gap:14px;align-items:center;font-size:18px;margin:0 0 8px;padding-inline-end:110px}.ovh b{background:#4527a0;color:#fff;border-radius:9px;padding:3px 12px}.ovh a{color:#1a5fb4;font-weight:700;margin-inline-start:auto}
 .pk .ovb img{width:100%;display:block;border-radius:12px;border:1px solid #ddd}.ovx{position:absolute;left:14px;top:12px;font:700 16px/1 Rubik,Heebo,sans-serif;border:0;background:#16213a;color:#fff;border-radius:9px;padding:9px 13px;cursor:pointer;z-index:2}
-.qq .qsheet{border-width:0;border-top:7px solid var(--qc,#1b2d55);box-shadow:none;padding-top:34px}
-/* the envelope */
-.eq8{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.eq8 button{font:700 17.5px/1.2 Rubik,Heebo,sans-serif;border:2.5px solid var(--qc);background:#fff;color:var(--qc);border-radius:13px;padding:8px 8px;cursor:pointer;display:flex;gap:8px;align-items:center;justify-content:center;transition:.25s}.eq8 i{font-style:normal;background:var(--qc);color:#fff;border-radius:50%;width:27px;height:27px;display:grid;place-items:center;flex:none}.eq8 button.on{background:var(--qc);color:#fff}.eq8 button.on i{background:#fff;color:var(--qc)}
-.eo8{margin:7px 0;font-size:18px;background:#fff7e0;border-radius:9px;padding:5px 14px}
-.eg8{display:grid;gap:5px}.er8{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:center;background:#fff;border:1px solid #e6dfcf;border-radius:11px;padding:5px 10px}.er8>b{font-size:17px;color:#1d2b53}.er8>div{display:flex;flex-wrap:wrap;gap:5px}
-.tp8{display:inline-flex;gap:6px;align-items:center;font-size:15.5px;border-color:#d4d9e6;background:#f4f5f9;color:#77809a;transition:.35s;padding:3px 9px}.tp8 .dts{display:inline-flex;gap:2px}.tp8 .dts i{font:700 11.5px/17px Rubik,sans-serif;width:17px;height:17px;border-radius:50%;color:#fff;text-align:center;opacity:.35;transition:.35s}.tp8.lit{background:#fff;color:#16213a;border-color:#0f9d90;box-shadow:0 2px 7px rgba(15,157,144,.22)}.tp8.lit .dts i{opacity:1}.tp8.dim{opacity:.4}
-.how8{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.how8 .card{padding:14px}.how8 i{font-style:normal;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#1d2b53;color:#fff;font-weight:800;font-size:20px;margin-bottom:8px}.how8 b{font-size:20px;display:block;margin-bottom:5px}.how8 p{font-size:17px;line-height:1.4}
-/* open answers */
-.ow8{display:grid;grid-template-columns:5fr 6fr;gap:16px;align-items:start}.ol8 .card{padding:10px 16px}.ol8 .card p{font-size:17.5px;line-height:1.4;font-weight:600}.ol8 ol{margin:6px 0 0;padding-inline-start:22px;list-style:hebrew}.ol8 li{font-size:17px;line-height:1.35;margin:4px 0}
-.ow8 textarea{width:100%;height:235px;margin-top:10px;border:2px solid #c9cfdd;border-radius:12px;padding:10px 14px;font:17px/1.5 Rubik,Heebo,sans-serif;resize:none;background:repeating-linear-gradient(#fff,#fff 24.5px,#e9edf7 25.5px)}.ow8 textarea:focus{outline:0;border-color:#1a73e8}
-.oh8{display:flex;justify-content:space-between;align-items:center;font-size:17.5px;margin-bottom:6px}.os8{background:#1d2b53;color:#fff;border-radius:9px;padding:4px 12px;font-weight:700}
-.cr8{background:#fff;border:1.5px solid #dfe3ee;border-right:6px solid #0f9d90;border-radius:12px;padding:5px 13px;margin-bottom:5px}.cr8 label{display:flex;gap:9px;align-items:center;cursor:pointer}.cr8 input{width:20px;height:20px;accent-color:#0f9d90}.cr8 b{font-size:18px;color:#0b6e65}.cr8 label i{font-style:normal;font-size:15.5px;color:#4a5672;margin-inline-start:auto}.cr8 p{font-size:16.5px;line-height:1.36;margin:3px 0 5px}
-.fn8{font-size:16.5px;background:#fff7e0;border-radius:9px;padding:6px 14px;margin-top:6px}
-.tg8{display:flex;flex-wrap:wrap;gap:7px}.tk8{font:600 16.5px/1.2 Rubik,Heebo,sans-serif;border:2px solid #d4d9e6;background:#fff;color:#33415f;border-radius:11px;padding:7px 12px;cursor:pointer}.tk8 small{background:#eef0f6;border-radius:6px;padding:1px 7px;margin-inline-end:7px;font-size:14px}.tk8.yes{background:#e3f6ea;border-color:#25a65f}.tk8.rep{background:#fff0d2;border-color:#e8960c}
-.ko8{margin-top:12px;background:#f7f9ff;border-radius:12px;padding:10px 16px;font-size:18px;min-height:90px}.kl8{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
-.x8 .xl-rib{padding:1px 6px}.x8 .xl-top{padding:2px 6px}.x8 .tasktxt{font-size:17.5px;padding:5px 14px;margin-bottom:6px}.x8 .xlrow.solo{grid-template-columns:minmax(0,1fr)}.x8 .xlside{display:contents}.x8 .xl-fb{font-size:17px}
-@media print{.strip8,.bar8{display:none}}
+.qq .ovb{padding:0;width:1190px}.qq .qsheet{border-width:0;border-top:7px solid var(--qc,#1b2d55);box-shadow:none;padding-top:14px}.qq .qs-h{padding-inline-end:120px;min-height:34px}
+
+/* ---------- the envelope: a topic is an empty frame until a question covers it ---------- */
+.eq8{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.eq8 button{font:700 16.8px/1.15 Rubik,Heebo,sans-serif;white-space:nowrap;border:2.5px solid var(--qc);background:#fff;color:var(--qc);border-radius:12px;padding:7px 6px;cursor:pointer;display:flex;gap:8px;align-items:center;justify-content:center;transition:.25s}.eq8 i{font-style:normal;background:var(--qc);color:#fff;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;flex:none}.eq8 button.on{background:var(--qc);color:#fff}.eq8 button.on i{background:#fff;color:var(--qc)}
+.eo8{margin:8px 0;font-size:18.5px;line-height:1.35;background:#e8edfc;border-right:5px solid #1b2d55;border-radius:9px;padding:5px 14px}
+.eg8{background:#fff;border:1.5px solid #dcd5c5;border-radius:14px;padding:2px 16px}
+.er8{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center;padding:8px 0;border-bottom:1.5px solid #e6e9f1}.er8:last-child{border-bottom:0}.er8>b{font-size:18px;color:#1b2d55}.er8>div{display:flex;flex-wrap:wrap;gap:7px}
+.tp8{display:inline-flex;gap:7px;align-items:center;font-size:16px;line-height:1.15;border:1.5px dashed #9aa3b5;background:#fff;color:#46536f;transition:.35s;padding:3px 7px 3px 5px}.tp8 .dts{display:inline-flex;gap:3px}
+.tp8 .dts i{font:700 14.5px/18px Rubik,sans-serif;width:21px;height:21px;border-radius:50%;color:var(--dc);border:1.5px solid var(--dc);background:#fff;text-align:center;transition:.35s}
+.tp8.lit{background:#e8edfc;color:#101b38;border:1.5px solid #46536f}.tp8.lit .dts i{background:var(--dc);color:#fff}.tp8.dim{opacity:.45}.tp8:hover{background:#1b2d55;color:#fff}
+
+/* ---------- the five steps ---------- */
+.how8{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}.how8 .card{position:relative;padding:0 16px 18px;border:1.5px solid #dcd5c5;border-radius:16px;min-height:392px}
+.how8 .hwp{display:block;width:calc(100% + 32px);margin:0 -16px;height:136px;padding:14px 0 22px;background:#e8edfc;border-radius:15px 15px 0 0}
+.how8 i{font-style:normal;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#1b2d55;color:#fff;font-weight:800;font-size:23px;margin:-24px 0 10px;border:3px solid #fff;position:relative}
+.how8 b{font-size:22px;line-height:1.25;display:block;margin-bottom:8px;text-wrap:balance}.how8 p{font-size:20px;line-height:1.45}
+#s-how .band{font-size:20px;margin-top:14px}
+
+/* ---------- open answers: first a wide page to write on; the marking scheme takes its half only when it is revealed ---------- */
+/* the page has a fixed height, and the text box takes whatever the requirements, the results and the note leave */
+.ow8{display:grid;grid-template-columns:5fr 6fr;gap:18px;height:570px}.ol8{display:flex;flex-direction:column;min-height:0}.ol8>*{flex:none}.ol8>textarea{flex:1 1 0!important;min-height:96px}.or8{align-self:start}
+.ol8 .card{padding:12px 18px;border-top:6px solid var(--qc)}.ol8 .card p{font-size:18.5px;line-height:1.4;font-weight:700}.ol8 ol{margin:6px 0 0;padding:0;list-style:none;counter-reset:oa}
+.ol8 li{counter-increment:oa;position:relative;padding-inline-start:34px;font-size:17.5px;line-height:1.36;margin:6px 0}.ol8 li:before{content:counter(oa,hebrew);position:absolute;right:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--qc);color:#fff;font-weight:700;font-size:15.5px;line-height:24px;text-align:center}
+.ow8 textarea{display:block;width:100%;margin-top:10px;border:2px solid var(--qc);border-radius:12px;padding:6px 52px 0 16px;font:500 18px/30px Rubik,Heebo,sans-serif;color:#101b38;resize:none;background:linear-gradient(to left,transparent 38px,#f0a08c 38px,#f0a08c 39.5px,transparent 39.5px),repeating-linear-gradient(#fffef9 0 29px,#cfd8ec 29px 30px) 0 6px local,#fffef9}
+.ow8 textarea::placeholder{color:#5d6a86}.ow8 textarea:focus{outline:3px solid var(--ql);border-color:var(--qc)}
+.oh8{display:flex;justify-content:space-between;align-items:center;font-size:18px;margin-bottom:7px}.os8{background:#1b2d55;color:#fff;border-radius:9px;padding:5px 12px;font-weight:700}
+.cr8{background:#fff;border:1.5px solid #cdd3e0;border-right:6px solid var(--qc);border-radius:12px;padding:6px 14px 7px;margin-bottom:7px}.cr8 label{display:flex;gap:10px;align-items:center;cursor:pointer}.cr8 input{width:22px;height:22px;accent-color:var(--qc);flex:none}.cr8 b{font-size:18.5px;color:var(--qc)}.cr8 label i{font-style:normal;font-size:16px;font-weight:700;color:#2a3858;background:#eef1f8;border-radius:7px;padding:2px 9px;margin-inline-start:auto;white-space:nowrap}.cr8 p{font-size:17px;line-height:1.42;margin:0;display:inline}.cr8 label{margin-bottom:3px}.cr8 .peek{margin:3px 8px 0 0;vertical-align:middle}
+.cr8:has(input:checked){background:#e9f7ee;border-color:#6fbd8b;border-right-color:#17713c}
+.fn8{font-size:16px;line-height:1.4;background:#e8edfc;border-radius:9px;padding:6px 14px;margin:9px 0 0}
+@media screen{.ow8:not(:has(.cr8.show)){grid-template-columns:1fr}.ow8:not(:has(.cr8.show)) .or8{display:none}.ow8:not(:has(.cr8.show)) .ol8 .card p{font-size:21px}.ow8:not(:has(.cr8.show)) .ol8 li{font-size:19px;margin:7px 0}}
+
+/* ---------- what is left to repeat: the topics by meeting on the right, the personal list on the left ---------- */
+.chk8{display:grid;grid-template-columns:1fr 336px;gap:18px;align-items:stretch}
+.tg8{background:#fff;border:1.5px solid #dcd5c5;border-radius:14px;padding:2px 16px}
+.tr8{display:grid;grid-template-columns:78px 1fr;gap:12px;align-items:center;padding:8px 0;border-bottom:1.5px solid #e6e9f1}.tr8:last-child{border-bottom:0}.tr8>b{font-size:17.5px;color:#1b2d55}.tr8>div{display:flex;flex-wrap:wrap;gap:6px}
+.tk8{font:600 16px/1.2 Rubik,Heebo,sans-serif;border:1.5px solid #9aa3b5;background:#fff;color:#1b2d55;border-radius:9px;padding:4px 10px;cursor:pointer}.tk8 small{display:none}.tk8:hover{border-color:#1b2d55;background:#eef1f8}.tk8.yes{background:#d9f2e2;border-color:#17713c;color:#0d4a27}.tk8.rep{background:#ffe3b0;border-color:#965b00;color:#4a2d00}
+.ko8{background:#1b2d55;color:#fff;border-radius:14px;padding:16px 18px;font-size:19px;line-height:1.5;overflow:auto;max-height:570px}.ko8>div:first-child{font-size:17.5px;text-wrap:balance;font-weight:600;border-bottom:1.5px solid rgba(255,255,255,.3);padding-bottom:10px;margin-bottom:10px}.ko8>div:first-child b{font-size:24px;color:#ffd37a}
+.kl8{display:flex;flex-direction:column;gap:6px;align-items:stretch}.kl8 .peek{white-space:normal;text-align:right;line-height:1.3;padding:5px 10px}
+
+/* ---------- the large live sheet: the formula bar and the buttons share one line, so every row of the data is on screen ---------- */
+.x8 .sheet.xl{display:grid;grid-template-columns:minmax(0,1fr) auto}.x8 .xl-rib,.x8 .xl-wrap{grid-column:1/-1}.x8 .xl-top{grid-column:1;grid-row:2;padding:3px 6px;border-inline-end:0}.x8 .xl-tools{grid-column:2;grid-row:2;border-top:1px solid #c8c8c8;padding:3px 6px;flex-wrap:nowrap;background:#fff;border-inline-start:0}
+.x8 .xl-name{width:74px}.x8 .xl-bar{font-size:16.5px;padding:3px 8px}
+.x8 .xlrow.solo{row-gap:0}.x8 .xl-fb:not(:empty){margin-top:9px!important}.x8 .xl-rib{padding:1px 6px}.x8 .xl-rib button,.x8 .xl-rib select{font-size:15.5px}.x8 .tasktxt{font-size:18.5px;line-height:1.35;padding:5px 14px;margin-bottom:7px;border-right:6px solid var(--qc)}.x8 .xlrow.solo{grid-template-columns:minmax(0,1fr)}.x8 .xlside{display:contents}.x8 .xl-fb{font-size:18px;margin-top:0}.x8 .xl-step{background:var(--ql);border-right-color:var(--qc)}
+#x1 .xl-g td{font-size:16px;height:22.2px;line-height:1.2}#x2 .xl-g td,#x5a .xl-g td{font-size:18px;height:33px}#x3a .xl-g td{font-size:18.5px;height:36px}#x3b .xl-g td{font-size:17.5px;height:28px}#x3c .xl-g td{font-size:17.5px;height:29px}#x4 .xl-g td{font-size:16.5px;height:25.4px}#x5c .xl-g td{font-size:17.5px;height:27px}
+
+/* ---------- openers: the scene of the company ---------- */
+.pd-num{display:none}
+#p-1,#p-7{--qc:#1b2d55;--qb:#7fe3d6}#p-2{--qc:#0b7a70;--qb:#7fe3d6}#p-3{--qc:#6d4df2;--qb:#c6b9ff}#p-4{--qc:#c4421f;--qb:#ffb199}#p-5{--qc:#965b00;--qb:#ffd37a}#p-6{--qc:#1a5fb4;--qb:#a9cdff}
+.pd{padding:32px 64px 50px}
+.pd-in{max-width:none;width:690px}
+.pd-art{left:64px;top:128px;bottom:auto;transform:none;width:404px;gap:16px}
+.pd-ac{width:404px;height:404px;border-radius:30px;overflow:hidden;background:#f6f1e9;border:6px solid var(--qb);box-shadow:0 24px 50px rgba(0,0,0,.4)}.pd-ac svg{width:100%;height:100%;display:block}
+.pd-acap{font-size:24px;color:var(--qb)}
+.pd-h{font-size:58px;text-wrap:balance}.pd-q{font-size:26px;text-wrap:balance}.pd-box ul{font-size:24px}.pd-box>b{font-size:20px}
+.pq{display:table;font-size:30px;line-height:1;font-weight:800;color:#0f1b33;background:var(--qb);border-radius:12px;padding:9px 18px;margin:12px 0 14px}.pq i{display:none}.pq b{font-weight:800}
+
+/* ---------- the cover and the last slide ---------- */
+#s-title .orb{display:none}
+#s-title>div:nth-of-type(3){top:48px!important;width:1140px!important}#s-title h1{font-size:74px;line-height:1.1}#s-title h1>span{display:table}#s-title .sub{margin-top:12px!important;font-size:25px!important;max-width:none}
+#s-title .chipbar{margin-top:14px!important}#s-title>div:last-of-type{bottom:40px!important}
+.cv8{position:absolute;top:350px;right:0;width:1140px;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.cvc{display:flex;flex-direction:column;background:#fff;border-radius:18px;overflow:hidden;border-bottom:7px solid var(--qc);box-shadow:0 14px 30px rgba(0,0,0,.35)}.cvc svg{width:100%;aspect-ratio:1;display:block;margin:-14px 0 -20px}
+.cvc b{position:relative;background:#fff;display:flex;align-items:center;gap:9px;font-size:17px;line-height:1.2;color:#16213a;padding:9px 12px;min-height:52px}.cvc i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;background:var(--qc);color:#fff;display:grid;place-items:center;font-size:18px}
+.en8{position:absolute;left:-172px;top:0;width:404px;height:404px;border-radius:30px;overflow:hidden;border:6px solid #7fe3d6;box-shadow:0 24px 50px rgba(0,0,0,.4)}.en8 svg{width:100%;height:100%;display:block}
+#s-end>div{margin-top:116px!important}#s-end h1{max-width:690px;text-wrap:balance}#s-end .sub{max-width:690px!important;text-wrap:balance}
+/* the band of results between the requirements and the answer (w3, w5) */
+.nb8{position:relative;margin:9px 0 0;background:#fff;border:1.5px solid #cdd3e0;border-right:6px solid #17713c;border-radius:10px;padding:6px 46px 6px 12px;font-size:16px;line-height:1.42;font-weight:500;color:#1b2d55;font-variant-numeric:tabular-nums}
+.nb8:before{content:"";position:absolute;right:11px;top:9px;width:24px;height:20px;border-radius:4px;border:2px solid #17713c;background:linear-gradient(#17713c,#17713c) 0 0/100% 5px no-repeat,linear-gradient(90deg,transparent 45%,#17713c 45% 55%,transparent 55%),linear-gradient(transparent 58%,#17713c 58% 68%,transparent 68%)}
+.nb8 b{color:#0d4a27}.nb8+textarea,.ow8 .nb8+textarea{margin-top:9px}
+/* the instruction line of the last check */
+.ck8{margin:0 0 9px;font-size:18px;line-height:1.35;color:#2a3858;background:#e8edfc;border-right:5px solid #1b2d55;border-radius:9px;padding:5px 14px}
+@media print{.kick:has(>span>.strip8),.bar8{display:none}.ow8{height:auto}.x8 .xl-wrap{max-height:528px!important;overflow:hidden}.ol8>textarea{height:220px;flex:none!important}}
+/* the cells of the current step in a live sheet. deck_l7.css styles a button with the same class name, so everything it sets is taken back here */
+.xl-g td.stp{display:table-cell;vertical-align:middle;border-radius:0;transform:none;cursor:cell}
+.x8 .xl-g td.stp{background:var(--ql)!important;color:#101b38;box-shadow:inset 0 0 0 3px var(--qc);padding:0 6px;transition:none}
+
+/* links to the deciding slides of earlier meetings, on the title line of a big sheet */
+.x8 .xpk8{position:absolute;left:56px;top:62px;display:flex;gap:8px;z-index:3}.xpk8 .peek{margin:0;white-space:nowrap}
+.cp8{direction:rtl}
+@media print{.xpk8{display:none}}
