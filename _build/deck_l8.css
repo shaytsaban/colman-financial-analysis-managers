@@ -269,3 +269,8 @@ table.dt8 tr:has(.tot8) td{background:#e8edfa;font-weight:700;border-top:1.5px s
 .ol8>.tw8{position:relative;flex:1 1 0!important;min-height:96px;margin-top:10px;display:flex}.ow8 .tw8 textarea{margin:0;flex:1;height:auto}.nb8+.tw8{margin-top:9px}
 .jk8{position:absolute;left:4px;bottom:2px;width:min(330px,82%);height:auto;pointer-events:none;border-radius:0 0 0 10px;overflow:hidden}.tw8 textarea:not(:placeholder-shown)+.jk8{display:none}
 @media print{.jk8{display:none}.ol8>.tw8{height:220px;flex:none!important}}
+.jp8{position:absolute;left:52px;top:46px;width:352px;height:92px;z-index:6;pointer-events:none;visibility:hidden}
+#f2 .jp8{top:452px;left:84px}.slide:has(.fin8) .jp8{visibility:visible;animation:jp8 .55s 1.6s cubic-bezier(.2,1.5,.4,1) both}@keyframes jp8{from{opacity:0;transform:translateX(-120px) rotate(-6deg)}}
+@media (prefers-reduced-motion:reduce){.slide:has(.fin8) .jp8{animation:none}}@media print{.jp8{display:none}}
+.ex8{display:block;margin-top:22px;max-width:700px;background:rgba(255,255,255,.08);border:1.5px solid rgba(127,227,214,.55);border-radius:16px;padding:14px 18px;font-size:20px;line-height:1.45;color:#e6ecfb}.ex8 b{color:#7fe3d6}.ex8>span{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.ex8 a{background:#7fe3d6;color:#10203f;font-weight:700;font-size:18px;text-decoration:none;border-radius:10px;padding:7px 14px}.ex8 a:hover,.ex8 a:focus-visible{background:#fff}

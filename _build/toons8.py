@@ -140,3 +140,11 @@ def _peek8(q):
     F, L = {1: (_g(58, 62, .66, _peace(False), -4), ['הקופה מלאה!', 'רגע, זה הכסף של הבנק']), 2: (_g(58, 62, .66, _kiss(True), -4), ['חיפשתי את ההון העצמי', 'בקופה. הוא הפך לציוד']),
             3: (_g(58, 62, .66, _smile(), -4), ['25% יותר מכירות,', '0% יותר רווח. מוכר?']), 4: (_g(62, 40, .62, _tall(300, True, -100)), ['1.30 על הנייר? על הנייר', 'גם לי יש ראש']), 5: (_g(58, 62, .66, _yoel(False, True, True), -4), ['ואם אצרף לבקשה', 'קבנוס כביטחון?'])}[q]
     return '<svg class="jk8" viewBox="0 0 330 112" dir="ltr" aria-hidden="true">' + F + _side(224, 46, 204, L, 100, 62, 18) + '</svg>'
+
+# comic pauses: a figure comes in only after a sorting board is complete, in the corner that is free by then.
+# The rule (24.12.2026): after the effort and not during it, the joke is the concept, no data is covered, about one per question.
+def _pause8(i):
+    F, L = {'f1': (_g(56, 62, .66, _prof(), -2, True), ['נחתם חוזה, טרם סופק.', 'לא רושמים. גם לא בעיפרון']), 'f2': (_g(58, 64, .64, _kiss(True), -4), ['שילמו לי 8,000 מראש.', 'עכשיו אני חייבת פרקים']),
+            'f3': (_g(58, 62, .64, _yoel(False, True, True), -4), ['0.07 הוא לא סוכן חשאי.', 'הוא יחס המזומן']), 'f4': (_g(60, 40, .62, _tall(300, True, -100)), ['מעל 90 יום זה לא חוב.', 'זו מערכת יחסים']),
+            'f5b': (_g(58, 62, .66, _peace(False), -4), ['404 מקורות, 404 שימושים.', 'והדף דווקא נמצא'])}[i]
+    return '<svg class="jp8" viewBox="0 0 352 92" dir="ltr" aria-hidden="true"><rect x="2" y="2" width="348" height="88" rx="14" fill="#fff6dc" stroke="#2a2140" stroke-width="2.4"/><svg x="3" y="3" width="346" height="86" viewBox="0 0 346 86">' + F + _side(230, 43, 222, L, 100, 52, 17.5) + '</svg></svg>'

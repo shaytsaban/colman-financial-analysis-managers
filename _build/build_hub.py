@@ -427,6 +427,12 @@ page = f'''<!doctype html>
 <a class="lk x" href="materials/practice-8.xlsx" download><span class="e">📊</span><span><b>קובץ התרגול של מפגש 8 (Excel)</b><span class="d">חמש השאלות ב-{n(14)} גיליונות, כמו במבחן: הנתונים מלאים, והתאים הצהובים ריקים.</span></span></a>
 <a class="lk r" href="materials/practice-8-solutions.xlsx" download><span class="e">✅</span><span><b>קובץ הפתרונות של מפגש 8 (Excel)</b><span class="d">אותם גיליונות עם נוסחאות חיות. פותחים רק אחרי שפותרים.</span></span></a>
 </div></div>
+<div class="grp"><h5>4. שאלות לדוגמא בסגנון בחינה למחצית הראשונה של הקורס</h5>
+<p style="margin:0 0 10px">מי שלא התחבר לפתרון ההדרגתי במצגת, ורוצה לראות איך עונים בפועל, שאלון מול פתרון, יכול להיעזר בקבצים האלה. אלה בדיוק חמש השאלות של המצגת, מסודרות ברצף.</p><div class="links">
+<a class="lk s" href="materials/exam-style-questions.pdf" target="_blank" rel="noopener"><span class="e">📝</span><span><b>השאלון (PDF)</b><span class="d">חמש השאלות המלאות, עם הנתונים, הנדרש והניקוד.</span></span></a>
+<a class="lk r" href="materials/exam-style-solutions-short.pdf" target="_blank" rel="noopener"><span class="e">✅</span><span><b>פתרון קצר (PDF)</b><span class="d">מה שמצופה לראות בתשובה.</span></span></a>
+<a class="lk r" href="materials/exam-style-solutions-full.pdf" target="_blank" rel="noopener"><span class="e">🔎</span><span><b>פתרון מלא ומנומק (PDF)</b><span class="d">צעד אחר צעד, עם הסבר לכל מספר.</span></span></a>
+</div></div>
 </div>
 </div>
 {SOLVE8}
