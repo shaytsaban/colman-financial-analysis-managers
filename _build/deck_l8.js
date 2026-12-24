@@ -402,6 +402,8 @@ document.querySelectorAll('.src9').forEach(w=>{const cfg=JSON.parse(w.dataset.cf
  w.__s9={ORD,put,tryOn,choose,reset,left:()=>ORD.filter(k=>!done.has(k)).length,all:()=>{const f=window.__noFly;window.__noFly=true;put(ORD.slice());window.__noFly=f;}};reset();});
 /* the completed board, on demand */
 document.addEventListener('click',e=>{if(!e.target.closest('.brd9,.src9 [data-k="brd"]'))return;e.preventDefault();e.stopPropagation();const t=document.querySelector('.fl9');if(t)openOv(t.innerHTML,'bd9o');},true);
+/* the balance sheet balances: the comic pause comes in, in the empty cells under the assets */
+document.querySelectorAll('.hj8').forEach(p=>{const sl=p.closest('.slide'),h=sl.querySelector('.xlq .sheet'),api=h.__api,r1=api.render;api.render=()=>{r1();if(MO.on(h))return;const a=api.get('F16'),b=api.get('H16'),f=api.get('H14');sl.classList.toggle('bal9',a===250750&&b===250750&&typeof f==='number');};api.render();});
 /* the meaning of a ratio opens when its result is right */
 document.querySelectorAll('.rc9').forEach(r=>{const sl=r.closest('.slide'),h=sl.querySelector('.xlq .sheet'),api=h.__api,cs=[...r.children],r1=api.render;api.render=()=>{r1();if(MO.on(h))return;cs.forEach(c=>{const v=api.get(c.dataset.cell),w=+c.dataset.v,on=typeof v==='number'&&Math.abs(v-w)<1e-6*Math.max(1,w),was=c.classList.contains('op9');c.classList.toggle('op9',on);if(on&&!was&&!NOFLY()&&sl.classList.contains('on'))c.querySelector('.rm9').animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:420,easing:'ease-out'});});};api.render();});
 

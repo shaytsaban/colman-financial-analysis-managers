@@ -810,6 +810,7 @@ if MODE == 'deck':
             _n8 = iter(range(5)); _s['body'] = re.sub(r'<svg\b[^>]*>.*?</svg>', lambda m: _how(next(_n8)).replace('<svg ', '<svg class="hwp" ', 1), _s['body'], flags=re.S)
         if re.fullmatch(r'w[1-5]', _s['id']): _s['body'] = re.sub(r'(<textarea\b.*?</textarea>)', lambda m: '<div class="tw8">' + m.group(1) + _peek8(int(_s['id'][1])) + '</div>', _s['body'], flags=re.S)
         if _s['id'] in ('f1', 'f2', 'f3', 'f4', 'f5b'): _s['body'] += _pause8(_s['id'])
+        if _s['id'] == 'x1b': _s['body'] += _stripe8()
         if _s['id'] == 'f1b': _s['body'] = _s['body'].replace('<div class="lt9"></div>', '<div class="lc9">' + _lens8() + '</div><div class="lt9"></div>', 1)
         if _s['id'] == 's-check': _s['body'] = _s['body'].replace('<div class="ko8"></div>', '<div class="ko8"></div><div class="wv8">' + _wave() + '</div>')
     LMETA['next_t'] += '<span class="en8">' + _svg(TOONS['e8tvm']) + '</span>'

@@ -62,6 +62,22 @@ def _yoel(hand=True, kab=True, up=False):
             + _p('M-44 -16C-52 -44 -48 -62 -34 -70C-30 -86 -6 -92 10 -84C34 -92 56 -68 44 -16C42 -32 38 -42 28 -47C10 -42 -14 -44 -30 -52C-40 -42 -42 -30 -44 -16Z', hair) + _p('M10 -48q14 0 11 12q-3 6 -8 2', s=hair, w=4) + _hatch(['M-28 -68Q-6 -84 12 -74', 'M-26 -60Q0 -70 34 -62'], '#6d5a68', 3)
             + (_kab(-36, 44, .78, -22) if kab else '')
             + ((_p('M92 176C96 130 84 96 58 74L34 96C46 116 50 140 50 176Z', '#26242f') + _g(-13, -4, 1, _p('M30 92C20 66 28 44 36 18Q40 6 47 9Q52 12 49 24L53 14Q59 8 63 16L62 30Q70 28 69 38C70 62 66 82 54 100Z', _SK, w=3.2) + _p('M49 24L45 44M62 30L56 50', w=2.4))) if hand else ''))
+# striped sweater, big dark glasses, a wide smile, fingers laced under the chin (24.12.2026)
+def _hila(hands=True):
+    hair, hi, P1, P2 = '#241c22', '#6b5a66', '#ee86b7', '#45432f'
+    body = 'M-86 178C-92 122 -62 90 -18 82H18C62 90 92 122 86 178Z'
+    return (_p('M-46 -26C-56 -92 58 -92 50 -24C58 24 62 74 56 128L-54 128C-62 74 -56 24 -46 -26Z', hair)
+            + f'<clipPath id="hl8"><path d="{body}"/></clipPath>' + _p(body, P1) + f'<g clip-path="url(#hl8)">' + ''.join(_p(f'M-100 {y + 10}Q0 {y - 10} 100 {y + 10}', s=P2, w=17, x='style="stroke-linecap:butt"') for y in (112, 146, 180)) + '</g>' + _p(body, w=3.4)
+            + _p('M-17 46V80Q0 104 17 80V46Z', _SK, w=3) + _face(1)
+            + _p('M-29 -27Q-18 -35 -8 -29M8 -29Q18 -35 29 -27', s=hair, w=5) + f'<path d="M-38 -17H-3L-7 9L-26 11L-36 3Z M38 -17H3L7 9L26 11L36 3Z" fill="#e6f3ff"/>' + _eye(-19, -4, 1, 0, 7.6) + _eye(19, -4, 1, 0, 7.6) + _p('M-28 6Q-19 2 -10 6M10 6Q19 2 28 6', s=_SH, w=2.6)
+            + _p('M-38 -17L-6 -17Q-3 -17 -3 -13L-6 4Q-8 11 -16 11H-26Q-34 11 -36 3L-39 -13Q-39 -17 -38 -17Z', 'none', w=5.4) + _p('M38 -17L6 -17Q3 -17 3 -13L6 4Q8 11 16 11H26Q34 11 36 3L39 -13Q39 -17 38 -17Z', 'none', w=5.4)
+            + _p('M-4 -10Q0 -14 4 -10', w=4.6) + _p('M-38 -14L-43 -17M38 -14L43 -17', w=5) + _p('M-31 -11L-25 -13M11 -11L17 -13', s='#fff', w=3)
+            + _p('M1 8Q-6 19 4 21', s='#c98a6c', w=3) + _p('M-21 28Q0 34 21 26Q18 46 1 46Q-16 46 -21 28Z', '#fff', w=3.2) + _p('M-18 36Q1 42 18 34', w=1.6) + _p('M-10 31V44M1 32V46M12 30V43', s='#c9c3d6', w=1.3) + _p('M-26 25q2 4 4 4M26 23q-2 4 -4 4', w=2.6)
+            + _p('M0 -70C-44 -68 -54 -28 -51 20C-52 62 -56 96 -52 134C-41 100 -46 48 -42 4C-38 -26 -24 -44 0 -58Z', hair, s=hair, w=2) + _p('M-1 -60C-24 -46 -38 -26 -42 4C-46 48 -41 100 -52 136', w=3) + _p('M-2 -70C42 -68 55 -28 52 20C54 62 58 96 54 136C41 100 47 48 42 4C38 -26 22 -44 -2 -58Z', hair, s=hair, w=2) + _p('M-1 -60C22 -46 38 -26 42 4C47 48 41 100 54 138', w=3) + _p('M-1 -74V-59', s=hi, w=2)
+            + _hatch(['M-20 -52Q-44 -28 -47 8', 'M-51 44Q-53 80 -50 110', 'M18 -52Q43 -28 47 8', 'M52 44Q55 80 52 112'], hi, 2.4, .85)
+            + ((_p('M-78 176C-74 140 -52 112 -22 100L-10 120C-34 134 -46 152 -48 176Z', P1) + _p('M-66 146L-40 158M-50 122L-26 138', s=P2, w=13, x='style="stroke-linecap:butt"') + _p('M78 176C74 140 52 112 22 100L10 120C34 134 46 152 48 176Z', P1) + _p('M66 146L40 158M50 122L26 138', s=P2, w=13, x='style="stroke-linecap:butt"')
+                + _p('M-78 176C-74 140 -52 112 -22 100M-10 120C-34 134 -46 152 -48 176M78 176C74 140 52 112 22 100M10 120C34 134 46 152 48 176')
+                + _p('M-24 98C-26 84 -14 74 0 74C14 74 26 84 24 98C22 114 10 122 0 122C-10 122 -22 114 -24 98Z', _SK, w=3.2) + _p('M-15 83L8 103M-6 77L15 96M4 75L20 89M-20 92L0 111', w=2.6) + ''.join(f'<ellipse cx="{a}" cy="{b}" rx="4.6" ry="3" transform="rotate(42 {a} {b})" fill="#f3f0ff" stroke="{_K}" stroke-width="1.6"/>' for a, b in ((9, 106), (16, 99), (21, 91), (1, 113)))) if hands else ''))
 def _tall(h=250, phone=True, y0=-40):                      # always too tall for the frame: the head never gets in
     return (_p(f'M-78 {y0}C-92 40 -88 120 -84 {h}H84C88 120 92 40 78 {y0}Z', '#565765') + _p(f'M-26 {y0}Q0 {y0 + 34} 26 {y0}', w=3) + _hatch([f'M-54 {y0 + 70}Q-44 {y0 + 130} -52 {y0 + 190}', f'M50 {y0 + 60}Q40 {y0 + 130} 50 {y0 + 190}', f'M8 {y0 + 90}Q14 {y0 + 130} 6 {y0 + 180}'], '#8b8c9d', 3)
             + (_p('M-84 60C-112 100 -96 142 -46 132L-10 122L-16 98L-54 104C-62 92 -58 78 -52 66Z', '#4a4b58') + f'<rect x="-8" y="78" width="26" height="46" rx="5" transform="rotate(18 5 100)" fill="#1b2d55" stroke="{_K}" stroke-width="3"/>' + _p('M-18 98q-2 26 12 26q15 1 14 -12q9 -2 5 -10q7 -4 1 -10L-6 94Z', _SK, w=3) if phone else ''))
@@ -120,7 +136,7 @@ def _scene(k, say=True):
 TOONS.update({'e8env': _scene('env'), 'e8wri': _scene('wri'), 'e8tvm': _scene('tvm'), **{f'e8{k}': _scene(k) for k in ('kit', 'mic', 'std', 'bil', 'bnk')}, **{f'c8{k}': re.sub(r'<text\b.*?</text>', '', _scene(k, False)) for k in ('kit', 'mic', 'std', 'bil', 'bnk')}})   # the cover tiles carry no words: a number inside them would be wrapped by TX
 
 def _wave():
-    return ('<svg viewBox="0 0 520 300" dir="ltr" aria-hidden="true">' + _g(420, 60, .9, _tall(300, True, -120)) + _g(82, 150, .9, _peace(), -5) + _g(206, 132, .94, _kiss(), -3) + _g(322, 128, .98, _smile(), 6) + _g(446, 176, .92, _yoel(False, True, True), 3)
+    return ('<svg viewBox="0 0 520 300" dir="ltr" aria-hidden="true">' + _g(448, 60, .86, _tall(300, True, -120)) + _g(62, 140, .82, _peace(), -5) + _g(158, 122, .84, _kiss(), -3) + _g(356, 122, .86, _smile(), 5) + _g(257, 150, .9, _hila(), -4) + _g(462, 176, .86, _yoel(False, True, True), 3)
             + _p('M-10 268H530V310H-10Z', '#ffd37a') + '<text x="260" y="293" direction="rtl" text-anchor="middle" font-size="21" font-weight="800" fill="#2a2140">הוועדה מאשרת: מותר גם לחזור על הכול</text></svg>')
 # five small figures for the five steps of a big question
 def _how(i):
@@ -154,3 +170,7 @@ def _lens8():
     return ('<svg viewBox="0 0 300 374" preserveAspectRatio="xMidYMax slice" dir="ltr" aria-hidden="true">' + _bub(150, 62, 270, ['הסך אומר כמה.', 'השורות אומרות על מה'], 150, 150, 23)
             + _g(150, 226, 1.02, _yoel(False, False, True), -2) + _g(214, 268, 1, _p('M20 26L52 62', w=13) + _p('M20 26L52 62', s='#ff6a4d', w=7) + f'<circle cx="-4" cy="0" r="34" fill="#dff3ff" fill-opacity=".72" stroke="{_K}" stroke-width="6"/>' + _p('M-20 -13Q-10 -24 4 -22', s='#fff', w=5)) + _hand(258, 322, 1.25, -30)
             + _p('M-10 352H310V390H-10Z', '#ffd37a') + '</svg>')
+
+# the balance sheet is complete: the empty cells under the assets hold a sweater that balances too
+def _stripe8():
+    return '<svg class="hj8" viewBox="0 0 286 114" dir="ltr" aria-hidden="true">' + _g(48, 41, .43, _hila(), -5) + _side(188, 46, 192, ['פס לנכסים, פס למקורות.', 'גם הסוודר שלי מאוזן'], 88, 58, 16) + '</svg>'
