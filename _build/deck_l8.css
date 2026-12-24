@@ -260,3 +260,9 @@ table.dt8 tr:has(.tot8) td{background:#e8edfa;font-weight:700;border-top:1.5px s
 .x8 .xpk8{position:absolute;left:56px;top:62px;display:flex;gap:8px;z-index:3}.xpk8 .peek{margin:0;white-space:nowrap}
 .cp8{direction:rtl}
 @media print{.xpk8{display:none}}
+
+/* the cartoon cast (24.12.2026) */
+.how8 .hwp{padding:4px 0 14px}.chk8{position:relative}
+.wv8{position:absolute;left:0;bottom:0;width:var(--kow,340px);border-radius:0 0 14px 14px;overflow:hidden;line-height:0;pointer-events:none}.wv8 svg{width:100%;height:auto;display:block}
+.chk8:has(.ko8 .peek:nth-of-type(4)) .wv8{display:none}
+@media print{.wv8{display:none}}

@@ -664,12 +664,15 @@ if MODE == 'deck':
         'e8tvm': '<rect width="120" height="120" fill="#eaf0fd"/><rect y="98" width="120" height="22" fill="#d3def8"/><circle cx="60" cy="38" r="26" fill="#fff" stroke="#1b2d55" stroke-width="5"/><path d="M60 21v17l12 8" fill="none" stroke="#ff6a4d" stroke-width="4.400" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="38" r="3" fill="#1b2d55"/><path d="M60 16v3M60 57v3M38 38h3M79 38h3" stroke="#1b2d55" stroke-width="2.6"/>'
                  + ''.join(f'<ellipse cx="{x}" cy="{98 - i * 6}" rx="14" ry="5" fill="{"#ffd37a" if i % 2 == 0 else "#ffe1a1"}" stroke="#965b00" stroke-width="1.8"/>' for x, n in ((100, 2), (60, 4), (20, 7)) for i in range(n)) + '<path d="M6 110h108" stroke="#1b2d55" stroke-width="3" stroke-linecap="round"/>',
     })
+    exec(open(os.path.join(H, 'toons8.py'), encoding='utf8').read())   # the cartoon cast (24.12.2026) redraws the scenes
     _SC = {1: 'e8kit', 2: 'e8mic', 3: 'e8std', 4: 'e8bil', 5: 'e8bnk'}
+    _JK = {0: 'ועדת האשראי יצאה מהמעטפה. הראש של הבנקאי עדיין לא', 1: 'שתי אצבעות: מספר הלקוחות ששילמו בזמן', 2: 'פודקאסט ההון העצמי: המון אהבה, אפס מזומן',
+           3: 'הבקבוק הוורוד: הנכס הכי נזיל באולפן', 4: 'הבנקאי שוב נחתך מהתמונה. כמו מסגרת האשראי', 5: 'ביטחונות להלוואה: ארבעה ספרים וקבנוס אחד', 6: 'כותבים בעיפרון. הקבנוס הוא לא כלי כתיבה'}
     for _s in SL:
         # openers: the scene of the company, and the question number on its own line in the colour of the question
         if _s['kind'] == 'opener' and _s.get('art'):
             _q = _s['part'] - 1
-            _s['art'] = (_SC.get(_q) or {0: 'e8env', 6: 'e8wri'}[_q], _s['art'][1])
+            _s['art'] = (_SC.get(_q) or {0: 'e8env', 6: 'e8wri'}[_q], _JK[_q])
             _s['h'] = re.sub(r'^(שאלה )(\d)(:) ', r'<span class="pq">\1<b>\2</b><i>\3</i></span>', _s['h'])
         # every slide of a question carries its class (the colour), and its stage bar moves from the body to the top line of the slide
         _m = re.match(r'[qfxw](\d)', _s['id'])
@@ -679,5 +682,9 @@ if MODE == 'deck':
             if _b: _s['kick'] = _b.group(0); _s['body'] = _s['body'][_b.end():]
     # the cover: the title breaks where the sentence breaks, and the five companies stand under it
     LMETA['h1'] = (LMETA['h1'][0], LMETA['h1'][1].replace('ב-Excel', '<bdi class="nw8">ב-Excel</bdi>'))
-    LMETA['sub'] += '<span class="cv8">' + ''.join(f'<span class="cvc" style="--qc:{QCOL[_q]}">{_svg(TOONS[_SC[_q]])}<b><i>{_q}</i>{QN[_q]}</b></span>' for _q in QN) + '</span>'
+    LMETA['sub'] += '<span class="cv8">' + ''.join(f'<span class="cvc" style="--qc:{QCOL[_q]}">{_svg(TOONS[_SC[_q].replace('e8', 'c8')])}<b><i>{_q}</i>{QN[_q]}</b></span>' for _q in QN) + '</span>'
+    for _s in SL:
+        if _s['id'] == 's-how':
+            _n8 = iter(range(5)); _s['body'] = re.sub(r'<svg\b[^>]*>.*?</svg>', lambda m: _how(next(_n8)).replace('<svg ', '<svg class="hwp" ', 1), _s['body'], flags=re.S)
+        if _s['id'] == 's-check': _s['body'] = _s['body'].replace('<div class="ko8"></div>', '<div class="ko8"></div><div class="wv8">' + _wave() + '</div>')
     LMETA['next_t'] += '<span class="en8">' + _svg(TOONS['e8tvm']) + '</span>'
