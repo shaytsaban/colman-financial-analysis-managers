@@ -4,8 +4,8 @@ H = os.path.dirname(os.path.abspath(__file__))
 n = lambda s: f'<span class="n">{s}</span>'
 # the recordings of each meeting: (YouTube id or '' until it is uploaded, label)
 REC = {1: [('esIJkot7pak', 'חלק א׳: עד ההפסקה'), ('c-G8rGVlHvk', 'חלק ב׳: אחרי ההפסקה')], 2: [('xTjCtHV8bIE', 'השיעור המלא')], 3: [('YC2izhGAWrY', 'השיעור המלא')], 4: [('FtvLZXZig6k', 'השיעור המלא')], 5: [('UXwhRzXlJwQ', 'השיעור המלא')], 6: [('5RA5rbdL7vo', 'השיעור עד שקף 16. שקפים 17 עד 20 לא נקלטו')], 7: [('l0Vrj_Fqf88', 'השיעור המלא')],
-       # one lesson, split in two by a technical fault (Shay, 27.12.2026): both parts must stay; part 2 = bE7fAN8D8_g, put the id in once YouTube finishes it
-       8: [('l0tDV0Y-Kok', 'חלק א׳: שקפים 1 עד 3'), ('', 'חלק ב׳: שקפים 4 עד 11')]}
+       # one lesson, split in two by a technical fault (Shay, 27.12.2026): both parts must stay, in this order
+       8: [('l0tDV0Y-Kok', 'חלק א׳: שקפים 1 עד 3'), ('bE7fAN8D8_g', 'חלק ב׳: שקפים 4 עד 11')]}
 
 
 def rec(k, date='5.11.2026'):
