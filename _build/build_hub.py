@@ -3,7 +3,9 @@ import os, re
 H = os.path.dirname(os.path.abspath(__file__))
 n = lambda s: f'<span class="n">{s}</span>'
 # the recordings of each meeting: (YouTube id or '' until it is uploaded, label)
-REC = {1: [('esIJkot7pak', 'חלק א׳: עד ההפסקה'), ('c-G8rGVlHvk', 'חלק ב׳: אחרי ההפסקה')], 2: [('xTjCtHV8bIE', 'השיעור המלא')], 3: [('YC2izhGAWrY', 'השיעור המלא')], 4: [('FtvLZXZig6k', 'השיעור המלא')], 5: [('UXwhRzXlJwQ', 'השיעור המלא')], 6: [('5RA5rbdL7vo', 'השיעור עד שקף 16. שקפים 17 עד 20 לא נקלטו')], 7: [('l0Vrj_Fqf88', 'השיעור המלא')]}
+REC = {1: [('esIJkot7pak', 'חלק א׳: עד ההפסקה'), ('c-G8rGVlHvk', 'חלק ב׳: אחרי ההפסקה')], 2: [('xTjCtHV8bIE', 'השיעור המלא')], 3: [('YC2izhGAWrY', 'השיעור המלא')], 4: [('FtvLZXZig6k', 'השיעור המלא')], 5: [('UXwhRzXlJwQ', 'השיעור המלא')], 6: [('5RA5rbdL7vo', 'השיעור עד שקף 16. שקפים 17 עד 20 לא נקלטו')], 7: [('l0Vrj_Fqf88', 'השיעור המלא')],
+       # one lesson, split in two by a technical fault (Shay, 27.12.2026): both parts must stay; part 2 = bE7fAN8D8_g, put the id in once YouTube finishes it
+       8: [('l0tDV0Y-Kok', 'חלק א׳: שקפים 1 עד 3'), ('', 'חלק ב׳: שקפים 4 עד 11')]}
 
 
 def rec(k, date='5.11.2026'):
@@ -27,6 +29,15 @@ def apol6(a, b):
             f'<p>כדי שלא יחסר לכם דבר, הוספתי למצגת הסברים מפורטים מאוד ל<a href="lectures/lecture-6/presentation.html#s-col8">שקפים {n(a)} עד {n(b)}</a>, כולל אלה שלא נקלטו. '
             'בכל אחד מהם יש כפתור ״הסבר נוסף״, ובשאלות ההסבר עובר על כל תשובה. אותם הסברים מופיעים גם בסיכום השיעור.</p>'
             '<p>ואני כאן לכל שאלה, במייל: <a href="mailto:shay.tsaban@gmail.com">shay.tsaban@gmail.com</a>. שוב, מתנצל.</p></div>')
+
+
+def stop8(a, b, c):
+    """Where meeting 8 stopped, checked on the recording 27.12.2026: slide x1r, question 1 solved in numbers."""
+    return ('<div class="stop"><span class="st-n">' + str(a) + '</span><div><h4>לאן הגענו במפגש הזה</h4>'
+            f'<p>הגענו עד <a href="lectures/lecture-8/presentation.html#x1r"><b>שקף {n(a)}, ״שלושה יחסים: מה שואלים, איך מחשבים, ומה יצא״</b></a>. '
+            'פתרנו את החלק המספרי של שאלה 1: טבלת הזהות, דוח רווח והפסד, המאזן ושלושת היחסים.</p>'
+            f'<p>עוד לא הגענו לשאלות 2 עד 5, <a href="lectures/lecture-8/presentation.html#p-3">משקף {n(b)} ואילך</a>, ולא ל<a href="lectures/lecture-8/presentation.html#w1">״שאלה 1 במילים״, שקף {n(c)}</a>. כל השקפים נשארו במצגת, עם הפתרונות.</p>'
+            '<p class="st-r">ההקלטה נחצתה לשני חלקים בתחילת השיעור בגלל תקלה טכנית. שניהם כאן, לפי הסדר.</p></div></div>')
 
 
 def rec_wait(k, date):
@@ -106,7 +117,7 @@ SOLVE7 = solve(7, [
     ('חוברת: תרגיל 3-2', 'קובץ התרגילים של מפגש 7 (למטה בכרטיס)', 'אופק אלקטרוניקה: ימי לקוחות, מלאי וספקים, ומחזור המזומנים', 'הפתרונות של מפגש 7 בחוברת')],
     'במפגש 8: חזרה על כל החומר, בשאלות פתוחות.')
 SOLVE8 = solve(8, [
-    ('חמש השאלות הגדולות', 'מצגת מפגש 8. את כל 16 הגיליונות אפשר לפתור גם בקובץ התרגול של מפגש 8', 'כל החומר של מפגשים 1 עד 7, בשאלות פתוחות', 'התשובות בשקף, או קובץ הפתרונות של מפגש 8'),
+    ('חמש השאלות הגדולות', 'מצגת מפגש 8. את כל 17 הגיליונות אפשר לפתור גם בקובץ התרגול של מפגש 8', 'כל החומר של מפגשים 1 עד 7, בשאלות פתוחות', 'התשובות בשקף, או קובץ הפתרונות של מפגש 8'),
     ('מה שנתקעתם בו', 'התרגול העצמי והחוברת של אותו מפגש, בכרטיס שלו למעלה', 'השלמה לפי הנושא', 'קובצי הפתרונות של אותו מפגש')],
     'ממפגש 9 עוברים ליסודות המימון.')
 def bk(m):
@@ -128,6 +139,8 @@ css += '''
 .bkm .bkl{font-size:15.5px;color:var(--ink2);margin:-2px 0 8px}
 .apol{background:#fff4e5;border:2px solid #f0a33a;border-radius:14px;padding:14px 18px;margin:12px 0 4px;line-height:1.55}
 .apol h4{margin:0 0 6px;color:#9a4f00;font-size:17px}.apol p{margin:4px 0;font-size:15.5px}
+.stop{display:flex;gap:14px;align-items:flex-start;background:#e9f7f3;border:2px solid #0f7f6b;border-radius:14px;padding:14px 18px;margin:16px 0 4px;line-height:1.55}
+.stop h4{margin:0 0 4px;color:#0b5f50;font-size:17px}.stop p{margin:4px 0;font-size:15.5px}.stop a{color:#0b5f50;text-decoration:underline;text-underline-offset:3px}.stop .st-r{color:#4a5568}.st-n{flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:#0f7f6b;color:#fff;font-weight:800;font-size:23px}
 .apol.top{display:flex;gap:14px;align-items:flex-start;margin:16px 0 0}.apol.top .ic{font-size:28px}.apol.top h2{margin:0 0 4px;font-size:19px;color:#9a4f00}
 .slv{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.4;background:#fff;border-radius:10px;overflow:hidden}
 .slv th{background:#1b2d55;color:#fff;text-align:right;padding:6px 10px;font-weight:700}
@@ -415,7 +428,7 @@ page = f'''<!doctype html>
 <li>שנה מול שנה: ניתוח אופקי, שלושת יחסי הנזילות, ושלוש פעולות</li>
 <li>גיל החוב, אחוזי גבייה, יחס שוטף מציאותי וחוק מוסר תשלומים</li>
 <li>פגישה בבנק: חילוץ נתונים, מחזור המזומנים, מקורות ושימושים והמלצה</li>
-</ul></div>
+</ul>{stop8(sn(SL8, "x1r"), sn(SL8, "p-3"), sn(SL8, "w1"))}{rec(8, "24.12.2026")}</div>
 <div><h4>חומרי השיעור</h4>
 <div class="grp"><h5>1. בשיעור</h5><div class="links">
 <a class="lk p" href="lectures/lecture-8/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור</b><span class="d">{n(NS8)} שקפים: חמש שאלות גדולות, לוחות שבהם המספרים עוברים למקומם, גיליונות Excel חיים, וקישור לשקף המתאים מהמפגשים הקודמים.</span></span></a>
