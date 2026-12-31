@@ -120,7 +120,7 @@ class PB:
         # the result can be typed before the first click of the equation: the hint is the same equation in words
         lhs, cp = eq.rsplit('=', 1)[0], iter(caps)
         wd = re.sub(r'\(?-?\d[\d,.]*%?\)?', lambda m: next(cp), lhs).strip()
-        s.steps[b0].setdefault('ty', dict(q='כמה ' + TQ9[eq.replace('=  ', '= ')], v=res, n=len(how), h=wd))
+        s.steps[b0].setdefault('ty', dict(q='כמה '.replace('כ', 'בכ' if TQ9[eq.replace('=  ', '= ')][0] == '@' else 'כ', 1) + TQ9[eq.replace('=  ', '= ')].lstrip('@'), v=res, n=len(how), h=wd))
         return s.ring(x + tw(eq, z) - tw(res, z) / 2, y, res, z)
 
     def _caps(s, L, x0, y, eq, caps, z, cz=14.5):

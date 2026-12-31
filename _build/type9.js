@@ -13,7 +13,7 @@
   const first=()=>A.T.findIndex((_,i)=>!done(i));
   const next=()=>{const s=A.state();if(!s.left){lb.textContent='✔ הלוח הושלם';inp.disabled=true;return;}inp.disabled=false;
    if(sort){if(cur<0||cur>=A.T.length||done(cur))cur=first();if(cur<0)return;lb.innerHTML='⌨️ לאיזו קבוצה: <b></b>?';lb.querySelector('b').textContent=api.get(A.T[cur].lab);inp.placeholder='מקלידים את שם הקבוצה';}
-   else{lb.innerHTML='⌨️ הסכום או התא:';inp.placeholder='למשל 600 או B6';}};
+   else{lb.innerHTML='⌨️ הסכום או התא:';inp.placeholder='סכום, או כתובת של תא';}};
   f.addEventListener('submit',e=>{e.preventDefault();const v=inp.value.trim();if(!v)return;next();
    if(sort){const t=N(v),K=Object.keys(cfg.sections),k=K.find(k=>N(cfg.sections[k].name)===t||(AL[k]||[]).some(x=>N(x)===t));
     if(!k){const h=(HALF[t]||[]).filter(x=>K.includes(x));say(h.length?'<b>כמעט. צריך שם מלא:</b> '+h.map(x=>cfg.sections[x].name).join(', או ')+'?':'<b>אין בלוח קבוצה בשם הזה.</b> הקבוצות: '+K.map(x=>cfg.sections[x].name).join(', ')+'.','bad');inp.select();return;}
