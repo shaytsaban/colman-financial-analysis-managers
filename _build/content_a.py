@@ -6,7 +6,7 @@ COURSE = 'מימון וניתוח פיננסי למנהלים'
 INST = 'המסלול האקדמי של המכללה למנהל · בית הספר לתקשורת וניהול'
 SEM = 'סמסטר א׳ תשפ״ז'
 LESSON = globals().get('LESSON', 1)
-TOTAL_PARTS = {1: 4, 2: 4, 3: 5, 4: 6, 5: 4, 6: 3, 7: 5, 8: 7}[LESSON]
+TOTAL_PARTS = {1: 4, 2: 4, 3: 5, 4: 6, 5: 4, 6: 3, 7: 5, 8: 7, 9: 6}[LESSON]
 # per lesson: deck title, subtitle, chips, cover line and the next meeting. The meeting dates are not in the syllabus.
 LMETA = {
  1: dict(date='5.11.2026', h1=('חשבונאות פיננסית', 'ומידע לקבלת החלטות'), title='מבוא לחשבונאות פיננסית',
@@ -54,6 +54,11 @@ LMETA = {
  8: dict(date='24.12.2026', draft=False, autofit=True, h1=('חזרה ותרגול למבחן:', 'חמש שאלות גדולות ב-Excel'), title='חזרה ותרגול למבחן',
          sub='הנושאים של מפגשים 1 עד 7, בחמש שאלות פתוחות. קודם המספרים, ואחריהם ההסבר.', chip='שאלות פתוחות ב-Excel',
          cover='מעטפת הנושאים; מעסקאות לדוחות; מיון יתרות וחילוץ העודפים; שנה מול שנה; גיול, גבייה והחוק; פגישה בבנק; וההסברים הכתובים.',
+         next_h='יסודות המימון: ריבית וערך הזמן של הכסף', next_t='שקל היום שווה יותר משקל בעוד שנה. ריבית, ערך עתידי וערך נוכחי, ב-Excel.'),
+ # meeting 9 (31.12.2026): meeting 8 stopped at slide 11 (question 1 in numbers), so this deck starts at question 2 (content_e9.py)
+ 9: dict(date='31.12.2026', draft=False, autofit=True, h1=('חזרה ותרגול למבחן:', 'שאלות 2 עד 5'), title='חזרה ותרגול למבחן: שאלות 2 עד 5',
+         sub='ממשיכים מהמקום שבו עצרנו.', chip='שאלות פתוחות ב-Excel',
+         cover='ממשיכים משאלה 2: מיון יתרות וחילוץ העודפים; שנה מול שנה; גיול, גבייה והחוק; פגישה בבנק; וההסברים הכתובים. לכל שאלה תרשים זרימה, הגדרות, פתרון צעד אחר צעד וגיליון לפתרון עצמי.',
          next_h='יסודות המימון: ריבית וערך הזמן של הכסף', next_t='שקל היום שווה יותר משקל בעוד שנה. ריבית, ערך עתידי וערך נוכחי, ב-Excel.')}[LESSON]
 XSPECS = []        # every live sheet, in deck order: the practice workbooks are built from these
 SL = []            # every slide, in order
@@ -570,5 +575,6 @@ for _f in {1: ['content_l1a.py', 'content_l1d.py', 'content_l1e.py'], 2: ['conte
            4: ['content_l4o.py', 'content_l4x.py', 'content_l4t.py'], 5: ['content_x5.py', 'content_l5h.py', 'content_l5v.py', 'content_l5o.py', 'content_l5a.py', 'content_l5s.py'],
            6: ['content_x5.py', 'content_l5h.py', 'content_l5v.py', 'content_x6.py', 'content_l6o.py', 'content_l6c.py', 'content_l6s.py'],
            7: ['content_x5.py', 'content_l5h.py', 'content_l5v.py', 'content_x6.py', 'content_x7.py', 'content_l7o.py', 'content_l7d.py', 'content_l7g.py', 'content_l7t.py'],
-           8: ['content_x5.py', 'content_l5h.py', 'content_l5v.py', 'content_x6.py', 'content_x7.py', 'content_e8.py']}[LESSON]:
+           8: ['content_x5.py', 'content_l5h.py', 'content_l5v.py', 'content_x6.py', 'content_x7.py', 'content_e8.py'],
+           9: ['content_x5.py', 'content_l5h.py', 'content_l5v.py', 'content_x6.py', 'content_x7.py', 'content_e9.py']}[LESSON]:
     exec(R(_f))

@@ -1,7 +1,7 @@
-# The earlier slides that meeting 8 opens on demand, as pictures with every reveal shown. Run: python3 build_peek.py  (after build_deck.py 8)
+# The earlier slides that a review meeting (8, 9) opens on demand, as pictures with every reveal shown. Run: python3 build_peek.py [9]  (after build_deck.py)
 import glob, os, re, shutil, subprocess, sys, tempfile, concurrent.futures as cf
 from PIL import Image
-H = os.path.dirname(os.path.abspath(__file__)); L8 = os.path.join(H, '..', 'lectures', 'lecture-8'); OUT = os.path.join(L8, 'peek')
+H = os.path.dirname(os.path.abspath(__file__)); L8 = os.path.join(H, '..', 'lectures', 'lecture-' + next((a for a in sys.argv[1:] if a.isdigit()), '8')); OUT = os.path.join(L8, 'peek')
 need = sorted(set(re.findall(r'data-l="(\d)" data-n="\d+" data-id="([^"]+)"', open(os.path.join(L8, 'presentation.html'), encoding='utf8').read()))
               | set((a, b) for a, b in re.findall(r'\[(\d), \d+, &quot;([\w-]+)&quot;, &quot;', open(os.path.join(L8, 'presentation.html'), encoding='utf8').read())))
 os.makedirs(OUT, exist_ok=True)

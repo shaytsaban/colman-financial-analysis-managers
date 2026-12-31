@@ -7,13 +7,19 @@ MODE = 'deck'
 LESSON = int(sys.argv[1]) if len(sys.argv) > 1 else 1
 exec(R('content_a.py'))
 # styles of the 2026-11-24 review round, from meeting 4 on only: taught decks rebuild byte-identical
-L4CSS = (('\n' + R('deck_l4.css')) if LESSON >= 4 else '') + (('\n' + R('deck_l5.css') + '\n' + R('deck_l5x.css')) if LESSON >= 5 else '') + (('\n' + R('deck_l6.css')) if LESSON >= 6 else '') + (('\n' + R('deck_l7.css')) if LESSON >= 7 else '') + (('\n' + R('deck_l8.css')) if LESSON >= 8 else '')
+L4CSS = (('\n' + R('deck_l4.css')) if LESSON >= 4 else '') + (('\n' + R('deck_l5.css') + '\n' + R('deck_l5x.css')) if LESSON >= 5 else '') + (('\n' + R('deck_l6.css')) if LESSON >= 6 else '') + (('\n' + R('deck_l7.css')) if LESSON >= 7 else '') + (('\n' + R('deck_l8.css')) if LESSON >= 8 else '') + (('\n' + R('board9.css') + '\n' + R('deck_l9.css')) if LESSON >= 9 else '')
 
 HEAD = f'{COURSE} · מפגש {LESSON}' + (f' · {LMETA["date"]}' if LMETA['date'] else '')
 
 
 def render(s, total):
     k = s['kind']
+    if k == 'title' and s.get('hook'):   # from meeting 9: the deck opens on a concrete question of its own story, beside a cartoon that the pencil draws
+        hk = s['hook']
+        return ('<section class="slide dark s1 on hk9" id="s-title" data-title="פתיחה"><div class="hk-t">'
+                f'<div class="kick" style="color:#ffb199"><span>{TX(HEAD)}</span></div><h1>{TX(hk["h"])}</h1>' + ''.join(f'<p>{TX(x)}</p>' for x in hk['p'])
+                + f'<div class="hk-q">{TX(hk["q"])}</div></div><div class="hk-a">{hk["art"]}</div>'
+                f'<div class="hk-f"><b>ד״ר שי צבאן</b> · {INST} · {SEM}</div></section>')
     if k == 'title':
         chips = (['טיוטה'] if LMETA.get('draft') else []) + [f'{NX} גיליונות Excel חיים בתוך השקפים'] + ([f'{NSV} תרגילים עם רמזים'] if NSV else []) + ([f'{NMC} שאלות רב ברירה'] if NMC else []) + [LMETA['chip']]
         return (f'<section class="slide dark s1 on" id="s-title" data-title="פתיחה">'
@@ -35,7 +41,7 @@ def render(s, total):
         n = s['part']
         when = f'לתרגול עצמי · כ-{s["mins"]} דקות' if s.get('self') else f'כ-{s["mins"]} דקות'
         note = f'<div class="pd-note">{TX(s["note"])}</div>' if s.get('note') else ''
-        art = (f'<div class="pd-art"><div class="pd-ac">{_svg(TOONS[s["art"][0]])}</div><div class="pd-acap">{TX(s["art"][1])}</div></div>') if s.get('art') else ''
+        art = (f'<div class="pd-art"><div class="pd-ac">{s["art"][0] if s["art"][0].startswith("<svg") else _svg(TOONS[s["art"][0]])}</div><div class="pd-acap">{TX(s["art"][1])}</div></div>') if s.get('art') else ''
         return (f'<section class="slide dark pd" id="{s["id"]}" data-title="{s["title"]}" style="--pc:#7fe3d6"><div class="pd-num">{n}</div>{art}<div class="pd-in">'
                 f'<div class="kick" style="color:#ffb199"><span>חלק <span class="n">{n}</span> מתוך <span class="n">{total}</span> · {TX(when)}</span></div><div class="pd-h">{s["h"]}</div><div class="pd-q">{TX(s["q"])}</div>{note}'
                 f'<div class="pd-cols"><div class="pd-box"><b>מה נעשה בחלק הזה</b><ul>{"".join("<li>" + TX(x) + "</li>" for x in s["learn"])}</ul></div></div></div></section>')
@@ -44,9 +50,12 @@ def render(s, total):
     # Shay, 2026-11-24: no empty halves. The body of a content slide (not a live sheet) is scaled to fill the free height (act.js).
     if LMETA.get('autofit') and 'qtslide' not in s['cls']:
         body = f'<div class="afit">{body}</div>'
-    return f'<section class="slide {s["cls"]}" id="{s["id"]}" data-title="{re.sub("<[^>]+>", "", s["title"])}">{kick}<h2>{TX(s["h"])}</h2>{body}</section>'
+    bk = f' data-bk="{s["bk"]}"' if s.get('bk') else ''   # from meeting 9: the pencil board that stands in place of this slide
+    return f'<section class="slide {s["cls"]}"{bk} id="{s["id"]}" data-title="{re.sub("<[^>]+>", "", s["title"])}">{s.get("pre", "")}{kick}<h2>{TX(s["h"])}</h2>{body}</section>'
 
 
+BDJS = ''
+if LESSON >= 9: exec(compile(R('boards9.py'), 'boards9.py', 'exec')); BDJS = BOARDS()
 NMC = sum(s['body'].count('class="mc"') for s in SL)
 NX = sum(s['body'].count('act xlq') for s in SL)
 NSV = sum(s['body'].count('act sv') for s in SL)
@@ -62,11 +71,11 @@ if LESSON >= 8:   # from meeting 8: a check in the middle of the work judges wha
     for a, z in (("cfg.targets.forEach(a=>{const raw=S.raw[a]||'',want=sol.val[a],got=S.val[a];const sf=", "let blank=0;cfg.targets.forEach(a=>{const raw=S.raw[a]||'',want=sol.val[a],got=S.val[a];if(!raw&&!(cfg.vin&&cfg.vin.includes(a))&&!(cfg.soft&&cfg.soft.includes(a))){marks[a]='';blank++;return;}const sf="),
                  ("נכונים ${ok} מתוך ${cfg.targets.length}.</div>", "נכונים ${ok} מתוך ${cfg.targets.length}.${blank===1?' תא אחד עוד ריק.':blank?` עוד ${blank} תאים ריקים.`:''}</div>")):
         assert XLJS.count(a) == 1, a[:60]; XLJS = XLJS.replace(a, z)
-js = f'const COURSE={json.dumps(COURSE, ensure_ascii=False)};const LESSON={LESSON};\nconst G={gj};\n' + R('deck.js') + '\n' + XLJS + '\n' + R('act.js') + (('\n' + R('deck_l7.js')) if LESSON >= 7 else '') + (('\n' + R('deck_l8.js')) if LESSON >= 8 else '') + (('\n' + R('autofit.js')) if LMETA.get('autofit') else '')
+js = f'const COURSE={json.dumps(COURSE, ensure_ascii=False)};const LESSON={LESSON};\nconst G={gj};\n' + R('deck.js') + '\n' + XLJS + '\n' + R('act.js') + (('\n' + R('deck_l7.js')) if LESSON >= 7 else '') + (('\n' + R('deck_l8.js')) if LESSON >= 8 else '') + (('\n' + R('autofit.js')) if LMETA.get('autofit') else '') + (('\n' + R('draw9.js')) if LESSON >= 9 else '')
 title = f'{COURSE} | שיעור {LESSON} | {LMETA["title"]}'
 html = (f'<!doctype html>\n<html lang="he" dir="rtl">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>{title}</title>\n<style>\n'
         + fonts + base + R('deck.css') + L4CSS + '</style>\n</head>\n<body>\n<div class="stage" id="stage">\n' + slides_html + '\n' + tail
-        + '<script>\n(function(){\n' + js + '\n})();\n</script>\n</body>\n</html>\n').replace('¤', '$')
+        + '<script>\n(function(){\n' + js + '\n})();\n</script>\n' + BDJS + '</body>\n</html>\n').replace('¤', '$')
 for bad in ('—', '־', '–', '…'):
     assert bad not in html.replace(fonts, ''), 'forbidden character ' + bad
 out = os.path.join(H, '..', 'lectures', f'lecture-{LESSON}')

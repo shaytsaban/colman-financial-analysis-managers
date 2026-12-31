@@ -109,7 +109,7 @@ html = html.replace('</body>', '<script>(document.fonts?document.fonts.ready:Pro
 d = tempfile.mkdtemp(dir=os.environ.get('TMPDIR'))
 import atexit, shutil; atexit.register(shutil.rmtree, d, True)
 p = os.path.join(d, 't.html'); open(p, 'w', encoding='utf8').write(html)
-out = subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-sandbox', f'--user-data-dir={d}/prof', '--window-size=1280,764', '--virtual-time-budget=60000', '--dump-dom', 'file://' + p], capture_output=True, text=True, timeout=900).stdout
+out = subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-sandbox', f'--user-data-dir={d}/prof', '--window-size=1280,764', '--virtual-time-budget=60000', '--dump-dom', 'file://' + p + ('?slides' if 'data-bk=' in html else '')], capture_output=True, text=True, timeout=900).stdout
 m = re.search(r'<html[^>]*data-test="([^"]*)"', out)
 if not m:
     print('NO RESULT', re.findall(r'data-err="([^"]*)"', out)[:1]); sys.exit(1)
