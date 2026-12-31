@@ -37,7 +37,8 @@ class PB:
     def __init__(s, key, sid, h, story, rows, q, stg, ans, terms):
         s.key, s.sid, s.h, s.story, s.rows, s.q, s.stg, s.ans, s.terms = key, sid, h, story, rows, q, stg, ans, terms
         s.steps, s.side = [], []
-        s.tabs = []; s.now, s.who, s.xl = 'עוצרים בכל פס חום: עונים בקול או בכתב, ורק אז ממשיכים.', f'שאלה {sid[1]}', None
+        s.tabs = []; s.keep, s.qm = '', []     # what stays of the story when it steps aside, and the item of the question that belongs to every stage
+        s.now, s.who, s.xl = 'עוצרים בכל פס חום: עונים בקול או בכתב, ורק אז ממשיכים.', f'שאלה {sid[1]}', None
         PBS.append(s)
 
     # ---- a click: what is said, which data it uses, its stage, a stop to think (q), a tip or a "what not to do" (m), and what was found (f)
@@ -170,11 +171,12 @@ class PB:
             P = [f'M{x0 + r:.1f} {y0 + k:.1f}Q{x:.1f} {y0 - 2 + k:.1f} {x1 - r:.1f} {y0:.1f}Q{x1 + 1:.1f} {y0:.1f} {x1:.1f} {y0 + r:.1f}Q{x1 + 1.5 + k:.1f} {y:.1f} {x1:.1f} {y1 - r:.1f}Q{x1:.1f} {y1 + 1:.1f} {x1 - r:.1f} {y1:.1f}Q{x:.1f} {y1 + 2 - k:.1f} {x0 + r:.1f} {y1:.1f}Q{x0 - 1:.1f} {y1:.1f} {x0:.1f} {y1 - r:.1f}Q{x0 - 1.5:.1f} {y:.1f} {x0:.1f} {y0 + r:.1f}Q{x0:.1f} {y0 - 1:.1f} {x0 + r + 5:.1f} {y0 - 1:.1f}']
             lim = lambda i: w - 12
         s._h(['d', 0, 0, 1, c, P])
+        ph = z * 1.42 if kind == 'd' or len(L) == 1 else max(z * 1.42, min(z * 1.68, (h - z - 8) / (len(L) - 1)))   # lines of a box: apart, also under a letter that goes below the line
         for i, l in enumerate(L):
             q = z
             while tw(l, q) > lim(i) and q > 11: q -= .5
             assert tw(l, q) <= lim(i) + 1, (s.key, l, tw(l, q), lim(i))
-            s._h(['w', round(x, 1), round(y + z * .5 + (i - (len(L) - 1) / 2) * z * 1.42, 1), l, q, tc or c, 'c'])
+            s._h(['w', round(x, 1), round(y + z * .5 + (i - (len(L) - 1) / 2) * ph, 1), l, q, tc or c, 'c'])
         return s
 
     def ask(s, *ok, hint='', half=(), no=()):
@@ -275,12 +277,12 @@ def BOARDS():
             o = ''.join('<table class="bdtb"><tr>' + ''.join(f'<th>{TX(h_)}</th>' for h_ in hd) + '</tr>' + ''.join(f'<tr{at(r)}><td>{TX(r[0])}</td>' + ''.join(f'<td><b>{TX(str(v))}</b></td>' for v in r[1:]) + '</tr>' for r in rs) + '</table>' for hd, rs in T_)
             two = f' two" style="--n:{(len(L_) + 1) // 2}' if len(L_) > (5 if T_ else 11) else ''
             return o + (f'<div class="bdt{two}">' + ''.join(f'<div{at(r)}><span>{TX(r[0])}</span><b>{TX(str(r[1]))}</b></div>' for r in L_) + '</div>' if L_ else '')
-        st_ = ''.join(f'<p>{TX(x)}</p>' for x in b.story)
+        st_ = ''.join(f'<p class="sty">{TX(x)}</p>' for x in b.story)
         qh = lambda m: ''.join(f'<p class="qq"{" data-d=" + chr(34) + "0" + chr(34) if m else ""}>{f"<b>{l}.</b> " if l else ""}{TX(q)}</p>' for l, q in b.q)
         sl = next(x for x in SL if x['id'] == b.sid)
         big = (f'<div class="bgr"><h5>📋 הנתונים</h5>{st_}{tab(0)}</div><div class="bgl"><h5>❓ מה נדרש</h5>{qh(0)}<div class="nw"><b>מה עושים עכשיו?</b> {TX(b.now)}</div></div>')
-        data = f'<h5>📋 השאלה והנתונים</h5>{st_}{tab(1)}{qh(1)}<p class="an">✔ {TX(b.ans)}</p>'
-        out[b.key] = dict(h=b.h, q=b.who, xl=b.xl, v=[880, 580], base=[], steps=b.steps, side=b.side, big=big, data=data, t0='', stg=b.stg,
+        data = f'<h5><button class="fl" data-k="full">השאלה המלאה</button>📋 השאלה והנתונים</h5>{st_}{f"<p class={chr(34)}kp{chr(34)}>{TX(b.keep)}</p>" if b.keep else ""}{tab(1)}{qh(1)}<p class="an">✔ {TX(b.ans)}</p>'
+        out[b.key] = dict(h=b.h, q=b.who, xl=b.xl, v=[880, 580], base=[], steps=b.steps, side=b.side, big=big, data=data, t0='', stg=b.stg, qm=b.qm,
                           g=[dict(n=TM9[k][0], w='', d=TX(TM9[k][1]), e=TX(TM9[k][2]), m=TX(TM9[k][3])) for k in keys])
         sl['bk'], sl['pre'] = b.key, f'<button class="bdb" data-bd="{b.key}" data-pen="1">✏️ חזרה ללוח העיפרון</button>'
     print('boards', len(out), 'clicks', {b.key: len(b.steps) for b in PBS}, 'overlaps', len(bad))

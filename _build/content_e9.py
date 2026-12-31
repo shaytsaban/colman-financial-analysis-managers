@@ -125,5 +125,6 @@ if MODE == 'deck':
     _C9 = {1: 'ד״ר שי צבאן מחדד עיפרון. שאלה 1 כבר נפתרה', 2: '19 יתרות נפלו על השולחן. גם המיקרופון בהלם', 3: 'המכירות עלו ב-25%. הארנק טרם עודכן', 4: 'הגבייה בטלפון. הראש, כרגיל, מחוץ לתמונה', 5: 'מגיעים לבנק עם שתי יתרות חסרות וקבנוס אחד', 6: 'כותבים בעיפרון. הקבנוס אינו כלי כתיבה'}
     for _s in SL:
         if _s['kind'] == 'opener': _s['art'] = (_op(_s['part']), _C9[_s['part']])
+        if _s['id'] == 'x3c': _s['body'] = _s['body'].replace(_window8(), '')   # the full comic was on the board just before
     LMETA['next_t'] = LMETA['next_t'].replace('<span class="en8">' + _svg(TOONS['e8tvm']) + '</span>', '<span class="en9">' + C_END() + '</span>')
     assert 'en9' in LMETA['next_t']

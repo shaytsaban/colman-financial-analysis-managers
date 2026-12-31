@@ -17,3 +17,7 @@
 #s-end>div{margin-top:6px!important;max-width:1168px!important}#s-end h1{font-size:46px!important;max-width:none}#s-end .kick{margin:0}#s-end .sub{max-width:none!important;margin-top:8px!important;font-size:21px!important}
 .en9{position:relative;margin:10px 0 0;padding:4px 10px}.ex8{margin-top:10px;max-width:none;padding:10px 16px;font-size:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}.ex8>span{margin-top:0}.ex8 a{font-size:16px;padding:6px 11px}
 .bdch{flex-wrap:wrap}.bdch button{font-size:14px;padding:4px 9px;white-space:nowrap}
+/* design review, 31.12: the colour of an opener is the colour of its question; larger drawings; white heads on the board of sources and uses */
+#p-2{--qc:#6d4df2;--qb:#c6b9ff}#p-3{--qc:#c4421f;--qb:#ffb199}#p-4{--qc:#965b00;--qb:#ffd37a}#p-5{--qc:#1a5fb4;--qb:#a9cdff}#p-6{--qc:#1b2d55;--qb:#7fe3d6}
+.pd-art{left:56px;top:88px;width:500px;gap:12px}.pd-ac{width:500px;height:500px}.pd-acap{font-size:22px;white-space:nowrap}.pd-in{width:612px}.pd-h{font-size:54px}
+#f5b .xl-g td[style*="rgb(18, 128, 76)"],#f5b .xl-g td[style*="rgb(196, 50, 28)"]{color:#fff!important}
