@@ -104,6 +104,7 @@ class PB:
         """An equation that stays, written one number a click: how = [(what is said, data rows, how many numbers)]. The ring closes on the result."""
         eq = eq.replace('= ', '=  '); N, C, a0, i = s._nums(eq), [], 0, 0
         s._caps(C, x, y + 23, eq, caps, z)
+        b0 = len(s.steps)
         assert len(C) == len(N) == sum((h + (1,))[2] for h in how), (s.key, eq)
         for j, h in enumerate(how):
             n = (h + (1,))[2]
@@ -115,6 +116,10 @@ class PB:
             a0, i = e, i + n
         s._ans(y)
         res = eq.rsplit('= ', 1)[1].strip()
+        # the result can be typed before the first click of the equation: the hint is the same equation in words
+        lhs, cp = eq.rsplit('=', 1)[0], iter(caps)
+        wd = re.sub(r'\(?-?\d[\d,.]*%?\)?', lambda m: next(cp), lhs).strip()
+        s.steps[b0].setdefault('ty', dict(q='כמה ' + TQ9[eq.replace('=  ', '= ')], v=res, n=len(how), h=wd))
         return s.ring(x + tw(eq, z) - tw(res, z) / 2, y, res, z)
 
     def _caps(s, L, x0, y, eq, caps, z, cz=14.5):
@@ -172,6 +177,14 @@ class PB:
             s._h(['w', round(x, 1), round(y + z * .5 + (i - (len(L) - 1) / 2) * z * 1.42, 1), l, q, tc or c, 'c'])
         return s
 
+    def ask(s, *ok, hint='', half=()):
+        """The answer to this stop question, typed: words that are accepted (a set of roots, all of them in the answer), or nothing for an open answer."""
+        s.steps[-1]['tq'] = dict(ok=[list(x) if isinstance(x, (tuple, list)) else [x] for x in ok], h=hint, half=list(half)); return s
+
+    def typed(s, q, v, h):
+        """This one click writes a result that can be typed first."""
+        s.steps[-1]['ty'] = dict(q='כמה ' + q, v=v, n=1, h=h); return s
+
     def lab(s, x, y, t, c=GREY, z=15): return s.p(x, y, t, z, 800, c)
     def page(s): s.steps[-1]['pg'] = 1; return s
     def comic(s, svg): s.steps[-1].setdefault('cx', []).append(svg); return s
@@ -215,6 +228,11 @@ def BOARDS():
         prev, acc, keep = [], [], []
         known = set(re.findall(r'\d[\d,.]*\d|\d', ' '.join([' '.join(map(str, r_[1:])) + ' ' + r_[0] for r_ in b.rows] + list(b.story) + [q_[1] for q_ in b.q])))
         ends = {st['grp']: i + 1 for i, st in enumerate(b.steps) if st.get('grp')}
+        for i, st in enumerate(b.steps):
+            if st.get('q'): assert 'tq' in st, (b.key, i + 1, 'no typed answer'); o_ = b.steps[i + 1].get('ty'); b.steps[i + 1]['ty'] = dict(n=1, o=1, **st.pop('tq'), **(dict(nx=o_) if o_ else {}))
+        for st in b.steps:
+            for y_ in (st.get('ty'), st.get('ty', {}).get('nx')):
+                if y_: y_.update({k_: TX(y_[k_]) for k_ in ('q', 'h') if y_.get(k_)})
         for i, st in enumerate(b.steps):
             chk((b.key, i + 1), re.sub(r'[$]', '', st['t']))
             pl = re.sub('<[^>]+>|[$]', '', st['t'])

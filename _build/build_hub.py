@@ -468,7 +468,7 @@ page = f'''<!doctype html>
 </ul>{rec_wait(9, "31.12.2026")}</div>
 <div><h4>חומרי השיעור</h4>
 <div class="grp"><h5>1. בשיעור</h5><div class="links">
-<a class="lk p" href="lectures/lecture-9/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור</b><span class="d">{n(NS9)} שקפים. בכל שאלה: תרשים זרימה ופתרון שהעיפרון מצייר צעד אחר צעד, הגדרות בצד, ו-{n(NX9)} גיליונות Excel שפותרים בתוך השקף.</span></span></a>
+<a class="lk p" href="lectures/lecture-9/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור</b><span class="d">{n(NS9)} שקפים. בכל שאלה: תרשים זרימה ופתרון שהעיפרון מצייר צעד אחר צעד, הגדרות בצד, ו-{n(NX9)} גיליונות Excel שפותרים בתוך השקף. בכל לוח אפשר גם להקליד תשובה ולקבל משוב.</span></span></a>
 </div></div>
 <div class="grp"><h5>2. אחרי השיעור, לחזרה</h5><div class="links">
 <a class="lk s" href="lectures/lecture-9/summary.pdf"><span class="e">📄</span><span><b>סיכום השיעור (PDF)</b><span class="d">כל תוכן המצגת במסמך אחד.</span></span></a>
