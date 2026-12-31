@@ -177,9 +177,9 @@ class PB:
             s._h(['w', round(x, 1), round(y + z * .5 + (i - (len(L) - 1) / 2) * z * 1.42, 1), l, q, tc or c, 'c'])
         return s
 
-    def ask(s, *ok, hint='', half=()):
+    def ask(s, *ok, hint='', half=(), no=()):
         """The answer to this stop question, typed: words that are accepted (a set of roots, all of them in the answer), or nothing for an open answer."""
-        s.steps[-1]['tq'] = dict(ok=[list(x) if isinstance(x, (tuple, list)) else [x] for x in ok], h=hint, half=list(half)); return s
+        s.steps[-1]['tq'] = dict(ok=[list(x) if isinstance(x, (tuple, list)) else [x] for x in ok], h=hint, half=list(half), no=list(no)); return s
 
     def typed(s, q, v, h):
         """This one click writes a result that can be typed first."""
