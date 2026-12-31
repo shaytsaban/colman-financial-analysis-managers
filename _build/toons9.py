@@ -255,7 +255,7 @@ def _window8():
 def _wave():
     return '<svg class="cmk" viewBox="0 0 520 300" direction="ltr" data-pk=".9" aria-hidden="true">' + _ck(*[_at(x, y, k, a) for x, y, k, a in ((468, 158, .7, _deer9()), (392, 146, .78, _c('smile', None, 'up')), (308, 142, .8, _c('kiss', None, 'up')), (222, 142, .82, _c('peace')), (138, 146, .78, _c('hila', None, 'up')), (54, 146, .78, _c('yoel', ('dot', 'smile'), 'up')))], _fi('M10 252L510 246L510 292L10 294Z', '#ffd36b', False) + _ln('M10 252L510 246L510 292L10 294Z', 2.8) + _hw(260, 280, 'הוועדה מאשרת: מותר גם לחזור על הכול', 19)) + '</svg>'
 def K_FOUND():                                              # question 5: the detective has the missing balance
-    return [_ck(_at(806, 482, .56, _c('detect', ('joy', 'grin'), 'left')), _bb(784, 420, ['מצאתי את המזומן!'], 794, 448, 17))]
+    return [_ck(_at(806, 482, .56, _c('detect', ('joy', 'grin'), 'left')), _bb(778, 424, ['מצאתי!'], 796, 450, 19))]
 def _way9(q):
     """The way of the evening on an opener: four stations, a tick on what is behind us, and the partner with the kabanos at the station of now."""
     C, X = {2: '#C9B8FF', 3: '#FFB199', 4: '#FFD270', 5: '#A9CCFF'}, {2: 540, 3: 384, 4: 228, 5: 72}
