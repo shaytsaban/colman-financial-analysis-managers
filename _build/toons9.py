@@ -95,14 +95,14 @@ def _hw(x, y, t, s=20, c=_I9, anc='c', w=None):           # one path for each wo
             if tail: X -= W_(tail); put(tail, X)
         else: X -= W_({'(': ')', ')': '('}.get(run, run)); put({'(': ')', ')': '('}.get(run, run), X)
     return ''.join(f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{w or max(1.9, s * .115):.1f}" stroke-linecap="round" stroke-linejoin="round"/>' for g in wd for d in g)
-def _bb(cx, cy, lines, tx, ty, s=20, c='#ffffff', tc=_I9):   # a speech bubble: hand drawn, with a small curved tail
-    w = max(_tw(t, s) for t in lines) + s * 1.9; h = len(lines) * s * 1.62 + s * 1.15; x, y = cx - w / 2, cy - h / 2; q = min(24, h / 2.4); dn = ty > cy
+def _bb(cx, cy, lines, tx, ty, s=20, c='#ffffff', tc=_I9, lh=1.62):   # a speech bubble: hand drawn, with a small curved tail
+    w = max(_tw(t, s) for t in lines) + s * 1.9; h = len(lines) * s * lh + s * 1.15; x, y = cx - w / 2, cy - h / 2; q = min(24, h / 2.4); dn = ty > cy
     if y + q < ty < y + h - q:                              # the speaker stands beside the bubble
         sx, si = (x + w, 1) if tx > cx else (x, -1); d = f'M{x + q} {y}L{x + w - q} {y}Q{x + w} {y} {x + w} {y + q}' + (f'L{sx} {ty - 9}L{tx} {ty}L{sx} {ty + 9}' if si > 0 else '') + f'L{x + w} {y + h - q}Q{x + w} {y + h} {x + w - q} {y + h}L{x + q} {y + h}Q{x} {y + h} {x} {y + h - q}' + (f'L{sx} {ty + 9}L{tx} {ty}L{sx} {ty - 9}' if si < 0 else '') + f'L{x} {y + q}Q{x} {y} {x + q} {y}Z'
-        return _fi(d, c, False) + _ln(d, 2.8) + ''.join(_hw(cx, y + s * 1.7 + i * s * 1.62, t, s, tc) for i, t in enumerate(lines))
+        return _fi(d, c, False) + _ln(d, 2.8) + ''.join(_hw(cx, y + s * 1.7 + i * s * lh, t, s, tc) for i, t in enumerate(lines))
     bx = max(x + q + 14, min(x + w - q - 14, cx + (tx - cx) * .5)); e = y + h if dn else y; t1, t2 = (f'L{bx + 11} {e}Q{bx + (tx - bx) * .35} {e + (ty - e) * .7} {tx} {ty}Q{bx - 8 + (tx - bx) * .1} {e + (ty - e) * .5} {bx - 11} {e}', '') if dn else ('', f'L{bx - 11} {e}Q{bx + (tx - bx) * .35} {e + (ty - e) * .7} {tx} {ty}Q{bx + 8 + (tx - bx) * .1} {e + (ty - e) * .5} {bx + 11} {e}')
     d = f'M{x + q} {y}{t2}L{x + w - q} {y}Q{x + w} {y} {x + w} {y + q}L{x + w} {y + h - q}Q{x + w} {y + h} {x + w - q} {y + h}{t1}L{x + q} {y + h}Q{x} {y + h} {x} {y + h - q}L{x} {y + q}Q{x} {y} {x + q} {y}Z'
-    return _fi(d, c, False) + _ln(d, 2.8) + ''.join(_hw(cx, y + s * 1.7 + i * s * 1.62, t, s, tc) for i, t in enumerate(lines))
+    return _fi(d, c, False) + _ln(d, 2.8) + ''.join(_hw(cx, y + s * 1.7 + i * s * lh, t, s, tc) for i, t in enumerate(lines))
 
 # ---- faces. The head is centred on 0,0; the body goes down to 138
 def _ey(k, look=0):
@@ -179,25 +179,25 @@ def C_HOOK():                                               # the cover: a treas
         _at(262, 210, .8, _mic9(), -14), _at(400, 196, .92, _sofa9(), 9), _at(330, 176, .86, _paper9(), 6) + _at(486, 262, .7, _paper9(), 24),
         chest + _hw(340, 440, 'הון עצמי 190,000', 23, '#fff7e0', w=3.3),
         _at(96, 300, 1.12, _c('kiss', ('big', 'o'), 'right')), _bb(150, 112, ['חיפשתי מזומן.', 'מצאתי ספה'], 104, 232, 23),
-        _at(540, 330, .98, _c('yoel', ('dot', 'open'), 'left'), 0), _kb9(462, 366, .62, -20), _bb(462, 70, ['אפשר את ההון', 'בשטרות של 200?'], 524, 262, 20),
+        _at(540, 330, .98, _c('yoel', ('dot', 'open'), 'left'), 0), _kb9(462, 366, .62, -20), _bb(462, 74, ['אפשר את ההון', 'בשטרות של 200?'], 524, 262, 20, lh=1.95),
         _at(396, 514, 1.2, _purse9()) + _hw(282, 532, '58,000', 33, '#c23a52')), 1.3)
 def _fr(x, y, w, h, c): return _fi(_rc(x, y, w, h), c, False, .75) + _cr(_rc(x, y, w, h), _dk(c, .9), 15, .3, 4) + _ln(_rc(x, y, w, h), 2.6)
 def K_EQ():                                                 # board of question 2: three panels, one a click
     p1 = _fr(596, 14, 270, 552, '#dcd3ff') + _ck(_at(736, 338, 1.35, _c('yoel', ('dot', 'grin'), 'up')), _kb9(666, 372, .7, -30), _bb(730, 116, ['יש לנו 190,000', 'הון עצמי.', 'קניתי אולפן!'], 738, 254, 23))
-    p2 = _fr(304, 14, 278, 552, '#cdeee8') + _ck(_at(450, 372, 1.22, _c('kiss', ('dot', 'wavy'), 'out')), _at(350, 268, .62, _mic9(), -8), _at(532, 276, .46, _sofa9()), _at(346, 372, .7, _paper9()), _at(552, 390, .66, _purse9()), _bb(442, 104, ['הוא כבר הפך לציוד,', 'לחוב של לקוחות', 'ולארגז של ספלים'], 450, 306, 21))
-    p3 = _fr(12, 14, 278, 552, '#fde5b8') + _ck(_at(222, 380, 1.1, _c('yoel', ('dot', 'wavy'), 'left')), _at(82, 380, 1.1, _c('invest', ('dot', 'flat'), 'hip')), _at(152, 418, .72, _cup9(False)) + _at(152, 466, .72, _cup9(False)), _bb(190, 88, ['אפשר לשלם', 'בספלים?'], 222, 316, 22), _bb(92, 206, ['לא. גם לא', 'בחולצות'], 82, 322, 20))
+    p2 = _fr(304, 14, 278, 552, '#cdeee8') + _ck(_at(450, 372, 1.22, _c('kiss', ('dot', 'wavy'), 'out')), _at(350, 268, .62, _mic9(), -8), _at(532, 276, .46, _sofa9()), _at(346, 372, .7, _paper9()), _at(552, 390, .66, _purse9()), _bb(443, 104, ['הוא כבר הפך לציוד,', 'לחוב של לקוחות', 'ולארגז של ספלים'], 450, 306, 19))
+    p3 = _fr(12, 14, 278, 552, '#fde5b8') + _ck(_at(222, 380, 1.1, _c('yoel', ('dot', 'wavy'), 'left')), _at(82, 380, 1.1, _c('invest', ('dot', 'flat'), 'hip')), _at(152, 418, .72, _cup9(False)) + _at(152, 466, .72, _cup9(False)), _bb(184, 88, ['אפשר לשלם', 'בספלים?'], 222, 316, 21), _bb(102, 206, ['לא. גם לא', 'בחולצות'], 82, 322, 20))
     return [p1, p2, p3]
 def K_GROW():                                               # question 3: the race of the income statement
     sky = _fi(_rc(14, 14, 852, 552), '#eaf3ff', False) + _fi('M14 392L866 392L866 566L14 566Z', '#f7c9a4', False) + _cr('M14 392L866 392L866 566L14 566Z', '#dd9a6c', 16, .35, 4) + _ln('M14 392L866 392M14 448L866 448M14 506L866 506', 2.6, '#ffffff') + _ln('M820 392L820 566', 6, '#ffffff') + _ck(_o(_rc(690, 302, 116, 90), '#d79a62') + _hw(748, 358, 'זינוק', 24, '#5a3a22'))
-    a = sky + _ck(_at(384, 344, 1.0, _coin9(0, 0, 44, 'grin', 'joy') + _ln('M-40 -16Q0 -30 40 -16', 7, '#e4556a') + _ln('M-14 44L-34 74L-50 66M14 44L24 72L10 86', 5) + _ln('M-42 6L-66 22M42 6L64 -12', 5)), _hw(384, 462, 'מכירות +25%', 22, '#17713c'), _ln('M452 330L500 330M456 352L516 352M452 374L494 374', 2.6, '#9fb0d6'),
+    a = sky + _ck(_at(404, 344, 1.0, _coin9(0, 0, 44, 'grin', 'joy') + _ln('M-40 -16Q0 -30 40 -16', 7, '#e4556a') + _ln('M-14 44L-34 74L-50 66M14 44L24 72L10 86', 5) + _ln('M-42 6L-66 22M42 6L64 -12', 5)), _hw(392, 494, 'מכירות +25%', 22, '#17713c'), _ln('M472 330L520 330M476 352L536 352M472 374L514 374', 2.6, '#9fb0d6'),
                   _at(748, 164, 1.0, _c('smile', None, 'right')) + _at(812, 210, .4, _mic9(), 24), _bb(520, 78, ['המכירות רצות מהר!'], 686, 144, 23))
     b = _ck(_at(142, 356, 1.0, _barrel9(('joy', 'grin')) + _ln('M-14 58L-36 88L-54 80M14 58L26 88L10 102', 5) + _ln('M-42 4L-66 -10M42 4L62 24', 5)), _hw(142, 494, 'עלות +43.8%', 22, '#b3470a'), _o(_rc(248, 243, 92, 149), '#d79a62') + _hw(294, 326, 'יציע', 21, '#5a3a22'), _ln('M204 330L236 330M210 354L240 354M204 378L232 378', 2.6, '#9fb0d6'),
-            _at(724, 452, .9, _coin9(0, 0, 38, 'flat', 'sleep')) + _hw(662, 428, 'ז ז ז', 18, '#6b5474') + _hw(690, 542, 'רווח 208, כמו אשתקד', 20, '#c23a52'), _at(294, 130, .82, _c('detect', None, 'left')), _bb(126, 74, ['ומי עקף אותן?'], 256, 118, 21))
+            _at(724, 452, .9, _coin9(0, 0, 38, 'flat', 'sleep')) + _hw(662, 428, 'ז ז ז', 18, '#6b5474') + _hw(672, 542, 'רווח 208, כמו אשתקד', 20, '#c23a52'), _at(294, 130, .82, _c('detect', None, 'left')), _bb(126, 74, ['ומי עקף אותן?'], 256, 118, 21))
     return [a, b]
 def K_WIN():                                                # question 3: the shop window and the back room
     a = _fr(446, 14, 420, 552, '#dff0ff') + _ck(_o('M470 96L842 96L856 150L456 150Z', '#ff8f74') + ''.join(_fi(f'M{496 + i * 76} 98L{532 + i * 76} 98L{534 + i * 80} 148L{494 + i * 80} 148Z', '#fff8ec', False) for i in range(5)), _o(_rc(482, 156, 348, 262), '#fff6d6', 3.2, False), _at(740, 262, 1.02, _c('peace')), _at(588, 262, 1, _o('M-78 -58L78 -58L78 52L-78 52Z', '#ffffff', 3, False) + _hw(0, -18, 'יחס שוטף', 21) + _hw(0, 34, '1.54', 34, '#17713c')),
                                                          _at(520, 460, .72, _c('invest', ('joy', 'open'), 'up')), _bb(716, 486, ['איזה חלון', 'יפה!'], 574, 484, 20))
-    b = _fr(14, 14, 416, 552, '#e6dfee') + _ck(_o('M60 330L300 330L300 376L60 376Z', '#8d93a8') + _o('M44 376L316 376L316 432L44 432Z', '#ffffff', 3, False) + _web(52, 382, .9) + _hw(214, 418, 'קופה: 0', 24, '#c23a52'), _at(352, 268, 1.06, _deer9(('big', 'o'))), _bb(262, 82, ['ומה יש', 'מאחורי החלון?'], 340, 158, 22), _at(116, 212, .86, _c('yoel', ('lid', 'flat'), 'down')), _kb9(142, 240, .5, -14), _hw(222, 500, 'שילמנו הכול לספקים.', 21) + _hw(222, 538, 'נשאר קבנוס', 21))
+    b = _fr(14, 14, 416, 552, '#e6dfee') + _ck(_at(116, 246, .92, _c('yoel', ('lid', 'flat'), 'down')) + _kb9(146, 282, .55, -14) + _o('M60 330L300 330L300 376L60 376Z', '#8d93a8') + _o('M44 376L316 376L316 432L44 432Z', '#ffffff', 3, False) + _web(52, 382, .9) + _hw(214, 418, 'קופה: 0', 24, '#c23a52'), _at(352, 268, 1.06, _deer9(('big', 'o'))), _bb(262, 82, ['ומה יש', 'מאחורי החלון?'], 340, 158, 22), _hw(222, 500, 'שילמנו הכול לספקים.', 21) + _hw(222, 538, 'נשאר קבנוס', 21))
     return [a, b]
 def K_OLD():                                                # question 4: the old invoice
     inv = _o('M-72 -104L72 -104L72 96L-72 96Z', '#fffaf0', 3.2, False) + _hw(0, -66, 'חשבונית', 23) + _hw(0, -34, 'בת 130 יום', 18, '#c23a52') + _at(0, 0, 1.1, _ey('lid') + _ln('M-30 -8Q-18 -16 -8 -8M8 -8Q18 -16 30 -8', 5, '#cfcad6')) + _o('M-34 26Q-18 16 0 24Q18 16 34 26C36 66 14 92 0 104C-14 92 -36 66 -34 26Z', '#ffffff', 2.8) + _ln('M-10 34Q0 40 10 34', 3) + _ln('M-12 48Q-8 70 -2 86M12 48Q8 70 4 84', 1.8, '#b9b3c4') + _ln('M72 10L104 34L104 132M104 34Q120 26 116 12', 6, '#8a5a2b') + _ln('M-28 96L-28 126M28 96L28 126', 5) + _o(_el(-36, 130, 18, 8), '#e08a5f', 2.6) + _o(_el(22, 130, 18, 8), '#e08a5f', 2.6)
@@ -207,8 +207,8 @@ def K_OLD():                                                # question 4: the ol
 def K_JAM():                                                # question 5: the money is stuck in a traffic jam
     car = lambda x, y, c, f=('dot', 'flat'), k=1: _at(x, y, k, _coin9(0, -28, 24, f[1], f[0]) + _o('M-54 -6Q-52 -14 -40 -14L38 -14Q52 -12 54 2L54 18L-54 18Z', c) + _o(_el(-30, 20, 12), '#5a5566', 2.8, False) + _o(_el(30, 20, 12), '#5a5566', 2.8, False))
     road = _fi(_rc(14, 14, 852, 552), '#eaf6ff', False) + _fi('M14 300L866 300L866 460L14 460Z', '#a9a6b5', False) + _cr('M14 300L866 300L866 460L14 460Z', '#8a8698', 18, .3, 4) + _ln('M14 300L866 300M14 460L866 460', 3) + _ln('M40 380L100 380M160 380L220 380M280 380L340 380M400 380L460 380M520 380L580 380M640 380L700 380M760 380L820 380', 4, '#ffffff')
-    a = road + _ck(_o(_rc(744, 176, 108, 122), '#f0b39a') + _o('M734 176L798 128L862 176Z', '#e4556a') + _hw(798, 224, 'בית', 19) + _hw(798, 252, 'הדפוס', 19), car(690, 336, '#7fb2ff'), car(552, 338, '#ffb35c', ('lid', 'flat')), car(414, 334, '#8bd0a4', ('sleep', 'flat')), car(620, 430, '#f58fb4', ('lid', 'sad')), car(482, 432, '#b79df0'), _hw(520, 510, '90 ימים במחסן, ועוד 80 אצל הלקוח, פחות 60 של הספק', 19, '#6b5474'), _bb(470, 208, ['אני בדרך לקופה.', 'עוד 110 ימים'], 418, 280, 21))
-    b = _ck(_at(90, 356, 1.05, _pig9(('dot', 'sad')), 0, True) + _hw(92, 440, 'הקופה', 23, '#33293c'), _at(248, 196, .96, _c('hila', ('dot', 'open'), 'left')) + _o('M206 146Q248 122 290 146L286 162L210 162Z', '#33467e'), _bb(140, 66, ['אפשר גם לפתוח', 'את הפקק'], 214, 140, 21), _at(676, 168, .8, _c('banker', ('dot', 'flat'), 'down')), _bb(500, 66, ['רוצים הלוואה', 'של 150?'], 632, 128, 21))
+    a = road + _ck(_o(_rc(744, 176, 108, 122), '#f0b39a') + _o('M734 176L798 128L862 176Z', '#e4556a') + _hw(798, 224, 'בית', 19) + _hw(798, 252, 'הדפוס', 19), car(762, 420, '#7fb2ff'), car(552, 338, '#ffb35c', ('lid', 'flat')), car(414, 334, '#8bd0a4', ('sleep', 'flat')), car(620, 430, '#f58fb4', ('lid', 'sad')), car(482, 432, '#b79df0'), _hw(520, 510, '90 ימים במחסן, ועוד 80 אצל הלקוח, פחות 60 של הספק', 19, '#6b5474'), _bb(470, 208, ['אני בדרך לקופה.', 'עוד 110 ימים'], 418, 280, 21))
+    b = _ck(_at(90, 356, 1.05, _pig9(('dot', 'sad')), 0, True) + _hw(92, 440, 'הקופה', 23, '#33293c'), _at(248, 196, .96, _c('hila', ('dot', 'open'), 'left')) + _o('M206 146Q248 122 290 146L286 162L210 162Z', '#33467e'), _bb(140, 66, ['אפשר גם לפתוח', 'את הפקק'], 214, 140, 21), _at(676, 186, .8, _c('banker', ('dot', 'flat'), 'down')), _bb(500, 72, ['רוצים הלוואה', 'של 150?'], 632, 146, 21))
     return [a, b]
 def K_KAB():                                                # question 5: the credit committee
     a = _fr(14, 14, 852, 552, '#e3ebff') + _ck(_at(620, 220, 1.12, _c('prof', ('dot', 'flat'), 'front', False)) + _at(480, 212, 1.16, _c('banker', ('dot', 'flat'), 'front', False)) + _at(338, 220, 1.12, _c('smile', ('dot', 'smile'), 'front', False)), _o('M250 326L716 326L734 366L232 366Z', '#d79a62') + _o('M252 366L714 366L714 520L252 520Z', '#b97a45') + _hw(482, 454, 'ועדת האשראי', 30, '#fff7e0', w=4), _at(790, 372, 1.14, _c('yoel', ('big', 'smile'), 'left')), _kb9(700, 318, 1.05, -14), _bb(716, 92, ['יש לי ביטחונות'], 782, 292, 23), _bb(486, 84, ['זה קבנוס'], 484, 148, 23))
@@ -239,18 +239,26 @@ def K_STAND():                                              # question 4: a stan
     return [a, b, c]
 
 # ---- the small pauses of meeting 8, with new lines of the same people in the new hand (a sorting board that is complete, a written answer, the last check)
-def _strip9(cls, w, h, who, lines, tx, s=15.5, bg='#fff6dc', bx=None):
+def _strip9(cls, w, h, who, lines, tx, s=15.5, bg='#fff6dc', bx=None, fr=True):
     x0 = 112; ww = w - x0 - 9
     while max(_tw(l, s) for l in lines) + s * 1.9 > ww: s -= .2
     bx = w - 9 - (max(_tw(l, s) for l in lines) + s * 1.9) / 2
-    return f'<svg class="{cls}" viewBox="0 0 {w} {h}" direction="ltr" aria-hidden="true">' + _fi(f'M4 4L{w - 4} 4L{w - 4} {h - 4}L4 {h - 4}Z', bg, False) + _ln(f'M4 4L{w - 4} 4L{w - 4} {h - 4}L4 {h - 4}Z', 2.2) + f'<svg x="4" y="4" width="{w - 8}" height="{h - 8}" viewBox="0 0 {w - 8} {h - 8}">{who}</svg>' + _bb(bx, h / 2, lines, tx, h / 2 + 4, s) + '</svg>'
+    return f'<svg class="{cls}" viewBox="0 0 {w} {h}" direction="ltr" aria-hidden="true">' + (_fi(f'M4 4L{w - 4} 4L{w - 4} {h - 4}L4 {h - 4}Z', bg, False) + _ln(f'M4 4L{w - 4} 4L{w - 4} {h - 4}L4 {h - 4}Z', 2.2) if fr else '') + f'<svg x="4" y="4" width="{w - 8}" height="{h - 8}" viewBox="0 0 {w - 8} {h - 8}">{who}</svg>' + _bb(bx, h / 2, lines, tx, h / 2 + 4, s) + '</svg>'
 def _pause8(i):
     F, L = {'f2': (_at(50, 48, .78, _c('kiss', ('dot', 'wavy'), 'down', False)), ['שילמו לי 8,000 מראש.', 'עכשיו אני חייבת פרקים']), 'f3': (_at(50, 50, .78, _c('yoel', ('lid', 'flat'), 'down', False)), ['0.07 אינו סוכן חשאי.', 'הוא יחס המזומן']), 'f4': (_at(50, 124, .5, _tall9(280)), ['מעל 90 יום זה לא חוב.', 'זו מערכת יחסים']), 'f5b': (_at(50, 50, .74, _c('peace', None, 'up', False)), ['404 מקורות, 404 שימושים.', 'והדף דווקא נמצא'])}[i]
     return _strip9('jp8', 352, 92, F, L, 92, 15.5)
 def _peek8(q):
     F, L = {2: (_at(52, 56, .8, _c('kiss', ('big', 'o'), 'down', False)), ['חיפשתי את ההון העצמי', 'בקופה. הוא הפך לציוד']), 3: (_at(52, 56, .8, _c('smile', None, 'hip', False)), ['25% יותר מכירות,', '0% יותר רווח. מוכר?']), 4: (_at(52, 140, .52, _tall9(290)), ['1.30 על הנייר? על הנייר', 'גם לי יש ראש']), 5: (_at(52, 56, .8, _c('yoel', ('big', 'smile'), 'down', False)), ['ואם אצרף לבקשה', 'קבנוס כביטחון?'])}[q]
-    return _strip9('jk8', 330, 112, F, L, 96, 14.8, '#fffdf4')
+    return _strip9('jk8', 330, 112, F, L, 96, 14.8, '#fffdf4', fr=False)
 def _window8():
     return '<svg class="hw8" viewBox="0 0 158 250" direction="ltr" aria-hidden="true">' + _bb(79, 36, ['חלון הראווה מסודר.', 'מאחוריו קופה ריקה'], 60, 92, 11.6) + _at(79, 150, .84, _o('M-84 -44L84 -44L90 -20L-90 -20Z', '#ff8f74', 3) + _o('M-80 -20L80 -20L80 54L-80 54Z', '#fff6d6', 3) + _at(-34, 14, .62, _paper9(84, 64, 0) + _hw(0, 10, '1.54', 30, '#17713c')) + _at(38, 12, .42, _c('peace'))) + _at(79, 226, .8, _o('M-46 -14L46 -14L46 12L-46 12Z', '#ffffff', 3, False) + _hw(0, 8, 'קופה: 0', 15, '#c23a52')) + '</svg>'
 def _wave():
     return '<svg class="cmk" viewBox="0 0 520 300" direction="ltr" data-pk=".9" aria-hidden="true">' + _ck(*[_at(x, y, k, a) for x, y, k, a in ((468, 158, .7, _deer9()), (392, 146, .78, _c('smile', None, 'up')), (308, 142, .8, _c('kiss', None, 'up')), (222, 142, .82, _c('peace')), (138, 146, .78, _c('hila', None, 'up')), (54, 146, .78, _c('yoel', ('dot', 'smile'), 'up')))], _fi('M10 252L510 246L510 292L10 294Z', '#ffd36b', False) + _ln('M10 252L510 246L510 292L10 294Z', 2.8) + _hw(260, 280, 'הוועדה מאשרת: מותר גם לחזור על הכול', 19)) + '</svg>'
+def K_FOUND():                                              # question 5: the detective has the missing balance
+    return [_ck(_at(806, 482, .56, _c('detect', ('joy', 'grin'), 'left')), _bb(784, 420, ['מצאתי את המזומן!'], 794, 448, 17))]
+def _way9(q):
+    """The way of the evening on an opener: four stations, a tick on what is behind us, and the partner with the kabanos at the station of now."""
+    C, X = {2: '#C9B8FF', 3: '#FFB199', 4: '#FFD270', 5: '#A9CCFF'}, {2: 540, 3: 384, 4: 228, 5: 72}
+    s = _ln('M590 116Q560 100 540 108Q462 132 384 108Q306 86 228 108Q150 130 72 108Q44 100 14 112', 3.4, '#7f93c9')
+    for k, x in X.items(): s += _o(_el(x, 108, 19 if k == q else 16), C[k] if k <= q else '#33467e', 3, False, '#0f1b3d' if k <= q else '#7f93c9') + (_ln(f'M{x - 8} 108L{x - 2} 115L{x + 9} 101', 4.4, '#0f1b3d') if k < q else _hw(x + 4, 116, str(k), 20, '#0f1b3d' if k == q else '#c8d4f2', w=2.6))
+    return '<svg class="way9" viewBox="0 0 600 136" direction="ltr" aria-hidden="true">' + s + _at(X[q], 31, .42, _c('yoel', ('joy', 'grin') if q == 5 else ('dot', 'smile'), 'right')) + _kb9(X[q] + 34, 44, .36, -24) + '</svg>'

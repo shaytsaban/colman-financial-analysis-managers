@@ -21,3 +21,7 @@
 #p-2{--qc:#6d4df2;--qb:#c6b9ff}#p-3{--qc:#c4421f;--qb:#ffb199}#p-4{--qc:#965b00;--qb:#ffd37a}#p-5{--qc:#1a5fb4;--qb:#a9cdff}#p-6{--qc:#1b2d55;--qb:#7fe3d6}
 .pd-art{left:56px;top:88px;width:500px;gap:12px}.pd-ac{width:500px;height:500px}.pd-acap{font-size:22px;white-space:nowrap}.pd-in{width:612px}.pd-h{font-size:54px}
 #f5b .xl-g td[style*="rgb(18, 128, 76)"],#f5b .xl-g td[style*="rgb(196, 50, 28)"]{color:#fff!important}
+/* second design review, 31.12: the panel colour fills the frame of an opener; the way of the evening; no double frame in the notebook; air in the last check */
+#p-1 .pd-ac{background:#ffe9b0}#p-2 .pd-ac{background:#dcd3ff}#p-3 .pd-ac{background:#ffd9cb}#p-4 .pd-ac{background:#ffe9b5}#p-5 .pd-ac{background:#cfe1fb}#p-6 .pd-ac{background:#e3ebff}
+.way9{position:absolute;left:549px;top:488px;width:600px;height:136px}#p-2 .pd-in,#p-3 .pd-in,#p-4 .pd-in,#p-5 .pd-in{margin-top:-64px}
+#w5 .jk8{width:min(292px,74%)}#s-check .wv8{padding:0 12px 10px;box-sizing:border-box}#s-check .task .pk,#s-check .task button{margin-inline-start:8px}

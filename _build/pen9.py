@@ -70,7 +70,7 @@ class PB:
         """An arrow that leaves with the next click."""
         s.steps[-1].setdefault('ar', []).append(['a', round(x1), round(y1), round(x2), round(y2), b, c]); return s
 
-    def ring(s, x, y, t, z=20, c=RED): return s.circ(x + 1, y - z * .5, tw(t, z) / 2 + 12, z * .6 + 7, c)
+    def ring(s, x, y, t, z=20, c=RED): return s.circ(x - 2.5, y - z * .5, tw(t, z) / 2 + 16, z * .6 + 8, c)
     def fly(s, row, x, y, t, c=NAVY): s.steps[-1].setdefault('fl', []).append([row, round(x, 1), round(y - 8, 1), t, c]); return s
 
     def sd(s, x, y, eq, caps, c=NAVY, z=20, src=None):
@@ -123,7 +123,7 @@ class PB:
         s.steps[b0].setdefault('ty', dict(q='כמה '.replace('כ', 'בכ' if TQ9[eq.replace('=  ', '= ')][0] == '@' else 'כ', 1) + TQ9[eq.replace('=  ', '= ')].lstrip('@'), v=res, n=len(how), h=wd))
         return s.ring(x + tw(eq, z) - tw(res, z) / 2, y, res, z)
 
-    def _caps(s, L, x0, y, eq, caps, z, cz=14.5):
+    def _caps(s, L, x0, y, eq, caps, z, cz=15.2):
         """Captions, one under every number of eq that starts at x0; neighbours that are close go down by one line."""
         pos = [(m.start(), m.end()) for m in re.finditer(r'-?\d[\d,.]*', eq.replace('(-', '( '))]
         last = [-1e9, -1e9]
