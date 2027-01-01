@@ -5,7 +5,8 @@ n = lambda s: f'<span class="n">{s}</span>'
 # the recordings of each meeting: (YouTube id or '' until it is uploaded, label)
 REC = {1: [('esIJkot7pak', 'חלק א׳: עד ההפסקה'), ('c-G8rGVlHvk', 'חלק ב׳: אחרי ההפסקה')], 2: [('xTjCtHV8bIE', 'השיעור המלא')], 3: [('YC2izhGAWrY', 'השיעור המלא')], 4: [('FtvLZXZig6k', 'השיעור המלא')], 5: [('UXwhRzXlJwQ', 'השיעור המלא')], 6: [('5RA5rbdL7vo', 'השיעור עד שקף 16. שקפים 17 עד 20 לא נקלטו')], 7: [('l0Vrj_Fqf88', 'השיעור המלא')],
        # one lesson, split in two by a technical fault (Shay, 27.12.2026): both parts must stay, in this order
-       8: [('l0tDV0Y-Kok', 'חלק א׳: שקפים 1 עד 3'), ('bE7fAN8D8_g', 'חלק ב׳: שקפים 4 עד 11')]}
+       8: [('l0tDV0Y-Kok', 'חלק א׳: שקפים 1 עד 3'), ('bE7fAN8D8_g', 'חלק ב׳: שקפים 4 עד 11')],
+       9: [('h7ZawseB2JM', 'השיעור המלא')]}
 
 
 def rec(k, date='5.11.2026'):
@@ -486,7 +487,7 @@ page = f'''<!doctype html>
 <li>שאלה {n(2)}: ממיינים {n(19)} יתרות, מחלצים את העודפים, ומחשבים אחוזים ויחסים</li>
 <li>שאלה {n(3)}: שנה מול שנה, שלושת יחסי הנזילות, ושלוש פעולות שמשנות אותם</li>
 <li>שאלה {n(4)}: קוראים את השאלה ופותחים אותה. הפתרון: במפגש {n(10)}</li>
-</ul>{stop9()}{rec_wait(9, "31.12.2026")}</div>
+</ul>{stop9()}{rec(9, "31.12.2026")}</div>
 <div><h4>חומרי השיעור</h4>
 <div class="grp"><h5>1. בשיעור</h5><div class="links">
 <a class="lk p" href="lectures/lecture-9/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור</b><span class="d">{n(NS9)} שקפים. בכל שאלה: תרשים זרימה ופתרון שהעיפרון מצייר צעד אחר צעד, הגדרות בצד, ו-{n(NX9)} גיליונות Excel שפותרים בתוך השקף. בכל לוח אפשר גם להקליד תשובה ולקבל משוב.</span></span></a>
