@@ -6,7 +6,7 @@ COURSE = 'מימון וניתוח פיננסי למנהלים'
 INST = 'המסלול האקדמי של המכללה למנהל · בית הספר לתקשורת וניהול'
 SEM = 'סמסטר א׳ תשפ״ז'
 LESSON = globals().get('LESSON', 1)
-TOTAL_PARTS = {1: 4, 2: 4, 3: 5, 4: 6, 5: 4, 6: 3, 7: 5, 8: 7, 9: 6}[LESSON]
+TOTAL_PARTS = {1: 4, 2: 4, 3: 5, 4: 6, 5: 4, 6: 3, 7: 5, 8: 7, 9: 4, 10: 4}[LESSON]
 # per lesson: deck title, subtitle, chips, cover line and the next meeting. The meeting dates are not in the syllabus.
 LMETA = {
  1: dict(date='5.11.2026', h1=('חשבונאות פיננסית', 'ומידע לקבלת החלטות'), title='מבוא לחשבונאות פיננסית',
@@ -55,10 +55,16 @@ LMETA = {
          sub='הנושאים של מפגשים 1 עד 7, בחמש שאלות פתוחות. קודם המספרים, ואחריהם ההסבר.', chip='שאלות פתוחות ב-Excel',
          cover='מעטפת הנושאים; מעסקאות לדוחות; מיון יתרות וחילוץ העודפים; שנה מול שנה; גיול, גבייה והחוק; פגישה בבנק; וההסברים הכתובים.',
          next_h='יסודות המימון: ריבית וערך הזמן של הכסף', next_t='שקל היום שווה יותר משקל בעוד שנה. ריבית, ערך עתידי וערך נוכחי, ב-Excel.'),
- # meeting 9 (31.12.2026): meeting 8 stopped at slide 11 (question 1 in numbers), so this deck starts at question 2 (content_e9.py)
- 9: dict(date='31.12.2026', draft=False, autofit=True, h1=('חזרה ותרגול למבחן:', 'שאלות 2 עד 5'), title='חזרה ותרגול למבחן: שאלות 2 עד 5',
+ # meeting 9 (31.12.2026): meeting 8 stopped at slide 11 (question 1 in numbers), so this deck starts at question 2 (content_e9.py). Taught to slide 19,
+ # where question 4 was read and opened (checked on the recording), and cut there on 1.1.2027. Everything after it moved to meeting 10
+ 9: dict(date='31.12.2026', draft=False, autofit=True, h1=('חזרה ותרגול למבחן:', 'שאלות 2 ו-3'), title='חזרה ותרגול למבחן: שאלות 2 ו-3',
          sub='ממשיכים מהמקום שבו עצרנו.', chip='שאלות פתוחות ב-Excel',
-         cover='ממשיכים משאלה 2: מיון יתרות וחילוץ העודפים; שנה מול שנה; גיול, גבייה והחוק; פגישה בבנק; וההסברים הכתובים. לכל שאלה תרשים זרימה, הגדרות, פתרון צעד אחר צעד וגיליון לפתרון עצמי.',
+         cover='ממשיכים משאלה 2: מיון יתרות וחילוץ העודפים; שנה מול שנה; ופתיחה של שאלה 4. לכל שאלה תרשים זרימה, הגדרות, פתרון צעד אחר צעד וגיליון לפתרון עצמי.',
+         next_h='שאלות 4 ו-5', next_t='פותרים את שאלה 4 מההתחלה, עם כל הנתונים. אחריה שאלה 5, הפגישה בבנק, ולסיום ארבע תשובות במילים.'),
+ # meeting 10 (DRAFT, 7.1.2027): question 4 again from its beginning, question 5, and the written answers of questions 2 to 5 (content_e9.py builds both meetings)
+ 10: dict(date='7.1.2027', draft=True, autofit=True, h1=('חזרה ותרגול למבחן:', 'שאלות 4 ו-5'), title='חזרה ותרגול למבחן: שאלות 4 ו-5',
+         sub='ממשיכים מהמקום שבו עצרנו.', chip='שאלות פתוחות ב-Excel',
+         cover='שאלה 4 מההתחלה: גיל החוב, גבייה והמועד שבחוק; שאלה 5: פגישה בבנק; וההסברים הכתובים לשאלות 2 עד 5. לכל שאלה תרשים זרימה, הגדרות, פתרון צעד אחר צעד וגיליון לפתרון עצמי.',
          next_h='יסודות המימון: ריבית וערך הזמן של הכסף', next_t='שקל היום שווה יותר משקל בעוד שנה. ריבית, ערך עתידי וערך נוכחי, ב-Excel.')}[LESSON]
 XSPECS = []        # every live sheet, in deck order: the practice workbooks are built from these
 SL = []            # every slide, in order
@@ -576,5 +582,6 @@ for _f in {1: ['content_l1a.py', 'content_l1d.py', 'content_l1e.py'], 2: ['conte
            6: ['content_x5.py', 'content_l5h.py', 'content_l5v.py', 'content_x6.py', 'content_l6o.py', 'content_l6c.py', 'content_l6s.py'],
            7: ['content_x5.py', 'content_l5h.py', 'content_l5v.py', 'content_x6.py', 'content_x7.py', 'content_l7o.py', 'content_l7d.py', 'content_l7g.py', 'content_l7t.py'],
            8: ['content_x5.py', 'content_l5h.py', 'content_l5v.py', 'content_x6.py', 'content_x7.py', 'content_e8.py'],
-           9: ['content_x5.py', 'content_l5h.py', 'content_l5v.py', 'content_x6.py', 'content_x7.py', 'content_e9.py']}[LESSON]:
+           9: ['content_x5.py', 'content_l5h.py', 'content_l5v.py', 'content_x6.py', 'content_x7.py', 'content_e9.py'],
+           10: ['content_x5.py', 'content_l5h.py', 'content_l5v.py', 'content_x6.py', 'content_x7.py', 'content_e9.py']}[LESSON]:
     exec(R(_f))

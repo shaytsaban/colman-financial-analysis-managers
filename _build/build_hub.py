@@ -40,13 +40,27 @@ def stop8(a, b, c):
             '<p class="st-r">ההקלטה נחצתה לשני חלקים בתחילת השיעור בגלל תקלה טכנית. שניהם כאן, לפי הסדר.</p></div></div>')
 
 
+def at(l, L, i, t='שקף '):
+    """A link to one slide of a deck, by its real number."""
+    return f'<a href="lectures/lecture-{l}/presentation.html#{i}">{t}{n(sn(L, i))}</a>'
+
+
+def stop9():
+    """Where meeting 9 stopped, checked on the recording 1.1.2027: slide q4, question 4 read and opened. The slides after it moved to meeting 10."""
+    a = lambda i, t='שקף ': at(9, SL9, i, t)
+    return ('<div class="stop"><span class="st-n">' + str(sn(SL9, 'q4')) + '</span><div><h4>לאן הגענו במפגש הזה</h4>'
+            f'<p>הגענו עד <a href="lectures/lecture-9/presentation.html#q4"><b>שקף {n(sn(SL9, "q4"))}, ״שאלה 4: כמה באמת ייגבה״</b></a>. פתרנו בעיפרון את שאלה 2 ואת עיקר שאלה 3: ניתוח אופקי ואנכי, ומה פעולה אחת עושה ליחסים.</p>'
+            '<p>את שאלה 4 קראנו ופתחנו, ועוד לא פתרנו. במפגש 10 <a href="#lesson-10">מתחילים אותה מההתחלה</a>, וממשיכים לשאלה 5.</p>'
+            f'<p class="st-r">שקפים שדילגנו עליהם נשארו במצגת, לתרגול בבית: {a("x2")} (שאלה 2), ו{a("x3a", "שקפים ")} עד {a("f3", "")} ו{a("x3c", "שקף ")} (שאלה 3).</p></div></div>')
+
+
 def rec_wait(k, date):
     """A large placeholder until the recording of the meeting is uploaded (Shay, 2026-11-12)."""
     return (f'<div class="rec1" id="rec-{k}"><h4>הקלטת המפגש, {n(date)}</h4><div class="recbig"><div class="rb-in"><span class="rb-play">▶</span>'
             f'<b>הקלטת השיעור</b><span>תועלה כאן אחרי השיעור</span></div></div></div>')
 
 
-UP = [('10 עד 13', 'יסודות המימון: ריבית וערך הזמן של הכסף, ריבית אפקטיבית וריאלית, החלטות השקעה, לוחות שפיצר, וחזרה לקראת הבחינה')]
+UP = [('11 עד 13', 'יסודות המימון: ריבית וערך הזמן של הכסף, ריבית אפקטיבית וריאלית, החלטות השקעה, לוחות שפיצר, וחזרה לקראת הבחינה')]
 D = open(os.path.join(H, '..', 'lectures', 'lecture-1', 'presentation.html'), encoding='utf8').read()
 D2 = open(os.path.join(H, '..', 'lectures', 'lecture-2', 'presentation.html'), encoding='utf8').read()
 D3 = open(os.path.join(H, '..', 'lectures', 'lecture-3', 'presentation.html'), encoding='utf8').read()
@@ -63,8 +77,10 @@ D8 = open(os.path.join(H, '..', 'lectures', 'lecture-8', 'presentation.html'), e
 NS8, NX8 = D8.count('<section class="slide'), D8.count('act xlq')
 D9 = open(os.path.join(H, '..', 'lectures', 'lecture-9', 'presentation.html'), encoding='utf8').read()
 NS9, NX9 = D9.count('<section class="slide'), D9.count('act xlq')
-_ids = lambda D: re.findall(r'<section class="slide[^"]*" id="([^"]+)"', D)
-SL3, SL4, SL5, SL6, SL7, SL8 = _ids(D3), _ids(D4), _ids(D5), _ids(D6), _ids(D7), _ids(D8)
+D10 = open(os.path.join(H, '..', 'lectures', 'lecture-10', 'presentation.html'), encoding='utf8').read()
+NS10, NX10 = D10.count('<section class="slide'), D10.count('act xlq')
+_ids = lambda D: re.findall(r'<section class="slide[^"]*"(?: data-bk="[^"]*")? id="([^"]+)"', D)
+SL3, SL4, SL5, SL6, SL7, SL8, SL9, SL10 = _ids(D3), _ids(D4), _ids(D5), _ids(D6), _ids(D7), _ids(D8), _ids(D9), _ids(D10)
 sn = lambda L, i: L.index(i) + 1          # the slide number of a slide id, as the deck shows it
 NS2, NX2 = D2.count('<section class="slide'), D2.count('act xlq')
 NS, NX, NM = D.count('<section class="slide'), D.count('act xlq'), D.count('class="mc"')
@@ -123,9 +139,15 @@ SOLVE8 = solve(8, [
     ('מה שנתקעתם בו', 'התרגול העצמי והחוברת של אותו מפגש, בכרטיס שלו למעלה', 'השלמה לפי הנושא', 'קובצי הפתרונות של אותו מפגש')],
     'ממפגש 9 עוברים ליסודות המימון.')
 SOLVE9 = solve(9, [
-    ('הגיליונות של שאלות 2 עד 5', 'מצגת מפגש 9, או קובץ התרגול של מפגש 9', 'כל גיליון שלא הספקתם בכיתה: ממלאים את התאים הצהובים, ולוחצים ״בדיקה״', 'התשובות בשקף, או קובץ הפתרונות של מפגש 9'),
-    ('ארבע התשובות במילים', 'מצגת מפגש 9, חלק 6', 'משפט תשובה, מספר שתומך בו, ומה הוא אומר', 'המחוון שליד כל תשובה')],
-    'במפגש 10 מתחילים את יסודות המימון.')
+    ('שאלה 2: הגיליון', f'{at(9, SL9, "q2", "השאלה בשקף ")}, {at(9, SL9, "x2", "הגיליון בשקף ")}. או בקובץ התרגול של מפגש 9', 'אחוזים מהמכירות ומהנכסים, העודפים ושלושת היחסים', 'הפתרון שבאותו שקף, או קובץ הפתרונות של מפגש 9'),
+    ('שאלה 3, סעיפים א עד ג: ארבעה גיליונות', f'{at(9, SL9, "q3", "השאלה בשקף ")}, {at(9, SL9, "x3a", "הגיליונות בשקפים ")} עד {at(9, SL9, "f3", "")}. או בקובץ התרגול', 'ניתוח אופקי ואנכי, מבנה המאזן ושלושת היחסים, לשתי שנים', 'הפתרון שבאותו שקף, או קובץ הפתרונות'),
+    ('שאלה 3, סעיף ד: שלוש פעולות', f'{at(9, SL9, "p3c", "הדוגמה בעיפרון בשקף ")}, {at(9, SL9, "x3c", "הגיליון בשקף ")}. או בקובץ התרגול', 'מה כל פעולה עושה ליחסים, ומה היא עושה לקופה', 'הפתרון שבאותו שקף, או קובץ הפתרונות')],
+    '<b>עוד לא:</b> שאלות 4 ו-5. נפתור אותן במפגש 10, והתרגול שלהן נמצא בקובץ של מפגש 10.')
+SOLVE10 = solve(10, [
+    ('הגיליונות של שאלה 4', f'{at(10, SL10, "q4", "השאלה בשקף ")}, {at(10, SL10, "f4", "הגיליונות בשקפים ")} ו-{at(10, SL10, "x4", "")}. או בקובץ התרגול של מפגש 10', 'גיל החוב, גבייה צפויה, יחס שוטף מציאותי, והמועד שבחוק', 'הפתרון שבאותו שקף, או קובץ הפתרונות של מפגש 10'),
+    ('הגיליונות של שאלה 5', f'{at(10, SL10, "q5", "השאלה בשקף ")}, הגיליונות בשקפים {at(10, SL10, "f5", "")}, {at(10, SL10, "x5a", "")}, {at(10, SL10, "f5b", "")} ו-{at(10, SL10, "x5c", "")}. או בקובץ התרגול', 'חילוץ יתרות, מחזור המזומנים, מקורות ושימושים, והחלטה', 'הפתרון שבאותו שקף, או קובץ הפתרונות'),
+    ('ארבע התשובות במילים', f'{at(10, SL10, "w2", "שקפים ")} עד {at(10, SL10, "w5", "")}', 'משפט תשובה, מספר שתומך בו, ומה הוא אומר', 'המחוון שליד כל תשובה')],
+    'ליסודות המימון עוברים אחרי שמסיימים את שאלות 4 ו-5.')
 def bk(m):
     """The part of the exercise booklet that belongs to meeting m: only exercises on what that meeting taught."""
     ids = MEET[m]
@@ -136,7 +158,7 @@ def bk(m):
             f'<a class="lk r" href="materials/booklet-m{m}-solutions.pdf" target="_blank" rel="noopener"><span class="e">✅</span><span><b>הפתרונות שלהם (PDF)</b><span class="d">הנוסחה בכל תא, התוצאה והמסקנה.</span></span></a>'
             f'<a class="lk r" href="materials/booklet-m{m}-solutions.xlsx" download><span class="e">✅</span><span><b>קובץ הפתרונות שלהם (Excel)</b><span class="d">אותם גיליונות, עם נוסחאות חיות.</span></span></a>'
             '</div></div>')
-ups = ''.join(f'<li><span class="un" style="width:auto;height:auto;padding:5px 12px;white-space:nowrap;flex:none">{" עד ".join(n(x) for x in i.split(" עד "))}</span><span>{t}</span><em>בקרוב</em></li>' for i, t in UP)
+ups = ''.join(f'<li><span class="un" style="display:block;width:auto;height:auto;padding:5px 12px;white-space:nowrap;flex:none">{" עד ".join(n(x) for x in i.split(" עד "))}</span><span>{t}</span><em>בקרוב</em></li>' for i, t in UP)
 src = open(os.path.join(H, '..', '..', 'finance-for-managers', 'index.html'), encoding='utf8').read()
 css = re.search(r'<style>(.*?)</style>', src, re.S).group(1)
 css += '''
@@ -457,15 +479,14 @@ page = f'''<!doctype html>
 {SOLVE8}
 </article>
 <article class="lec" id="lesson-9">
-<div class="lec-head"><div class="lec-n">9</div><div><h3>חזרה ותרגול למבחן: שאלות 2 עד 5</h3><div class="sub">מפגש {n(9)} · {n("31.12.2026")}</div></div></div>
+<div class="lec-head"><div class="lec-n">9</div><div><h3>חזרה ותרגול למבחן: שאלות 2 ו-3</h3><div class="sub">מפגש {n(9)} · {n("31.12.2026")}</div></div></div>
 <div class="lec-body">
 <div><h4>מה לומדים בשיעור</h4><ul class="learn">
 <li>ממשיכים בדיוק מהמקום שבו עצרנו במפגש {n(8)}: אחרי החלק המספרי של שאלה {n(1)}</li>
 <li>שאלה {n(2)}: ממיינים {n(19)} יתרות, מחלצים את העודפים, ומחשבים אחוזים ויחסים</li>
 <li>שאלה {n(3)}: שנה מול שנה, שלושת יחסי הנזילות, ושלוש פעולות שמשנות אותם</li>
-<li>שאלה {n(4)}: גיל החוב, כמה באמת ייגבה, ומה המועד שבחוק</li>
-<li>שאלה {n(5)}: יתרות שנמחקו, מחזור המזומנים, מקורות ושימושים, והמלצה לבנק</li>
-</ul>{rec_wait(9, "31.12.2026")}</div>
+<li>שאלה {n(4)}: קוראים את השאלה ופותחים אותה. הפתרון: במפגש {n(10)}</li>
+</ul>{stop9()}{rec_wait(9, "31.12.2026")}</div>
 <div><h4>חומרי השיעור</h4>
 <div class="grp"><h5>1. בשיעור</h5><div class="links">
 <a class="lk p" href="lectures/lecture-9/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור</b><span class="d">{n(NS9)} שקפים. בכל שאלה: תרשים זרימה ופתרון שהעיפרון מצייר צעד אחר צעד, הגדרות בצד, ו-{n(NX9)} גיליונות Excel שפותרים בתוך השקף. בכל לוח אפשר גם להקליד תשובה ולקבל משוב.</span></span></a>
@@ -474,12 +495,36 @@ page = f'''<!doctype html>
 <a class="lk s" href="lectures/lecture-9/summary.pdf"><span class="e">📄</span><span><b>סיכום השיעור (PDF)</b><span class="d">כל תוכן המצגת במסמך אחד.</span></span></a>
 </div></div>
 <div class="grp"><h5>3. תרגול</h5><div class="links">
-<a class="lk x" href="materials/practice-9.xlsx" download><span class="e">📊</span><span><b>קובץ התרגול של מפגש 9 (Excel)</b><span class="d">שאלות {n(2)} עד {n(5)}: הנתונים מלאים, והתאים הצהובים ריקים.</span></span></a>
+<a class="lk x" href="materials/practice-9.xlsx" download><span class="e">📊</span><span><b>קובץ התרגול של מפגש 9 (Excel)</b><span class="d">שאלות {n(2)} ו-{n(3)}, {n(7)} גיליונות: הנתונים מלאים, והתאים הצהובים ריקים.</span></span></a>
 <a class="lk r" href="materials/practice-9-solutions.xlsx" download><span class="e">✅</span><span><b>קובץ הפתרונות של מפגש 9 (Excel)</b><span class="d">אותם גיליונות עם נוסחאות חיות. פותחים רק אחרי שפותרים.</span></span></a>
 </div></div>
 </div>
 </div>
 {SOLVE9}
+</article>
+<article class="lec" id="lesson-10">
+<div class="lec-head"><div class="lec-n">10</div><div><h3>חזרה ותרגול למבחן: שאלות 4 ו-5</h3><div class="sub">מפגש {n(10)} · {n("7.1.2027")}</div></div></div>
+<div class="lec-body">
+<div><h4>מה לומדים בשיעור <span class="draft">טיוטה</span></h4><ul class="learn">
+<li>ממשיכים מהמקום שבו עצרנו במפגש {n(9)}: שאלה {n(4)}, מההתחלה ועם כל הנתונים</li>
+<li>שאלה {n(4)}: גיל החוב, כמה באמת ייגבה, ומה המועד שבחוק</li>
+<li>שאלה {n(5)}: יתרות שנמחקו, מחזור המזומנים, מקורות ושימושים, והמלצה לבנק</li>
+<li>ארבע תשובות במילים, לשאלות {n(2)} עד {n(5)}, ומחוון לבדיקה עצמית</li>
+</ul>{rec_wait(10, "7.1.2027")}</div>
+<div><h4>חומרי השיעור</h4>
+<div class="grp"><h5>1. בשיעור</h5><div class="links">
+<a class="lk p" href="lectures/lecture-10/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור (טיוטה)</b><span class="d">{n(NS10)} שקפים. בכל שאלה: תרשים זרימה ופתרון שהעיפרון מצייר צעד אחר צעד, הגדרות בצד, ו-{n(NX10)} גיליונות Excel שפותרים בתוך השקף. בכל לוח אפשר גם להקליד תשובה ולקבל משוב.</span></span></a>
+</div></div>
+<div class="grp"><h5>2. אחרי השיעור, לחזרה</h5><div class="links">
+<a class="lk s" href="lectures/lecture-10/summary.pdf"><span class="e">📄</span><span><b>סיכום השיעור (PDF, טיוטה)</b><span class="d">כל תוכן המצגת במסמך אחד.</span></span></a>
+</div></div>
+<div class="grp"><h5>3. תרגול</h5><div class="links">
+<a class="lk x" href="materials/practice-10.xlsx" download><span class="e">📊</span><span><b>קובץ התרגול של מפגש 10 (Excel)</b><span class="d">שאלות {n(4)} ו-{n(5)}, {n(6)} גיליונות: הנתונים מלאים, והתאים הצהובים ריקים.</span></span></a>
+<a class="lk r" href="materials/practice-10-solutions.xlsx" download><span class="e">✅</span><span><b>קובץ הפתרונות של מפגש 10 (Excel)</b><span class="d">אותם גיליונות עם נוסחאות חיות. פותחים רק אחרי שפותרים.</span></span></a>
+</div></div>
+</div>
+</div>
+{SOLVE10}
 </article>
 <h2 class="sec" style="margin-top:36px">הנושאים הבאים</h2>
 <ul class="ups">{ups}</ul>

@@ -7,7 +7,7 @@ MODE = 'deck'
 LESSON = int(sys.argv[1]) if len(sys.argv) > 1 else 1
 exec(R('content_a.py'))
 # styles of the 2026-11-24 review round, from meeting 4 on only: taught decks rebuild byte-identical
-L4CSS = (('\n' + R('deck_l4.css')) if LESSON >= 4 else '') + (('\n' + R('deck_l5.css') + '\n' + R('deck_l5x.css')) if LESSON >= 5 else '') + (('\n' + R('deck_l6.css')) if LESSON >= 6 else '') + (('\n' + R('deck_l7.css')) if LESSON >= 7 else '') + (('\n' + R('deck_l8.css')) if LESSON >= 8 else '') + (('\n' + R('board9.css') + '\n' + R('deck_l9.css')) if LESSON >= 9 else '')
+L4CSS = (('\n' + R('deck_l4.css')) if LESSON >= 4 else '') + (('\n' + R('deck_l5.css') + '\n' + R('deck_l5x.css')) if LESSON >= 5 else '') + (('\n' + R('deck_l6.css')) if LESSON >= 6 else '') + (('\n' + R('deck_l7.css')) if LESSON >= 7 else '') + (('\n' + R('deck_l8.css')) if LESSON >= 8 else '') + (('\n' + R('board9.css') + '\n' + R('deck_l9.css')) if LESSON >= 9 else '') + (('\n' + R('deck_l10.css')) if LESSON >= 10 else '')
 
 HEAD = f'{COURSE} · מפגש {LESSON}' + (f' · {LMETA["date"]}' if LMETA['date'] else '')
 
@@ -17,7 +17,7 @@ def render(s, total):
     if k == 'title' and s.get('hook'):   # from meeting 9: the deck opens on a concrete question of its own story, beside a cartoon that the pencil draws
         hk = s['hook']
         return ('<section class="slide dark s1 on hk9" id="s-title" data-title="פתיחה"><div class="hk-t">'
-                f'<div class="kick" style="color:#ffb199"><span>{TX(HEAD)}</span></div><h1>{TX(hk["h"])}</h1>' + ''.join(f'<p>{TX(x)}</p>' for x in hk['p'])
+                f'<div class="kick" style="color:#ffb199"><span>{TX(HEAD + (" · טיוטה" if LMETA.get("draft") else ""))}</span></div><h1>{TX(hk["h"])}</h1>' + ''.join(f'<p>{TX(x)}</p>' for x in hk['p'])
                 + f'<div class="hk-q">{TX(hk["q"])}</div></div><div class="hk-a">{hk["art"]}</div>'
                 f'<div class="hk-f"><b>ד״ר שי צבאן</b> · {INST} · {SEM}</div></section>')
     if k == 'title':

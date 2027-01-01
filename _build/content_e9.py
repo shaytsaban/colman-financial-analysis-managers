@@ -2,6 +2,10 @@
 # so this deck opens at question 2 and goes to question 5, and then the written answers of these four questions. The questions, the flying boards and
 # the live sheets are the ones of content_e8.py, taken from it block by block (meeting 8 itself does not change). New here: a flowchart that the pencil
 # draws for every process, a pencil solution of one calculation of each kind with its definitions at the side (boards9.py), and hand drawn comics (toons9.py).
+# On 31.12.2026 the class read question 4 and opened it on slide 19, and stopped there. Since 1.1.2027 this file builds two meetings from the same questions:
+# meeting 9 keeps slides 1 to 19 as taught and ends, and meeting 10 (7.1.2027) starts question 4 again from its beginning and goes on to the written answers.
+L10 = LESSON == 10
+_PT = (lambda q: {4: 2, 5: 3}.get(q, q + 20)) if L10 else (lambda q: q)      # the part of the deck in which question q stands (above 20: not in this deck)
 _E8 = R('content_e8.py')
 def _cut(a, b=None):
     i = _E8.index(a); assert _E8.count(a) == 1, a
@@ -10,29 +14,37 @@ def _cut(a, b=None):
 _MARK = '# ================================================================= '
 _sub9 = lambda t, *L: [t := t.replace(a, b) if t.count(a) else (_ for _ in ()).throw(AssertionError(a)) for a, b in L][-1]
 
-exec(compile(_sub9(_E8[:_E8.index(_MARK + 'part 1: the envelope')], ('practice-8.xlsx', 'practice-9.xlsx'), ("SL.append(dict(id='s-title'", "0 and SL.append(dict(id='s-title'")), 'e8-head', 'exec'))
+exec(compile(_sub9(_E8[:_E8.index(_MARK + 'part 1: the envelope')], ('practice-8.xlsx', f'practice-{LESSON}.xlsx'), ("SL.append(dict(id='s-title'", "0 and SL.append(dict(id='s-title'")), 'e8-head', 'exec'))
 STAGES.update({
     2: [('q2', 'השאלה והדרך'), ('f2', 'לוח המיון (א)'), ('p2', 'חילוץ ויחסים ✏️'), ('x2', 'הגיליון (ב, ג, ד)'), ('w2', 'ההסבר')],
     3: [('q3', 'השאלה והדרך'), ('p3', 'אופקי ואנכי ✏️'), ('x3a', 'רווח והפסד (א)'), ('x3b', 'הנכסים (ב)'), ('x3e', 'המקורות (ב)'), ('f3', 'היחסים (ג)'), ('p3c', 'פעולה ✏️'), ('x3c', 'שלוש פעולות (ד)'), ('w3', 'ההסבר')],
     4: [('q4', 'השאלה והדרך'), ('f4', 'לוח הגיול (א)'), ('p4', 'גבייה וימים ✏️'), ('x4', 'הגיליון (ב, ג, ד)'), ('w4', 'ההסבר')],
     5: [('q5', 'השאלה וחילוץ (א)'), ('f5', 'הימים (ב)'), ('p5', 'המחזור ✏️'), ('x5a', 'שנה מול שנה (ב)'), ('p5b', 'התרשים ✏️'), ('f5b', 'מקורות (ג)'), ('p5c', 'ההחלטה ✏️'), ('x5c', 'המעבדה (ד)'), ('w5', 'ההמלצה')]})
+if L10: STAGES.update({2: [('w2', 'ההסבר')], 3: [('w3', 'ההסבר')]})
+else: STAGES.update({2: STAGES[2][:-1], 3: STAGES[3][:-1], 4: STAGES[4][:1]})
 exec(compile(_cut('TOPICS = [', "opener(1, 'המעטפת'"), 'e8-topics', 'exec'))
 exec(open(os.path.join(H, 'art8.py'), encoding='utf8').read())
 if MODE == 'deck': exec(open(os.path.join(H, 'toons9.py'), encoding='utf8').read())
 _t9 = lambda k, *a: globals()[k](*a) if MODE == 'deck' else ''
 
-SL.append(dict(id='s-title', title='פתיחה', kind='title', part=None, h='חזרה ותרגול למבחן: שאלות 2 עד 5', body='', cls='', kick=None,
-               hook=dict(h='190,000 ש״ח הון עצמי.<br><span style="color:#7fe3d6">אז אפשר לקנות אולפן?</span>',
+_HK10 = dict(h='תשע חשבוניות פתוחות.<br><span style="color:#7fe3d6">יהיה ממה לשלם?</span>',
+             p=['משרד הפרסום ״מדיה ישרה״, 31.12.2027. הלקוחות חייבים לו 420 אלפי ש״ח, והוא עצמו צריך לשלם 420 אלפי ש״ח בתוך שנה.', 'על הנייר הכול בסדר: היחס השוטף הוא 1.30.', '<b>אבל חשבונית אחת מחכה לתשלום כבר 130 יום.</b>'],
+             q='כמה מהכסף באמת ייכנס?', art=_t9('C_HOOK10'))
+SL.append(dict(id='s-title', title='פתיחה', kind='title', part=None, h=LMETA['title'], body='', cls='', kick=None,
+               hook=_HK10 if L10 else dict(h='190,000 ש״ח הון עצמי.<br><span style="color:#7fe3d6">אז אפשר לקנות אולפן?</span>',
                          p=['הפודקאסט ״קול הרחוב״, 31.12.2026. שותף חדש פותח את המאזן, ורואה הון עצמי של 190,000 ש״ח.', 'הוא כבר מצא אולפן שני, ומבקש לשלם עליו מההון העצמי.', '<b>ואז הוא פותח את הקופה, ומוצא בה 58,000 ש״ח.</b>'],
                          q='איפה שאר ההון העצמי?', art=_t9('C_HOOK'))))
 
 # ================================================================= part 1: where we are
-opener(1, 'ממשיכים משאלה 2', 'איפה עצרנו, ומה עושים היום', ['מה כבר פתרנו במפגש 8', 'איך פותרים היום כל שאלה: תרשים, לוח, עיפרון, גיליון'], 5, art=('book', 'ממשיכים'))
+opener(1, 'ממשיכים משאלה 4' if L10 else 'ממשיכים משאלה 2', 'איפה עצרנו, ומה עושים היום', ['מה כבר פתרנו במפגשים 8 ו-9', 'מה לוקחים משאלות 2 ו-3 לשאלות של היום'] if L10 else ['מה כבר פתרנו במפגש 8', 'איך פותרים היום כל שאלה: תרשים, לוח, עיפרון, גיליון'], 5, art=('book', 'ממשיכים'))
 _R9 = [(1, 'מעסקאות לדוחות', 'נפתרה במפגש 8: טבלת הזהות, שני הדוחות ושלושת היחסים.', 'done'), (2, 'הערימה המעורבבת', '19 יתרות בלי סדר, ועודפים שצריך לחלץ.', 'cur'), (3, 'שנה מול שנה', 'המכירות עלו ברבע, והקופה כמעט ריקה.', ''),
-       (4, 'כמה באמת ייגבה', 'יחס שוטף 1.30. האם יהיה ממה לשלם?', ''), (5, 'פגישה בבנק', 'שתי יתרות נמחקו, והבנק צריך להחליט.', '')]
+       (4, 'כמה באמת ייגבה', 'יחס שוטף 1.30. פותחים היום, ופותרים במפגש 10.', ''), (5, 'פגישה בבנק', 'שתי יתרות נמחקו. פותרים במפגש 10.', '')]
+if L10: _R9 = [(1, 'מעסקאות לדוחות', 'נפתרה במפגש 8.', 'done'), (2, 'הערימה המעורבבת', 'נפתרה במפגש 9: מיון, עודפים, אחוז ויחס.', 'done'), (3, 'שנה מול שנה', 'נפתרה בעיפרון במפגש 9. הגיליונות: לתרגול בבית.', 'done'),
+               (4, 'כמה באמת ייגבה', 'נפתחה בסוף מפגש 9. היום מתחילים אותה מההתחלה.', 'cur'), (5, 'פגישה בבנק', 'שתי יתרות נמחקו, והבנק צריך להחליט.', '')]
 _W9 = [('🗺️', 'תרשים זרימה', 'העיפרון מצייר את הדרך, צעד אחר צעד.'), ('🧲', 'לוח', 'אתם מעבירים כל מספר למקום שלו.'), ('✏️', 'פתרון בעיפרון', 'חישוב אחד מכל סוג, והגדרה בצד לכל מונח.'), ('📊', 'גיליון Excel', 'אתם פותרים את השאר, בתוך השקף.')]
-S('s-now', 'איפה אנחנו', 'שאלה 1 מאחורינו. היום: שאלות 2 עד 5',
-  '<div class="r9">' + ''.join(f'<div class="{c}" style="--qc:{QCOL[q]}"><i>{q}</i><b>{TX(t)}</b><span>{TX(d)}</span></div>' for q, t, d, c in _R9) + '</div><h3 class="h9">' + TX('כל שאלה, באותם ארבעה צעדים') + '</h3><div class="w9">'
+if L10: _W9 = [('💰', 'הון עצמי אינו קופה', 'הוא מספר מי מימן את העסק, ולא כמה כסף יש בו.'), ('📈', 'המכירות עלו. והרווח?', 'בודקים כמה נשאר מכל 100 ש״ח של מכירות.'), ('🪟', 'היחס עלה, והקופה ריקה', 'תשלום לספקים ביום האחרון של השנה הוא קישוט חלונות.'), ('⏳', 'ומה עוד לא בדקנו?', 'היחס השוטף סופר כל חוב של לקוח. כמה ממנו ייכנס, ומתי? זו שאלה 4.')]
+S('s-now', 'איפה אנחנו', 'שאלות 1 עד 3 מאחורינו. היום: שאלות 4 ו-5' if L10 else 'שאלה 1 מאחורינו. היום: שאלות 2 ו-3, ופתיחה של שאלה 4',
+  '<div class="r9">' + ''.join(f'<div class="{c}" style="--qc:{QCOL[q]}"><i>{q}</i><b>{TX(t)}</b><span>{TX(d)}</span></div>' for q, t, d, c in _R9) + '</div><h3 class="h9">' + TX('מה לוקחים משאלות 2 ו-3' if L10 else 'כל שאלה, באותם ארבעה צעדים') + '</h3><div class="w9">'
   + ''.join(ST(i + 1, f'<em>{e}</em><b>{TX(t)}</b><span>{TX(d)}</span>', cls='card') for i, (e, t, d) in enumerate(_W9)) + '</div>', kick='חלק 1 · איפה אנחנו')
 
 
@@ -44,7 +56,7 @@ def PEN(sid, q, title, h, text):
 
 def _q9(q, *L):
     t = _cut(_MARK + f'question {q}', _MARK + ('part 7' if q == 5 else f'question {q + 1}'))
-    return _sub9(t, (f'opener({q + 1}, ', f'opener({q}, '), *L)
+    return _sub9(t, (f'opener({q + 1}, ', f'opener({_PT(q)}, '), *L)
 
 
 def _x9(t, name): exec(compile(t, name, 'exec'), globals())
@@ -86,6 +98,7 @@ _x9(_c, 'e9-q3c')
 # ================================================================= question 4
 _t4 = _q9(4, ("hints=['במציאותי: כל נכס", "done='מה לוקחים: היחס השוטף סופר כל חוב של לקוח. לפני שמתחייבים לשלם, בודקים כמה מזה ייכנס, ומתי.',\n    hints=['במציאותי: כל נכס"), ('והחוב שעבר את המועד שבחוק (עמודה J).', 'והחוב שעבר את המועד שבחוק (עמודה J). לפני שמסכמים בעמודה J, כתבו בצ׳אט אילו חשבוניות באיחור.'), ('היחס המציאותי 0.96, מתחת ל-1.', 'היחס השוטף המציאותי 0.96, מתחת ל-1.'), ('אחוזי הגבייה והמימוש הם לחודשיים הקרובים.', 'אחוזי הגבייה, ואחוז המלאי שיהפוך למזומן, הם לחודשיים הקרובים.'), ('מלאי ערכות מיתוג (אחוז מימוש 25%)', 'מלאי ערכות מיתוג (25% ממנו צפויים להפוך למזומן)'), ('והמלאי לפי אחוז המימוש.', 'והמלאי לפי החלק שצפוי להפוך למזומן: 25%.'),
     ('לפי הסדר: כמה צפוי להיגבות (עמודה D), היחסים', 'השלימו לפי הסדר: הסכומים והגבייה הצפויה (עמודות B עד D), היחסים'), ('במאזן 546, ובקופה צפויים 402.5. מולם 420 לתשלום.', 'במאזן 546, ובחודשיים הקרובים צפויים לקופה 402.5. מולם 420 לתשלום.'), ('עסק פרטי שלא סיכם אחרת 45. משווים לעמודה I.', 'עסק פרטי שלא סיכם אחרת 45. משווים לעמודה I, ומחברים רק חשבוניות שהימים שלהן גדולים מהמועד.'))
+if not L10: _t4 = _sub9(_t4, ("['לוח הגיול: כל חשבונית לפי גיל החוב', 'אחוזי גבייה ויחס שוטף מציאותי', 'ימי לקוחות, ומה מותר לפי החוק'], 25", "['קוראים את השאלה ואת כל הנתונים', 'פותחים בתרשים: מהחשבונית אל הקופה', 'את הפתרון משלימים במפגש 10, מההתחלה'], 10"))
 _i = _t4.index("BIG('x4', 4,"); _i = _t4.rindex("\n_d = {", 0, _i) + 1
 _x9(_t4[:_i], 'e9-q4a')
 PEN('p4', 4, 'פתרון בעיפרון: גבייה, יחס מציאותי וימי לקוחות', 'כמה ייכנס, וכמה חסר? בעיפרון',
@@ -117,23 +130,53 @@ PEN('p5c', 5, 'פתרון בעיפרון: כמה כסף פעולה אחת משח
     ['לקוחות היום: 80 כפול 1,825 חלקי 365 = 400.', 'לקוחות אחרי הפעולה: 60 כפול 1,825 חלקי 365 = 300.', 'כסף שמשתחרר: 400 - 300 = 100.', 'חסר מתוך הבקשה: 150 - 100 = 50.'])
 _x9(_t5[_j:], 'e9-q5c')
 
-# ================================================================= part 6: the written answers of questions 2 to 5, and the design layer
+# ================================================================= each meeting keeps its own slides and its own sheets
+_QS9 = {q: next(s['body'] for s in SL if s['id'] == f'q{q}') for q in (2, 3)}   # the full questions 2 and 3, for the written answers of meeting 10
+_OUT = (lambda i: re.fullmatch(r'[qfxp][23][a-e]?|p-2[23]', i)) if L10 else (lambda i: re.fullmatch(r'[fpx]4|[qfxp]5[a-c]?|p-5', i))
+SL[:] = [s for s in SL if not _OUT(s['id'])]; XSPECS[:] = [x for x in XSPECS if not _OUT(x['sid'])]
+if not L10:
+    for _s in SL:
+        if _s['id'] == 'q4': _s['body'] = _s['body'].replace('practice-9.xlsx', 'practice-10.xlsx')   # the sheets of question 4 are in the workbook of meeting 10
+
+# ================================================================= the last part: the written answers of questions 2 to 5 (meeting 10), and the design layer
+_QP = {1: 0, 2: 4, 3: 5, 4: 6} if L10 else {1: 0, 2: 2, 3: 3, 4: 4}      # the question of every part (0: the opening, 6: the written answers)
+def _topics_pdf():
+    o = '<p>' + TX('סמנו נושאים לחזרה. ליד כל נושא: השקף שבו הוא נלמד.') + '</p>'
+    for l in range(1, 8): o += f'<p><b>מפגש <span class="n">{l}</span>.</b> ' + ', '.join(TX(f'{t} (שקף {PK(l, i)[1]})') for t, m, i, q in TOPICS if m == l) + '.</p>'
+    return o
 _t7 = _cut(_MARK + 'part 7')
-_i, _j = _t7.index("OW('w1', 1,"), _t7.index("OW('w2', 2,")
-_t7 = _sub9(_t7[:_i] + _t7[_j:], ('ובאותה שנה חולקו לבעלים 168', 'ובאותה שנה הוכרז ושולם דיבידנד של 168'), ('בפועל צפויים 402.5', 'בחודשיים הקרובים צפויים 402.5'),
+_i, _j, _k = _t7.index("OW('w1', 1,"), _t7.index("OW('w2', 2,"), _t7.index("SL.append(dict(id='s-end'")
+_tw, _t7 = _t7[:_i] + _t7[_j:_k], _t7[_k:]
+_tw = _sub9(_tw, ('ובאותה שנה חולקו לבעלים 168', 'ובאותה שנה הוכרז ושולם דיבידנד של 168'), ('בפועל צפויים 402.5', 'בחודשיים הקרובים צפויים 402.5'),
             ('ואיזה נכס שוטף, מלבד המלאי, אינו נספר ביחס המהיר?', 'ואיזה עוד נכס שוטף אינו נספר ביחס המהיר, מלבד המלאי? (הוא אינו מופיע במאזן של ״קול הרחוב״.)'), ('כתבו לבעלים של ״אולפני צליל״ תשובה למנכ״ל, בחמישה עד שמונה משפטים.', 'המנכ״ל של ״אולפני צליל״ כתב לבעלים שהשנה מצוינת. מה דעתכם? כתבו לבעלים חמישה עד שמונה משפטים.'),
             ('לדחות בשלב הזה. החברה מבקשת 150, וזו בדיוק התוספת לכסף שתקוע במחזור: 330 לעומת 180.', 'המלצה ברורה, למשל לדחות בשלב הזה. גם אישור בתנאים מתקבל, אם הוא מנומק. הסכום המבוקש, 150, שווה לתוספת לכסף התקוע במחזור, אבל התוספת כבר מומנה. לכן מבררים למה מיועד הכסף.'),
             ('גבייה תוך 60 יום ומלאי של 70 יום משחררים 160.', 'גבייה תוך 60 יום, כמו ב-2026, ומלאי של 70 יום, לעומת 80 ב-2026, אמורים לשחרר 160 בהדרגה.'), ('ועלולה להשאיר חנויות בלי ספרים.', 'ועלולה להשאיר חנויות בלי ספרים. תשלום לספקים אחרי 70 יום עלול לחרוג מהמועד שבחוק.'),
             ('איחור מזכה בהצמדה וריבית.', 'איחור של משרד ממשלתי או רשות מקומית מזכה בהפרשי הצמדה וריבית.'), ("'הנושאים התאורטיים: פיננסית מול ניהולית, בסיס מצטבר, מגבלות היחסים', ", ''),
-            ('גם חישוב לפי העלות ביום, 120 לשתי הפעולות יחד, מתקבל כשמסבירים אותו.', 'גם חישוב לפי העלות ביום מתקבל כשמסבירים אותו: 40 ימים פחות, כפול 3 ביום, הם 120, וחסרים עוד 30.'), ("opener(7, 'מהמספרים להסבר', 'אותן חמש שאלות, ועכשיו במילים'", "opener(6, 'מהמספרים להסבר', 'אותן ארבע שאלות, ועכשיו במילים'"), ("_q = _s['part'] - 1\n", "_q = {1: 0}.get(_s['part'], _s['part'])\n"),
+            ('גם חישוב לפי העלות ביום, 120 לשתי הפעולות יחד, מתקבל כשמסבירים אותו.', 'גם חישוב לפי העלות ביום מתקבל כשמסבירים אותו: 40 ימים פחות, כפול 3 ביום, הם 120, וחסרים עוד 30.'), ("opener(7, 'מהמספרים להסבר', 'אותן חמש שאלות, ועכשיו במילים'", "opener(4, 'מהמספרים להסבר', 'שאלות 2 עד 5, ועכשיו במילים'"),
+            # the results of question 2 stand beside its written answer: it was solved a meeting earlier
+            ("PK(3, 'r2-re'))])\n", "PK(3, 'r2-re'))],\n   nums='מהפתרון במפגש 9, ל-31.12.2026: מזומן 58,000. סך הנכסים 380,000. הון עצמי 190,000, ומתוכו עודפים 100,000. יחס שוטף 2.00. הרווח הנקי של השנה 95,480, ולא הוכרז דיבידנד.')\n"),
+            ("return '<p>' + TX('עברו על טבלת הנושאים בחלק 1, וסמנו נושאים לחזרה. ליד כל נושא מופיע מספר השקף שבו נלמד.') + '</p>'", "return _topics_pdf()"))
+_t7 = _sub9(_t7, ("_q = _s['part'] - 1\n", "_q = _QP[_s['part']]\n"),
             ("LMETA['sub'] += '<span class=\"cv8\">'", "_cv8 = '<span class=\"cv8\">'"), ("if re.fullmatch(r'w[1-5]', _s['id'])", "if re.fullmatch(r'w[2-5]', _s['id'])"), ("_m = re.match(r'[qfxw](\\d)', _s['id'])", "_m = re.match(r'[qfxwp](\\d)', _s['id'])"), ("os.path.join(H, 'toons8.py')", "os.path.join(H, 'toons9.py')"))   # the names of the cast are reused inside the questions, so it is loaded again here
-_x9(_t7, 'e9-w')
+if L10: _x9(_tw, 'e9-w')
+_x9(_t7, 'e9-design')
 
 # the hand drawn cast of meeting 9: a small drawing on every opener, and the whole cast on the last slide (toons9.py)
 if MODE == 'deck':
-    _C9 = {1: 'ד״ר שי צבאן מחדד עיפרון. שאלה 1 כבר נפתרה', 2: '19 יתרות נפלו על השולחן. גם המיקרופון בהלם', 3: 'המכירות עלו ב-25%. הארנק טרם עודכן', 4: 'הגבייה בטלפון. הראש, כרגיל, מחוץ לתמונה', 5: 'מגיעים לבנק עם שתי יתרות חסרות וקבנוס אחד', 6: 'כותבים בעיפרון. הקבנוס אינו כלי כתיבה'}
+    _C9 = {0: 'ד״ר שי צבאן מחדד עיפרון. ' + ('שלוש שאלות כבר נפתרו' if L10 else 'שאלה 1 כבר נפתרה'), 2: '19 יתרות נפלו על השולחן. גם המיקרופון בהלם', 3: 'המכירות עלו ב-25%. הארנק טרם עודכן', 4: 'הגבייה בטלפון. הראש, כרגיל, מחוץ לתמונה', 5: 'מגיעים לבנק עם שתי יתרות חסרות וקבנוס אחד', 6: 'כותבים בעיפרון. הקבנוס אינו כלי כתיבה'}
     for _s in SL:
-        if _s['kind'] == 'opener': _s['art'] = (_op(_s['part']) + ('</div>' + _way9(_s['part']) + '<div hidden>' if 2 <= _s['part'] <= 5 else ''), _C9[_s['part']])
+        if _s['kind'] == 'opener': _q = _QP[_s['part']]; _s['art'] = (_op(_q or 1) + ('</div>' + _way9(_q) + '<div hidden>' if 2 <= _q <= 5 else ''), _C9[_q])
+        if L10 and _s['id'] in ('w2', 'w3'):   # solved in meeting 9: the full question opens here, and a link leads to its solution there
+            _q = _s['id'][1]; _b = _QS9[int(_q)]; _s['body'] += f'<div id="q{_q}" hidden>' + _b[_b.index('<div class="qsheet"'):].replace('practice-10.xlsx', 'practice-9.xlsx') + '</div>'
+            assert _s['kick'].count('<button class="qpop"') == 1; _s['kick'] = _s['kick'].replace('<button class="qpop"', f'<a class="s9l" href="../lecture-9/presentation.html#q{_q}" target="_blank" rel="noopener">הפתרון, במפגש 9</a><button class="qpop"')
         if _s['id'] == 'x3c': _s['body'] = _s['body'].replace(_window8(), '')   # the full comic was on the board just before
-    LMETA['next_t'] = LMETA['next_t'].replace('<span class="en8">' + _svg(TOONS['e8tvm']) + '</span>', '<span class="en9">' + C_END() + '</span>')
+    LMETA['next_t'] = LMETA['next_t'].replace('<span class="en8">' + _svg(TOONS['e8tvm']) + '</span>', '<span class="en9">' + (C_END() if L10 else C_NEXT9()) + '</span>')
     assert 'en9' in LMETA['next_t']
+
+if not L10:   # what stays for home: slides that the class passed over, by number, with the place of the question
+    _n9 = lambda i: [s['id'] for s in SL].index(i) + 1
+    _go9 = lambda i, t: f'<button data-go="{i}">{TX(t)}</button>'
+    if MODE == 'deck':
+        LMETA['next_t'] = LMETA['next_t'].replace('<span class="ex8">', '<span class="ex8 hw9"><b>לתרגול בבית, עד מפגש 10:</b><span>' + _go9('x2', f'שאלה 2: השאלה בשקף {_n9("q2")}, הגיליון בשקף {_n9("x2")}') + _go9('x3a', f'שאלה 3: השאלה בשקף {_n9("q3")}, הגיליונות בשקפים {_n9("x3a")} עד {_n9("f3")} ו-{_n9("x3c")}') + '</span></span><span class="ex8">', 1)
+        assert 'hw9' in LMETA['next_t']
+    else: LMETA['next_t'] += f' לתרגול בבית עד אז: הגיליון של שאלה 2, שקף {_n9("x2")}, והגיליונות של שאלה 3, שקפים {_n9("x3a")} עד {_n9("f3")} ו-{_n9("x3c")}. הפתרונות נמצאים בקובץ הפתרונות של מפגש 9.'

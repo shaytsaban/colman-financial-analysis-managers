@@ -119,6 +119,8 @@ table.xlp{width:auto;min-width:60%;font-size:10pt;break-inside:avoid}.xlp td,.xl
 '''
 if LESSON >= 8:
     CSS += '''.xwide{width:100%!important}.xwide td,.xwide th{font-size:8pt!important;padding:.4mm .7mm!important}.xwide td:nth-child(2){white-space:nowrap}.two8,.tri8{display:grid;grid-template-columns:1fr 1fr;gap:4mm;align-items:start}.tri8{grid-template-columns:1fr 1fr 1fr}.dt8{width:100%;font-size:10pt}.how8{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm}'''
+if LESSON >= 9:   # the map of the evening in print: a number, a name and a sentence, apart from each other
+    CSS += '''.r9>div{margin-bottom:.6mm}.r9 i{font-style:normal;font-weight:700;color:#c4421f;margin-left:2mm}.r9 b::after{content:". "}.w9{display:grid;grid-template-columns:1fr 1fr;gap:2mm}.w9 em{font-style:normal;margin-left:1.5mm}.w9 b{color:#1b2d55}.w9 .card>span{display:block}.c-title span{white-space:nowrap}'''
 parts = {}
 for s in SL:
     parts.setdefault(s['part'], []).append(s)
@@ -126,7 +128,7 @@ body = ''
 for s in parts[None]:
     pass
 front = ''.join(f'<h3>{TX(s["h"])}</h3>{s["body"]}' for s in SL if s['kind'] == 'slide' and s['part'] is None)
-body += f'<section class="part"><h1>לפני שמתחילים</h1>{front}</section>'
+if front: body += f'<section class="part"><h1>לפני שמתחילים</h1>{front}</section>'
 for n in range(1, TOTAL_PARTS + 1):
     op = next(s for s in parts[n] if s['kind'] == 'opener')
     inner = f'<p class="pq">{TX(op["q"])}</p>' + (f'<p>{TX(op["note"])}</p>' if op.get('note') else '') + '<ul class="pl">' + ''.join(f'<li>{TX(x)}</li>' for x in op['learn']) + '</ul>'
@@ -137,9 +139,9 @@ for n in range(1, TOTAL_PARTS + 1):
     body += f'<section class="part"><h1><span class="sn">{n}</span>{op["h"]}</h1>{inner}</section>'
 used = set(re.findall(r'data-t="(\w+)"', ''.join(s['body'] for s in SL)))
 gl = ''.join(f'<div class="gl"><div class="th">{g["h"]}<small>{g["en"]}</small></div><p><b>בפשטות:</b> {TX(FXW(g["p"]))}</p><p><b>בלשון מקצועית:</b> {TX(FXW(g["f"]))}</p><p><b>דוגמה:</b> {TX(FXW(g["ex"]))}</p><p><b>שימו לב:</b> {TX(FXW(g["tr"]))}</p></div>' for k, g in G.items() if k in used)
-body += f'<section class="part"><h1>מילון מושגים</h1><div class="glc">{gl}</div></section>'
+if gl: body += f'<section class="part"><h1>מילון מושגים</h1><div class="glc">{gl}</div></section>'
 body += f'<section class="part"><h1>במפגש הבא: {LMETA["next_h"]}</h1><p>' + TX(LMETA['next_t']) + '</p></section>'
-cover = (f'<div class="cover"><div class="c-top">{INST}</div><div class="c-title">{LMETA["h1"][0]} {LMETA["h1"][1]}</div>'
+cover = (f'<div class="cover"><div class="c-top">{INST}</div><div class="c-title">{LMETA["h1"][0]} {"<span>" + LMETA["h1"][1] + "</span>" if LESSON >= 9 else LMETA["h1"][1]}</div>'
          f'<div class="c-sub">{COURSE}: סיכום מורחב של שיעור {LESSON}. {LMETA["cover"]}</div><div class="c-line"></div>'
          '<div class="c-meta">' + TX((f'מפגש {LMETA["date"]}' if LMETA['date'] else f'מפגש {LESSON}') + ' · ' + SEM) + '<br>' + TX('כל הגדרות השיעור, הדוגמאות, פתרונות הפעילויות, השאלות עם הפתרון בגיליון ומילון המושגים.') + '</div>'
          '<div class="c-author"><div class="c-name">ד״ר שי צבאן</div><div class="c-mail" dir="ltr">shay.tsaban@gmail.com</div></div></div>')

@@ -358,4 +358,8 @@ def _bp5c():
     _com(b, 'K_KAB', 'כך נראית הבקשה, מהצד של הוועדה.', 'והצעה אחת, בלי ריבית ובלי ביטחונות.')
 
 
-for _f in (_bq2, _bp2, _bq3, _bp3, _bp3c, _bq4, _bp4, _bq5, _bp5, _bp5b, _bp5c): _f()
+_SID = {s['id'] for s in SL}   # only the boards of this meeting; a board whose sheet moved to the next meeting leads to its own slide
+for _f in (_bq2, _bp2, _bq3, _bp3, _bp3c, _bq4, _bp4, _bq5, _bp5, _bp5b, _bp5c):
+    if _f.__name__[2:] in _SID: _f()
+for _b9 in PBS:
+    if _b9.xl not in _SID: _b9.xl = None
